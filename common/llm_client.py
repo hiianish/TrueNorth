@@ -77,9 +77,10 @@ class LLMClient:
                 http_options=genai.types.HttpOptions(timeout=timeout_ms),
             )
         elif provider == "openai":
-            self.api_key = os.environ.get("OPENAI_API_KEY")
+            # Accept the common spelling variants found in user .env files.
+            self.api_key = os.environ.get("OPENAI_API_KEY") or os.environ.get("OPEN_AI_KEY")
             if not self.api_key:
-                raise LLMError("OPENAI_API_KEY is not set; OpenAI is only an optional fallback")
+                raise LLMError("OPENAI_API_KEY (or OPEN_AI_KEY) is not set; OpenAI is only an optional fallback")
             self.model = model or os.environ.get("OPENAI_MODEL") or DEFAULT_OPENAI_MODEL
             from openai import OpenAI
 

@@ -35,6 +35,25 @@ MODEL_PRICING: dict[str, dict[str, Any]] = {
         "source": "https://ai.google.dev/gemini-api/docs/pricing",
         "note": "Placeholder list price; confirm before using as primary model.",
     },
+    # OpenAI paid fallback (only when Gemini free-tier quota blocks a measurement; never silently mixed).
+    "gpt-4o-mini": {
+        "provider": "openai",
+        "input_usd_per_million": 0.15,
+        "output_usd_per_million": 0.60,
+        "free_tier": False,
+        "source": "https://platform.openai.com/docs/pricing",
+        "retrieved": "2026-12-28",
+        "note": "Fallback model; listed as deprecated with retirement 2027-01-14 but available on the account (verified 2026-12-28).",
+    },
+    "gpt-4.1-mini": {
+        "provider": "openai",
+        "input_usd_per_million": 0.40,
+        "output_usd_per_million": 1.60,
+        "free_tier": False,
+        "source": "https://platform.openai.com/docs/pricing",
+        "retrieved": "2026-12-28",
+        "note": "Alternative OpenAI fallback model.",
+    },
 }
 
 
