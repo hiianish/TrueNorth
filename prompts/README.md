@@ -10,6 +10,6 @@ All prompt text lives here (no prompt strings embedded in Python code). Template
 | `project_a/parser_system.md` | `project_a/parser/extractor.py` (system message) | — | Role instruction for plain-language extraction |
 | `project_a/parser_user.md` | `project_a/parser/extractor.py` (user message) | `{{TEXT}}` | Extraction fields, ambiguity/contradiction/out-of-scope rules, output contract |
 
-`project_b/` prompts (LLM data-quality reviewers) will be added here in Stages 4–5.
+`project_b/` prompts (LLM data-quality reviewers) will be added with the data-quality module.
 
 Prompt text tells the model what to do; **output structure is enforced by the Pydantic schemas in `schemas/`** (not by prompt alone).

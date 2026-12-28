@@ -1,85 +1,70 @@
-# Project A — Income-tax engine (FY 2024-25 + FY 2025-26)
+# Project A — Income-tax engine
 
-Salary-only Indian income-tax engine for resident individuals. It computes tax under the old and new regimes, recommends the cheaper regime with reasons, and traces every rupee amount to an official clause.
+Salary-only Indian income-tax engine for resident individuals. Computes the **old** and **new** regimes, recommends the cheaper one with reasons, and traces every rupee to an official clause.
+
+Supports **FY 2024-25 (AY 2025-26)** and **FY 2025-26 (AY 2026-27)** — the latter with the Finance Act 2025 changes (new-regime slabs, ₹12L / ₹60,000 s.87A rebate and marginal relief).
 
 ## Implementations
 
-| Label | Code | How it works | LLM at runtime? |
-|---|---|---|---|
-| Hand-coded rules | `engine/hand_coded.py` + `engine/config/fy2024_25_hand_written_rules.json` | Versioned JSON config authored by us + explicit Python formulas + clause-tagged trace | No |
-| LLM-compiled rules | `compiled/compile_rules_with_llm.py` → `compiled/rules/fy2024_25_llm_written_rules_REVIEWED.json`; runtime `engine/compiled_runtime.py` | Gemini compiled the official rule text into executable rule JSON once; reviewed in `compiled/fy2024_25_hand_review_of_llm_written_rules.md`; generic deterministic interpreter runs it | No |
-| LLM at query time | `llm_query_time/engine.py` | Every request sends the official rule text + input to Gemini and asks for both regimes, citations and reasons as strict JSON | Yes |
+| Implementation | Code | LLM at runtime? |
+|---|---|---|
+| Hand-coded rules | `engine/hand_coded.py` + `engine/config/fy2024_25_hand_written_rules.json`, `fy2025_26_hand_written_rules.json` | No |
+| LLM-compiled rules | `compiled/compile_rules_with_llm.py` → `compiled/rules/*_llm_written_rules_REVIEWED.json`; runtime `engine/compiled_runtime.py` | No (one-time compile + human review) |
+| LLM at query time | `llm_query_time/engine.py` | Yes — benchmark arm only |
 
-**Where prompts and schemas live (single place):**
-- All prompt templates: **`prompts/`** (see `prompts/README.md`) — loaded via `common/prompts.py`.
-- All Pydantic structured-output schemas: **`schemas/`** (see `schemas/README.md`) — provider-enforced + client-validated by `common/llm_client.py`.
+**Plain-language input:** `parser/extractor.py` — LLM extraction with Pydantic-enforced structured output + deterministic validation/clarification layer. Ready input feeds the deterministic engine; missing, ambiguous, contradictory or out-of-scope input produces a specific question or refusal instead of a guess.
 
-**Naming convention (who wrote what):**
-- `*_hand_written_rules.json` — rule JSON written by hand (implementation A config).
-- `*_llm_written_rules_RAW.json` — raw rule JSON returned by the LLM compile call, before review.
-- `*_llm_written_rules_REVIEWED.json` — reviewed/finalized version of the LLM-written rules used at runtime.
-- `*_llm_compile_call_metadata.json` — metadata of the LLM compile API call (tokens, latency, raw text).
-- `*_hand_review_of_llm_written_rules.md` — hand-written review log for the LLM output.
-- `official_source_texts/` — plain-text extracts of official government sources (no PDFs/binaries).
-- `fy2024_25/rule_text.md` — curated official rule text supplied to the LLM.
+All prompts live in **`../prompts/project_a/`**; all structured-output schemas live in **`../schemas/project_a/`**.
 
-Plain-language input is handled by `parser/extractor.py`: LLM extraction + deterministic validation/clarification layer. A ready parse feeds the deterministic engine; missing/ambiguous/contradictory inputs return targeted clarifying questions instead of guesses.
+## Naming convention
+
+| Pattern | Meaning |
+|---|---|
+| `*_hand_written_rules.json` | Rule JSON authored by hand |
+| `*_llm_written_rules_RAW.json` | Raw rule JSON returned by the LLM compile call |
+| `*_llm_written_rules_REVIEWED.json` | Reviewed final rule JSON executed by the runtime |
+| `*_llm_compile_call_metadata.json` | Token/latency/model metadata for the compile call |
+| `*_hand_review_of_llm_written_rules.md` | Human review checklist of the LLM output |
+| `rules/official_source_texts/` | Plain-text extracts of official government sources |
 
 ## Layout
 
 ```
-prompts/project_a/          # ALL prompt templates (compile, query-time, parser) — single place
-schemas/project_a/          # ALL Pydantic structured-output schemas — single place
 project_a/
-├── rules/                  # official sources, clause map, FY24 + FY25 rule texts (LLM inputs), official_source_texts/
-├── engine/
-│   ├── schema.py           # Pydantic TaxInput / RegimeResult / TaxResult / TraceStep
-│   ├── hand_coded.py       # Implementation A + deterministic interpreter
-│   ├── compiled_runtime.py # Implementation C runtime
-│   └── config/             # hand-written rule configs for FY 2024-25 and FY 2025-26
-├── compiled/               # LLM compile script, raw/reviewed rule files (both years), call metadata, review logs
-├── llm_query_time/         # Implementation B
-├── parser/                 # plain-language extractor + clarification rules
-├── tests/                  # 414 structured cases, 68 official-calculator checks, 50 language cases, canaries, unit tests
-├── scripts/                # benchmarks, parser evaluation, Task 5 canary/migration, summarizers
-├── results/                # raw predictions + summaries (Stage 2, structured Stage 3, Task 5 logs)
-└── cli.py                  # python -m project_a.cli calc / parse
+├── rules/            official source texts, clause map, curated FY24/FY25 rule texts
+├── engine/           schema models, hand-coded engine + configs, compiled runtime
+├── compiled/         LLM compile script, raw/reviewed rule files, metadata, review logs
+├── llm_query_time/   query-time LLM implementation (benchmark arm)
+├── parser/           plain-language extraction + deterministic clarification
+├── scripts/          deterministic/LLM benchmarks, parser evaluator, law-change canary, official calculator
+├── tests/            engine, compiled-rules, canaries, LLM-component, evidence tests + fixtures
+└── results/          deterministic metrics, saved prediction JSONLs, law-change logs
 ```
 
-Results: **`RESULTS_A.md`** (comparison, Task 5 change log, final design) and `project_a/results/stage3_summary.md`. Run `python reproduce.py --project a --skip-tests` to rebuild summaries from saved artifacts.
-
-## Run
+## Commands
 
 ```powershell
-# Fast, no network: full test suite (226 structured cases + unit tests + recorded official checks)
+# no network: full test suite (414 structured cases, 68 official checks validated, 50 language cases, canaries;
+# LLM summary artifact checks skip unless summaries were rebuilt by reproduce.py)
 python -m pytest project_a/tests -q
 
-# Deterministic baseline measurements (hand-coded + compiled rules)
-python project_a/scripts/benchmark_baseline.py
+# recompute deterministic metrics + rebuild LLM summaries from saved predictions, then run tests
+python reproduce.py --project a
 
-# Live LLM measurements (Gemini free tier; slow due to rate limits)
-python project_a/scripts/benchmark_query_time.py --phase accuracy --concurrency 3
-python project_a/scripts/benchmark_query_time.py --phase determinism --concurrency 3
-python project_a/scripts/evaluate_parser.py --concurrency 2
+# recompute artifacts only (skip tests)
+python reproduce.py --project a --skip-tests
 
-# Recompute summaries from saved raw predictions (no API calls)
-python project_a/scripts/benchmark_query_time.py --phase recompute-accuracy
-python project_a/scripts/benchmark_query_time.py --phase recompute-determinism
-python project_a/scripts/evaluate_parser.py --recompute
-python project_a/scripts/summarize_stage2.py
+# live structured-output LLM runs (OpenAI gpt-4o-mini fallback; uses API credit)
+python reproduce.py --project a --live-llm --concurrency 4
 
-# Official calculator cross-check (opens ONE visible Chromium window; ~2-3 minutes)
-python project_a/tests/check_official_cases.py
+# official CBDT calculator checks — both years, 68 checks (one visible Chromium window, ~2-3 minutes)
+python project_a/scripts/official_calculator.py --official-checks all
+
+# CLI
+python -m project_a.cli calc --engine hand --input '{"financial_year":"FY2025-26","gross_salary":1500000}'
+python -m project_a.cli parse "I am 32, gross salary 15 lakh, 80C 1.5 lakh, basic 7.2 lakh, HRA 2.4 lakh, rent 20k per month in Mumbai"
 ```
 
-## Baseline results (FY 2024-25)
+## Results
 
-See `project_a/results/stage2_summary.md` for the generated comparison table (accuracy, 10× determinism, latency, cost/1,000, clause traceability, parser metrics). `RESULTS_A.md` (Stage 3) will contain the final comparison including the FY 2025-26 migration and the ≤2-page final design.
-
-## Key design notes
-
-- **Model pin:** Gemini `gemini-3.5-flash-lite` (free tier), temperature 0, raw responses saved to JSONL.
-- **Cost reporting:** actual free-tier spend is $0; list-price cost uses official Gemini pricing (`common/pricing.py`, retrieved 2026-12-28).
-- **Rounding:** matches the official CBDT calculator's rupee-level line rounding (half-up). Section 288B's separate nearest-₹10 rule for amounts payable is documented in `rules/README.md`.
-- **No silent changes:** FY 2025-26 migration is protected by canary tests (`tests/test_fy2025_26_canaries.py`), including 3 simulated partial-update mutants that must be caught; query-time LLM stale-rule canary evidence is in `results/fy2025_26/task5_query_time_canary.json`.
-- **Structured outputs:** every LLM component now passes its Pydantic schema to the provider (OpenAI Structured Outputs / Gemini `response_schema`) and re-validates client-side; `schema_enforced` is recorded in artifacts. See `schemas/README.md` and `prompts/README.md`.
+See **`../RESULTS_A.md`** for the full comparison, law-change log and final design. Headline numbers: both deterministic implementations **414/414 exact**, 10× deterministic, ~0.7 ms/request, $0 API, 100% clause-traced; query-time LLM (`gpt-4o-mini`, schema enforced) **13.7% / 13.8%** exact, non-deterministic, ~$0.86–0.88 / 1,000 requests.

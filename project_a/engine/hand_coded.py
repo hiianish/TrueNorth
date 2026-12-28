@@ -33,9 +33,9 @@ class HandCodedEngine:
     def __init__(self, config_dir: Path | str | None = None):
         self.config_dir = Path(config_dir) if config_dir else CONFIG_DIR
         self._configs: dict[str, dict[str, Any]] = {}
-        # Every versioned rule config available in the directory is loaded. Stage 1-2 ships
-        # fy2024_25_hand_written_rules.json; Stage 3 (Task 5) adds fy2025_26_hand_written_rules.json,
-        # which is picked up automatically.
+        # Every versioned rule config available in the directory is loaded. Both
+        # fy2024_25_hand_written_rules.json and fy2025_26_hand_written_rules.json are picked up
+        # automatically; adding a new year config is all that a slab/rebate change needs.
         for path in sorted(self.config_dir.glob("fy*.json")):
             cfg = _load_json(path)
             self._configs[cfg["financial_year"]] = cfg

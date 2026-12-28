@@ -1,4 +1,4 @@
-"""Task 5 canary for the query-time LLM: demonstrate silent failure before the rule-text change and pass after.
+"""Law-change canary for the query-time LLM: demonstrate silent failure before the rule-text change and pass after.
 
 Before the change, the query-time prompt always contained the FY 2024-25 rule text even for an
 FY 2025-26 input -> no exception, but wrong tax (silent failure). After adding the financial-year
@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from common.llm_client import LLMClient  # noqa: E402
 from project_a.llm_query_time.engine import QueryTimeLLMEngine, rule_text_for  # noqa: E402
 
-OUT = ROOT / "project_a/results/fy2025_26/task5_query_time_canary.json"
+OUT = ROOT / "project_a/results/fy2025_26/law_change_query_time_canary.json"
 CANARY_IDS = [
     "rebate_new_FY2025-26_1201000",
     "rebate_new_FY2025-26_1250000",
@@ -89,7 +89,7 @@ def main() -> int:
             flush=True,
         )
     summary = {
-        "task": "Task 5 query-time LLM rule-text change canary",
+        "task": "FY 2025-26 query-time LLM rule-text change canary",
         "provider": provider,
         "model": model,
         "prompt_version": engine.prompt_version,

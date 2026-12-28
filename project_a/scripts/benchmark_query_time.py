@@ -29,7 +29,7 @@ from common.pricing import MODEL_PRICING, estimate_cost_usd  # noqa: E402
 from project_a.llm_query_time.engine import PROMPT_VERSION, QueryTimeLLMEngine, RULE_TEXT_PATH  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-RESULTS_DIR = ROOT / "project_a/results/query_time_baseline"
+RESULTS_DIR = ROOT / "project_a/results/structured_gpt4o_mini/fy2024_25"
 
 CORE_LINES = [
     "hra_exemption", "standard_deduction", "home_loan_interest_deduction", "chapter_via_total",

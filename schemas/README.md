@@ -19,4 +19,4 @@ Every LLM response used in measurement is validated by one of these Pydantic mod
 **What this guarantees:** valid JSON, required keys, types/enums, no extra prose.
 **What it does not guarantee:** correct tax arithmetic or legal reasoning — that is checked by the independent oracle/test suite and human review.
 
-`project_b/` schemas (LLM reviewer outputs) will be added here in Stages 4–5.
+`project_b/` schemas (LLM reviewer outputs) will be added with the data-quality module.

@@ -9,7 +9,8 @@ Outputs:
 Expected values come from the independent rule oracle in oracle.py. Cases are
 deterministic and cover every threshold, both financial years, both regimes,
 and all three age categories. At least 30 cases are cross-checked against the
-official CBDT calculator by check_official_cases.py (see official_calculator_checks.csv).
+official CBDT calculator by `scripts/official_calculator.py --official-checks all`
+(see official_calculator_checks.csv and official_calculator_checks_fy2025_26.csv).
 """
 
 from __future__ import annotations
@@ -518,7 +519,7 @@ for (fy, regime), totals in anchors.items():
 # Finalise
 # ---------------------------------------------------------------------------
 def main() -> None:
-    # Stage 1-2 baseline covers FY 2024-25 only. Stage 3 (Task 5) adds FY 2025-26:
+    # By default only FY 2024-25 cases are written. Pass --all-years to include FY 2025-26:
     #   python project_a/tests/generate_test_cases.py --all-years
     include_all = "--all-years" in sys.argv
     selected = cases if include_all else [c for c in cases if c["input"]["financial_year"] == FY24]

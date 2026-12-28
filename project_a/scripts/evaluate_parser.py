@@ -19,7 +19,7 @@ from common.llm_client import LLMClient  # noqa: E402
 from common.pricing import MODEL_PRICING, estimate_cost_usd  # noqa: E402
 from project_a.parser.extractor import DEFAULTS, PlainLanguageParser, PROMPT_VERSION  # noqa: E402
 
-OUTDIR = ROOT / "project_a/results/parser_baseline"
+OUTDIR = ROOT / "project_a/results/structured_gpt4o_mini/parser"
 
 
 def call_parser(case: dict[str, Any], model: str | None, provider: str = "gemini") -> dict[str, Any]:

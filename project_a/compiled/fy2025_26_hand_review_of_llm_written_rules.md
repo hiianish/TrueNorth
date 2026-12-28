@@ -1,4 +1,4 @@
-# Review log — LLM-compiled rules, FY 2025-26 (Task 5 recompile)
+# Review log — LLM-compiled rules, FY 2025-26 (FY 2025-26 recompile)
 
 - **Provider / model:** OpenAI `gpt-4o-mini` (structured output enforced with the `CompiledRules` Pydantic schema)
 - **Input rule text:** `project_a/rules/fy2025_26/rule_text.md`
@@ -25,7 +25,7 @@
 2. Replaced the LLM's short `sources` list (`["Finance Act, 2025", "Income Tax Act, 1961"]`) with the official source document list.
 3. Kept clause IDs as emitted from the updated rule text (they reference `FA2025:...` / `ITA:...` tags from `fy2025_26/rule_text.md`).
 
-## Task 5 observations
+## Law-change observations
 
 - Before this recompile, the compiled-rules runtime had no FY 2025-26 rulebook and **failed loudly** (`ValueError: No rule configuration for FY2025-26`) — no silent wrong answers.
 - The LLM's first-pass FY 2025-26 compile had **no numeric errors** (all values matched the official Finance Act 2025 changes and unchanged provisions).

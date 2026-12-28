@@ -2,7 +2,7 @@
 
 **Scope:** Salaried resident individuals in India; salary income only; old and new regimes; FY 2024-25 (AY 2025-26) baseline and FY 2025-26 (AY 2026-27) Finance Act 2025 changes.
 **Retrieved / verified:** 2026-12-28.
-**Rule pack version:** `rules-v1` (FY 2024-25 baseline shipped in Stage 1-2) → `rules-v2` (FY 2025-26 changes added in Stage 3 / Task 5).
+**Rule pack version:** `rules-v1` (FY 2024-25) and `rules-v2` (FY 2025-26, Finance Act 2025 changes).
 
 ## Official sources used
 

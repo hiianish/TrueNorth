@@ -1,8 +1,8 @@
 """Tests for the Project A hand-coded income-tax engine.
 
 The expected values in test_cases.json were generated first from the independent
-rule oracle (oracle.py) and, for 40+ checks, verified against the official CBDT
-Income Tax Calculator (official_calculator_checks.csv).
+rule oracle (oracle.py) and, for 34 checks per financial year, verified against the
+official CBDT Income Tax Calculator (official_calculator_checks*.csv).
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 CASES_FILE = HERE / "test_cases.json"
 DATA = json.loads(CASES_FILE.read_text(encoding="utf-8"))
 CASES = DATA["cases"]
+VALID_INPUT_FIELDS = set(CASES[0]["input"].keys())
 ENGINE = HandCodedEngine()
 
 
@@ -173,3 +174,82 @@ def test_dict_and_model_inputs_equivalent() -> None:
     r1 = ENGINE.calculate(case["input"])
     r2 = ENGINE.calculate(TaxInput.model_validate(case["input"]))
     assert r1.model_dump() == r2.model_dump()
+
+
+# ---------------------------------------------------------------------------
+# Dataset & rule configuration checks (merged from dedicated test files)
+# ---------------------------------------------------------------------------
+ROOT = Path(__file__).resolve().parents[2]
+LANG = json.loads((HERE / "plain_language_cases.json").read_text(encoding="utf-8"))
+CONFIG24 = json.loads((ROOT / "project_a/engine/config/fy2024_25_hand_written_rules.json").read_text(encoding="utf-8"))
+CONFIG25 = json.loads((ROOT / "project_a/engine/config/fy2025_26_hand_written_rules.json").read_text(encoding="utf-8"))
+
+
+def test_structured_suite_complete_both_years() -> None:
+    by_fy = {"FY2024-25": 0, "FY2025-26": 0}
+    for c in CASES:
+        assert c["input"]["financial_year"] in by_fy
+        by_fy[c["input"]["financial_year"]] += 1
+        for regime in ("old", "new"):
+            assert set(c["expected"][regime].keys()) == set(EXPECTED_FIELDS), f"{c['id']} {regime}"
+            assert all(isinstance(c["expected"][regime][f], int) for f in EXPECTED_FIELDS)
+        assert c["expected"]["recommended_regime"] in ("old", "new")
+        assert c["expected"]["savings"] >= 0 and c["tags"]
+    assert by_fy["FY2024-25"] >= 200 and by_fy["FY2025-26"] >= 150
+
+
+def test_structured_suite_threshold_coverage() -> None:
+    all_tags = [t for c in CASES for t in c["tags"]]
+    for required_tag in [
+        "old_slab_boundary", "new_slab_boundary", "rebate_87a_old", "rebate_87a_new",
+        "marginal_relief_87a", "hra", "deduction_80c", "deduction_80ccd_1b", "deduction_80d",
+        "senior_citizen_parents", "home_loan_interest", "surcharge", "surcharge_marginal_relief",
+        "standard_deduction_edge", "regime_comparison",
+    ]:
+        assert required_tag in all_tags, f"missing tag {required_tag}"
+
+
+def test_50_plain_language_descriptions() -> None:
+    cases = LANG["cases"]
+    assert len(cases) == 50 and LANG["count"] == 50
+    assert len({c["id"] for c in cases}) == 50
+    from collections import Counter
+
+    statuses = Counter(c["expected_status"] for c in cases)
+    assert statuses["ready"] >= 20 and statuses["needs_clarification"] >= 10
+    assert statuses["contradictory"] >= 5 and statuses["out_of_scope"] >= 3
+    assert "hinglish" in " ".join(c["style"] for c in cases).lower()
+    for c in cases:
+        assert c["text"].strip() and isinstance(c["expected_fields"], dict)
+        for k in c["expected_fields"]:
+            assert k in VALID_INPUT_FIELDS, f"{c['id']} bad expected field {k}"
+        if c["expected_status"] == "ready":
+            assert "gross_salary" in c["expected_fields"] and "age_category" in c["expected_fields"]
+            assert not c["expected_clarifications"]
+        elif c["expected_status"] in ("needs_clarification", "contradictory"):
+            assert c["expected_clarifications"], f"{c['id']} should specify clarification topics"
+        elif c["expected_status"] == "out_of_scope":
+            assert any(w in c["notes"].lower() for w in ("other income", "scope", "excluded"))
+
+
+def test_rule_configs_official_values() -> None:
+    assert CONFIG24["financial_year"] == "FY2024-25" and CONFIG25["financial_year"] == "FY2025-26"
+    assert CONFIG24["standard_deduction"]["old"] == CONFIG25["standard_deduction"]["old"] == 50000
+    assert CONFIG24["standard_deduction"]["new"] == CONFIG25["standard_deduction"]["new"] == 75000
+    assert [(s["up_to"], s["rate"]) for s in CONFIG24["new_slabs"]] == [
+        (300000, "0"), (700000, "0.05"), (1000000, "0.10"), (1200000, "0.15"), (1500000, "0.20"), (None, "0.30")
+    ]
+    assert [(s["up_to"], s["rate"]) for s in CONFIG25["new_slabs"]] == [
+        (400000, "0"), (800000, "0.05"), (1200000, "0.10"), (1600000, "0.15"),
+        (2000000, "0.20"), (2400000, "0.25"), (None, "0.30"),
+    ]
+    assert CONFIG24["rebate"]["old"]["income_limit"] == 500000
+    assert CONFIG24["rebate"]["old"]["max_rebate"] == 12500 and CONFIG24["rebate"]["old"]["marginal_relief"] is False
+    assert CONFIG24["rebate"]["new"] == {**CONFIG24["rebate"]["new"], "income_limit": 700000, "max_rebate": 25000, "marginal_relief": True}
+    assert CONFIG25["rebate"]["new"]["income_limit"] == 1200000
+    assert CONFIG25["rebate"]["new"]["max_rebate"] == 60000 and CONFIG25["rebate"]["new"]["marginal_relief"] is True
+    assert CONFIG25["deductions"]["80c_cap"] == 150000 and CONFIG25["deductions"]["80ccd_1b_cap"] == 50000
+    assert CONFIG25["deductions"]["80d_parents_senior_cap"] == 50000 and CONFIG25["deductions"]["80d_preventive_cap"] == 5000
+    assert CONFIG25["deductions"]["home_loan_interest_cap"] == 200000
+    assert [b["rate"] for b in CONFIG24["surcharge"]["old"]] == ["0.10", "0.15", "0.25", "0.37"]
+    assert [b["rate"] for b in CONFIG24["surcharge"]["new"]] == ["0.10", "0.15", "0.25"]

@@ -19,7 +19,7 @@
     "cases_verified": 414,
     "mismatches": 0,
     "silent_failures": 0,
-    "note": "Rule research and config drafting were done in Stage 1; this timed change applies the versioned FY 2025-26 config and verifies it. Before the change, FY 2025-26 requests failed loudly (ValueError), not silently."
+    "note": "Rule research and config drafting were completed earlier; this timed change applies the versioned FY 2025-26 config and verifies it. Before the change, FY 2025-26 requests failed loudly (ValueError), not silently."
   },
   "after": {
     "supported_years": [

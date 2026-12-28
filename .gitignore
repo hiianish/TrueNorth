@@ -16,6 +16,12 @@ project_a/rules/_downloads/
 project_b/data/raw/
 project_b/data/cache/
 
+# personal study notes
+study/
+
+# derived LLM summaries (rebuilt offline by reproduce.py from saved predictions)
+project_a/results/structured_gpt4o_mini/*/*_summary.json
+
 # os / editors
 .DS_Store
 Thumbs.db

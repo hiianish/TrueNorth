@@ -1,5 +1,5 @@
 {
-  "task": "Task 5 query-time LLM rule-text change canary",
+  "task": "FY 2025-26 query-time LLM rule-text change canary",
   "provider": "openai",
   "model": "gpt-4o-mini",
   "prompt_version": "query_time_v3_structured",

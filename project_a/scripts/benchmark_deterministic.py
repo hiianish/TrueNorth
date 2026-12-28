@@ -1,4 +1,4 @@
-"""Stage 3 deterministic measurements: hand-coded vs LLM-compiled rules across all 414 cases."""
+"""Deterministic measurements: hand-coded vs LLM-compiled rules across all 414 test cases."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from project_a.engine.compiled_runtime import CompiledRulesEngine  # noqa: E402
 from project_a.engine.hand_coded import HandCodedEngine  # noqa: E402
 from project_a.tests.oracle import EXPECTED_FIELDS  # noqa: E402
 
-OUT = ROOT / "project_a/results/stage3_deterministic_metrics.json"
+OUT = ROOT / "project_a/results/deterministic_metrics.json"
 CLOUD_USD_PER_VCPU_HOUR = 0.04
 
 

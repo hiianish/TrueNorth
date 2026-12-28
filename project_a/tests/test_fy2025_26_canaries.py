@@ -1,4 +1,4 @@
-"""Stage 3 / Task 5 tests: FY 2025-26 law changes + silent-failure canaries.
+"""FY 2025-26 law-change tests and silent-failure canaries.
 
 Canary categories:
   - new-regime slabs, rebate and marginal relief changed
@@ -141,4 +141,4 @@ def test_partial_update_mutants_are_caught_by_canaries(tmp_path: Path) -> None:
         "canary_cases_per_mutant": len(FY25_CASES),
         "note": "Each mutant silently returns wrong numbers at runtime (no exception); the canary comparison catches it.",
     }
-    (ROOT / "project_a/results/task5_silent_failure_canaries.json").write_text(json.dumps(log, indent=2), encoding="utf-8")
+    (ROOT / "project_a/results/law_change_canaries.json").write_text(json.dumps(log, indent=2), encoding="utf-8")

@@ -1,46 +1,147 @@
-# Rules vs LLMs Take-Home Assignment — Fire AI
+# TrueNorth — Rules vs LLMs, Measured
 
-Two systems, each built three ways, measured, and defended:
+A practical engineering study of **when deterministic rules beat LLMs, when statistical methods win, and when a hybrid design is the right answer** — applied to Indian income-tax calculation for salaried individuals.
 
-- **Project A — Income-tax engine** (`project_a/`): salary-only Indian income tax for FY 2024-25 (AY 2025-26) under old and new regimes, rupee-exact, then migrated to FY 2025-26 (AY 2026-27) Finance Act 2025 changes. Built as (a) hand-coded rules, (b) LLM-compiled rules, (c) LLM at query time, plus a plain-language input parser with clarifying questions.
-- **Project B — Data-quality checks** (`project_b/`): 12 corruption types injected into NYC 311 Service Requests (2023), detected by declarative rules, statistical/ML detectors, and LLM review, combined into a hybrid pipeline and projected to 50M rows/day.
+> **Current scope:** the income-tax engine (old & new regimes, FY 2024-25 and FY 2025-26, plain-language input, three implementations, full measured evaluation). A data-quality layer for NYC 311 service requests is the next module.
 
-> **Status:** **Stages 1–3 complete** — Project A (income-tax engine) built three ways, measured for FY 2024-25 and migrated to FY 2025-26, with final design in `RESULTS_A.md`, `DECISION_MATRIX.md` (Project A rows), and structured-output prompts/schemas in `prompts/` and `schemas/`. Next: Stage 4 (Project B).
+---
 
-## Setup
+## Why this exists
+
+Tax calculation looks like a good job for an LLM until you need the answer to be **correct to the rupee**, explainable line-by-line, and cheap at scale. This project tests that assumption with measurements rather than opinions:
+
+- **Rule-based engine** → exact, deterministic, instant, auditable, free.
+- **LLM-compiled rules** → an LLM turns official legal text into an executable rulebook once; humans review it; execution remains deterministic.
+- **LLM at query time** → the model reads the law and calculates on every request.
+- **Hybrid input layer** → an LLM turns messy English/Hinglish into structured facts, while deterministic rules validate, ask clarifying questions, and compute.
+
+The same four questions were answered before building each component:
+
+1. Can it be solved with explicitly defined conditions?
+2. Does it require understanding language?
+3. Can statistical methods solve it better?
+4. What happens if it is wrong?
+
+| Question | Preferred approach |
+|---|---|
+| Do I know the exact conditions? | **Rules** |
+| Do I need to discover unusual patterns? | **Statistics / ML** |
+| Do I need to understand meaning and context? | **LLM** |
+| Need more than one? | **Hybrid** |
+
+---
+
+## Results at a glance
+
+### Tax calculation (414 structured test cases: 226 FY 2024-25 + 188 FY 2025-26)
+
+| Implementation | Exact answers | Deterministic 10× | Mean latency | Cost / 1,000 requests | Clause-traced |
+|---|---|---|---|---|---|
+| **Hand-coded rules** | **414 / 414 (100%)** | Yes | **0.73 ms** | **$0** API | **100%** |
+| **LLM-compiled rules** (reviewed, runs offline) | **414 / 414 (100%)** | Yes | **0.71 ms** | **$0** API (one-time compile $0.0066) | **100%** |
+| **LLM at query time** (`gpt-4o-mini`, structured output) | **13.7%** FY24 / **13.8%** FY25 | 11% / 0% of cases identical | 6.9–7.2 s | ~$0.86–0.88 | Full audit pass 0.9% / 0% |
+
+- **68 / 68** official CBDT calculator cross-checks matched on total tax (34 for AY 2025-26 + 34 for AY 2026-27).
+- **Plain-language parser** (`gpt-4o-mini`, schema-enforced): 50/50 valid structured responses; 88% status accuracy; 95.8% field accuracy on ready cases; deterministic validation turns missing/ambiguous/contradictory input into clarifying questions instead of guesses.
+- **Structured outputs** (Pydantic schemas sent to the provider, not just requested in the prompt) eliminated malformed JSON and schema errors; they did **not** make the model's arithmetic correct — which is the core lesson.
+
+Full numbers, the FY 2025-26 law-change log (time, breakages, silent failures) and the shipped design are in **[RESULTS_A.md](RESULTS_A.md)**. Per-component decisions and trade-offs are in **[DECISION_MATRIX.md](DECISION_MATRIX.md)**.
+
+---
+
+## Architecture
+
+```text
+                         User's plain-language salary description
+                                          │
+                                          ▼
+                   ┌─────────────────────────────────────────────┐
+                   │  LLM — language understanding only          │
+                   │  Pydantic-enforced structured extraction    │
+                   └──────────────────┬──────────────────────────┘
+                                      ▼
+                   ┌─────────────────────────────────────────────┐
+                   │  Rules — validation & clarification         │
+                   │  missing / ambiguous / contradictory?       │
+                   │        → ask a specific question, STOP      │
+                   └──────────────────┬──────────────────────────┘
+                                      ▼  ready structured input
+                   ┌─────────────────────────────────────────────┐
+                   │  Rules — tax engine (deterministic)         │
+                   │  HRA → standard deduction → 80C/80CCD/80D   │
+                   │  → 24(b) → slab tax → 87A → surcharge       │
+                   │  → cess → old vs new + clause-level trace   │
+                   └──────────────────┬──────────────────────────┘
+                                      ▼
+                    Recommended regime + exact rupee breakdown + reasons
+
+   Offline (when tax law changes):
+   Official Act text → LLM rule compiler (structured output) → human review
+                     → official calculator checks + canary tests → reviewed rules JSON
+```
+
+**Shipped choice:** LLM for language, rules for tax. LLM at query time is built and measured only as a benchmark arm; LLM-compiled rules are an offline authoring accelerator with mandatory review and tests.
+
+---
+
+## What's in the repository
+
+| Path | Purpose |
+|---|---|
+| `project_a/` | Income-tax engine: three implementations, parser, rule packs, tests and measured results |
+| `prompts/` | Every LLM prompt (single place, versioned as markdown templates) |
+| `schemas/` | Every Pydantic structured-output schema (single place) |
+| `common/` | Shared LLM client (retries, timeouts, token accounting, schema enforcement) and pricing/cost helpers |
+| `RESULTS_A.md` | Comparison tables, FY 2025-26 change log, final design |
+| `DECISION_MATRIX.md` | Component → rule / statistical / LLM / hybrid with the evidence behind it |
+| `AI_USAGE.md` | Which AI tools were used and concrete mistakes they made (and how tests caught them) |
+| `reproduce.py` | One-command reproduction of tests, measurements and summary artifacts |
+| `project_a/rules/` | Official source text extracts, clause map, curated rule texts for FY 2024-25 & FY 2025-26 |
+
+---
+
+## Quick start
 
 ```powershell
 python -m pip install -r requirements.txt
-python -m playwright install chromium   # only needed to re-run official-calculator checks
-copy .env.example .env                   # add GEMINI_API_KEY (primary), OPENAI_API_KEY (optional fallback)
+python -m playwright install chromium        # only needed to re-run official-calculator checks
+# create .env with GEMINI_API_KEY (free tier) and/or OPENAI_API_KEY (optional fallback)
+
+# Recompute deterministic measurements, rebuild LLM summaries from saved predictions, then test
+python reproduce.py --project a
+
+# Run only the test suite (no network; LLM summary checks skip until summaries are rebuilt)
+python -m pytest project_a/tests -q
+
+# Try the engine on a structured input
+python -m project_a.cli calc --engine hand --input '{"financial_year":"FY2025-26","gross_salary":1500000}'
+
+# Try a plain-language query (uses the configured LLM key)
+python -m project_a.cli parse "I am 32, gross salary 15 lakh, 80C 1.5 lakh, rent 20k per month in Mumbai, HRA 2.4 lakh, basic 7.2 lakh"
+
+# Re-run live LLM measurements with the fallback model (uses API credit)
+python reproduce.py --project a --live-llm --concurrency 4
 ```
 
-## Planned single-command reproduction
+Configuration lives in `.env` (never committed). The client uses Gemini free tier as primary and accepts `OPENAI_API_KEY` (or `OPEN_AI_KEY`) as a fallback.
 
-```powershell
-python reproduce.py --project all --live     # runs tests + experiments + regenerates results
-python reproduce.py --project a --offline    # replays cached LLM responses (after Stage 2)
-```
+---
 
-## Deliverables map
+## Design principles
 
-| Deliverable | Path |
-|---|---|
-| PRD | `PRD.md` |
-| Project A code | `project_a/` |
-| Project A results | `RESULTS_A.md` (Stage 3) |
-| Project B code | `project_b/` |
-| Project B results | `RESULTS_B.md` (Stage 5) |
-| Decision matrix | `DECISION_MATRIX.md` (Stage 6) |
-| AI usage note | `AI_USAGE.md` (Stage 6) |
-| Reproducibility | `reproduce.py` |
+- **Determinism where the answer is a number.** Tax arithmetic, caps, rebates, surcharge, rounding and regime comparison are pure functions over versioned rule configs.
+- **LLM only where language is the problem.** Free-text extraction and offline rule compilation are the only places a model is used; even there, outputs are schema-enforced and checked.
+- **Every rupee has a clause.** Results emit a trace step with amount, formula and official clause ID for each line; tests verify trace coverage and arithmetic identities.
+- **Test the law, not just the code.** Independent oracle, boundary cases around every threshold, official-calculator cross-checks, unchanged-provision canaries and simulated partial-update mutants.
+- **Measure, don't assume.** Accuracy, 10× determinism, latency, cost per 1,000 requests, auditability and change-time are all recorded from raw artifacts.
+- **No silent failures.** Unsupported years raise loudly; stale rules or wrong LLM numbers are caught by canaries; model errors are recorded, never hidden.
 
-## Working stages
+---
 
-0. Scaffolding & tooling
-1. Project A: official rule pack, 200+ tax cases, 30+ official-calculator checks, 50 language cases, hand-coded engine
-2. Project A: LLM-compiled rules, query-time LLM, plain-language parser, baseline measurements
-3. Project A: FY 2025-26 migration, `RESULTS_A.md`, final design
-4. Project B: raw profile, injector, rule & statistical/ML detectors
-5. Project B: LLM review, hybrid pipeline, full measurements, `RESULTS_B.md`, scale design
-6. Final integration, `reproduce.py`, `DECISION_MATRIX.md`, `AI_USAGE.md`
+## Roadmap
+
+- [x] Income-tax engine — old & new regimes, FY 2024-25 and FY 2025-26
+- [x] Three implementations + plain-language parser with clarifying questions
+- [x] Structured outputs, official-calculator checks, law-change canaries
+- [ ] Data-quality checks for NYC 311 service requests (rules vs statistical/ML vs LLM review)
+- [ ] Unified decision matrix and end-to-end reproduction for both modules

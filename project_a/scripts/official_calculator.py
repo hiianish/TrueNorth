@@ -7,7 +7,10 @@ The site blocks plain HTTP clients and headless browsers, so this uses Playwrigh
 normal visible Chromium window. The window is a separate temporary profile; it does not
 touch the user's Chrome profile or credentials.
 
-Run standalone:
+Run the recorded >=30-case official checks for both years (opens one Chromium window):
+    python project_a/scripts/official_calculator.py --official-checks all
+
+Run three quick demo cases without writing files:
     python project_a/scripts/official_calculator.py --demo
 """
 
@@ -296,7 +299,7 @@ def check_cases(
     return results
 
 
-def write_results(results: list[dict[str, Any]], csv_path: Path, json_path: Path | None = None) -> None:
+def write_results(results: list[dict[str, Any]], csv_path: Path) -> None:
     csv_path.parent.mkdir(parents=True, exist_ok=True)
     fieldnames: list[str] = []
     for row in results:
@@ -308,12 +311,204 @@ def write_results(results: list[dict[str, Any]], csv_path: Path, json_path: Path
         writer.writeheader()
         for row in results:
             writer.writerow({k: row.get(k, "") for k in fieldnames})
-    if json_path is not None:
-        json_path.parent.mkdir(parents=True, exist_ok=True)
-        json_path.write_text(
-            json.dumps([{k: v for k, v in r.items() if k != "results_text"} for r in results], indent=2),
-            encoding="utf-8",
+
+
+TESTS_DIR = Path(__file__).resolve().parent.parent / "tests"
+
+# (regime, age_category, expected total income, purpose) — the recorded official checks.
+# AY 2025-26 checks the FY 2024-25 baseline; AY 2026-27 checks the Finance Act 2025 changes.
+OFFICIAL_TARGETS: dict[str, dict[str, Any]] = {
+    "FY2024-25": {
+        "assessment_year": "2025-26",
+        "prefix": "OFF",
+        "csv_name": "official_calculator_checks.csv",
+        "targets": [
+            ("old", "below60", 250_000, "old basic exemption boundary"),
+            ("old", "below60", 250_001, "old first rupee above basic exemption"),
+            ("old", "below60", 499_999, "old 87A just below limit"),
+            ("old", "below60", 500_000, "old 87A at limit"),
+            ("old", "below60", 500_001, "old 87A cliff"),
+            ("old", "below60", 1_000_000, "old 30% slab boundary"),
+            ("old", "below60", 1_000_001, "old 20%/30% slab edge"),
+            ("old", "below60", 1_234_567, "old rounding anchor"),
+            ("old", "below60", 5_000_001, "old surcharge 10% marginal relief"),
+            ("old", "below60", 10_000_001, "old surcharge 15% marginal relief"),
+            ("old", "below60", 20_000_001, "old surcharge 25% marginal relief"),
+            ("old", "below60", 50_000_001, "old surcharge 37% marginal relief"),
+            ("old", "senior60to79", 300_000, "senior basic exemption boundary"),
+            ("old", "senior60to79", 500_000, "senior 87A limit (official display quirk)"),
+            ("old", "senior60to79", 500_001, "senior 87A cliff"),
+            ("old", "super_senior80plus", 500_000, "super senior exemption boundary"),
+            ("old", "super_senior80plus", 500_001, "super senior first rupee above exemption"),
+            ("old", "super_senior80plus", 1_000_000, "super senior 20%/30% boundary"),
+            ("new", "below60", 300_000, "new FY24-25 nil slab boundary"),
+            ("new", "below60", 699_999, "new 87A just below limit"),
+            ("new", "below60", 700_000, "new 87A at limit"),
+            ("new", "below60", 710_000, "new 87A marginal relief"),
+            ("new", "below60", 722_222, "new marginal relief band end"),
+            ("new", "below60", 722_223, "new first rupee after marginal band"),
+            ("new", "below60", 750_000, "new beyond marginal band"),
+            ("new", "below60", 1_000_000, "new 15%/20% slab boundary"),
+            ("new", "below60", 1_000_001, "new rounding anchor"),
+            ("new", "below60", 1_200_000, "new 15%/20% slab start"),
+            ("new", "below60", 1_500_000, "new top slab boundary"),
+            ("new", "below60", 1_234_567, "new rounding anchor"),
+            ("new", "below60", 5_000_001, "new surcharge 10% marginal relief"),
+            ("new", "below60", 10_000_001, "new surcharge 15% marginal relief"),
+            ("new", "below60", 20_000_001, "new surcharge 25% marginal relief"),
+            ("new", "below60", 50_000_001, "new surcharge capped at 25% above 5Cr"),
+        ],
+    },
+    "FY2025-26": {
+        "assessment_year": "2026-27",
+        "prefix": "OFF25",
+        "csv_name": "official_calculator_checks_fy2025_26.csv",
+        "targets": [
+            # Old regime unchanged from FY 2024-25 (AY 2026-27 official check)
+            ("old", "below60", 250_000, "old basic exemption boundary"),
+            ("old", "below60", 250_001, "old first rupee above exemption"),
+            ("old", "below60", 500_000, "old 87A at limit"),
+            ("old", "below60", 500_001, "old 87A cliff"),
+            ("old", "below60", 1_000_000, "old 30% slab boundary"),
+            ("old", "below60", 1_500_000, "old 30% slab sample"),
+            ("old", "below60", 5_000_001, "old surcharge 10% marginal relief"),
+            ("old", "below60", 10_000_001, "old surcharge 15% marginal relief"),
+            ("old", "below60", 20_000_001, "old surcharge 25% marginal relief"),
+            ("old", "below60", 50_000_001, "old surcharge 37% marginal relief"),
+            ("old", "senior60to79", 300_000, "senior exemption boundary"),
+            ("old", "senior60to79", 500_000, "senior 87A limit"),
+            ("old", "senior60to79", 500_001, "senior 87A cliff"),
+            ("old", "super_senior80plus", 500_000, "super senior exemption boundary"),
+            ("old", "super_senior80plus", 500_001, "super senior first rupee"),
+            ("old", "super_senior80plus", 1_000_000, "super senior 20%/30% boundary"),
+            # New regime FY 2025-26 slabs / rebate / marginal relief / surcharge
+            ("new", "below60", 400_000, "new nil slab boundary"),
+            ("new", "below60", 799_999, "new 5% band top -1"),
+            ("new", "below60", 800_000, "new 5%/10% boundary"),
+            ("new", "below60", 800_001, "new 5%/10% boundary +1"),
+            ("new", "below60", 1_200_000, "new 87A rebate limit"),
+            ("new", "below60", 1_200_001, "new 87A marginal relief first rupee"),
+            ("new", "below60", 1_250_000, "new 87A marginal relief"),
+            ("new", "below60", 1_270_000, "new 87A marginal relief near band end"),
+            ("new", "below60", 1_270_588, "new marginal relief band end"),
+            ("new", "below60", 1_270_589, "new first rupee after band"),
+            ("new", "below60", 1_300_000, "new beyond marginal band"),
+            ("new", "below60", 1_600_000, "new 15%/20% boundary"),
+            ("new", "below60", 2_000_000, "new 20%/25% boundary"),
+            ("new", "below60", 2_400_000, "new 25%/30% boundary"),
+            ("new", "below60", 5_000_001, "new surcharge 10% marginal relief"),
+            ("new", "below60", 10_000_001, "new surcharge 15% marginal relief"),
+            ("new", "below60", 20_000_001, "new surcharge 25% marginal relief"),
+            ("new", "below60", 50_000_001, "new surcharge capped at 25%"),
+        ],
+    },
+}
+
+
+def select_official_cases(financial_year: str) -> list[dict[str, Any]]:
+    cfg = OFFICIAL_TARGETS[financial_year]
+    data = json.loads((TESTS_DIR / "test_cases.json").read_text(encoding="utf-8"))
+    cases = [c for c in data["cases"] if c["input"]["financial_year"] == financial_year]
+    selected: list[dict[str, Any]] = []
+    used: set[tuple[str, str]] = set()
+    for regime, age, target, purpose in cfg["targets"]:
+        matches = [
+            c for c in cases
+            if c["input"]["age_category"] == age and c["expected"][regime]["total_income"] == target
+        ]
+        if not matches:
+            raise RuntimeError(f"No {financial_year} case for {regime} age={age} total_income={target} ({purpose})")
+        # Prefer a simple salary-only case while ensuring distinct case/regime pairs.
+        matches.sort(key=lambda c: (c["input"]["gross_salary"] - target, c["id"]))
+        chosen = next((c for c in matches if (c["id"], regime) not in used), matches[0])
+        used.add((chosen["id"], regime))
+        selected.append(
+            {
+                "check_id": f"{cfg['prefix']}-{len(selected) + 1:02d}",
+                "case_id": chosen["id"],
+                "assessment_year": cfg["assessment_year"],
+                "financial_year": financial_year,
+                "regime": regime,
+                "age_category": age,
+                "net_taxable_income": target,
+                "purpose": purpose,
+                "expected": chosen["expected"][regime],
+            }
         )
+    return selected
+
+
+def run_official_checks(financial_year: str) -> int:
+    cfg = OFFICIAL_TARGETS[financial_year]
+    selected = select_official_cases(financial_year)
+    print(f"Selected {len(selected)} official-calculator checks for {financial_year}.")
+    browser_cases = [
+        {
+            "case_id": s["check_id"],
+            "assessment_year": s["assessment_year"],
+            "regime": s["regime"],
+            "age_category": s["age_category"],
+            "residential_status": "Resident",
+            "net_taxable_income": s["net_taxable_income"],
+        }
+        for s in selected
+    ]
+    official = check_cases(browser_cases)
+    by_id = {row["case_id"]: row for row in official}
+    rows: list[dict[str, Any]] = []
+    expected_keys = ["income_tax_before_rebate", "rebate_87a", "income_tax_after_rebate", "surcharge", "cess", "total_tax_liability"]
+    official_keys = ["income_tax", "rebate_87a", "income_tax_after_rebate", "surcharge", "cess", "total_tax_liability"]
+    for s in selected:
+        o = by_id[s["check_id"]]
+        e = s["expected"]
+        display_match = all(e[ek] == o[ok] for ek, ok in zip(expected_keys, official_keys))
+        total_match = e["total_tax_liability"] == o["total_tax_liability"]
+        note = ""
+        if not display_match and total_match and s["regime"] == "old" and s["age_category"] != "below60" and s["net_taxable_income"] <= 500_000:
+            note = (
+                "Official calculator displays pre-rebate tax/rebate using general exemption for rebate-eligible "
+                "senior/super-senior; total tax liability matches (₹0). Our engine uses the statutory age-specific slab."
+            )
+        elif not display_match and total_match:
+            note = "Display line rounding differs by ₹1 from engine; total tax liability matches."
+        rows.append(
+            {
+                "check_id": s["check_id"],
+                "case_id": s["case_id"],
+                "purpose": s["purpose"],
+                "assessment_year": s["assessment_year"],
+                "financial_year": s["financial_year"],
+                "regime": s["regime"],
+                "age_category": s["age_category"],
+                "net_taxable_income": s["net_taxable_income"],
+                "expected_income_tax_before_rebate": e["income_tax_before_rebate"],
+                "expected_rebate_87a": e["rebate_87a"],
+                "expected_income_tax_after_rebate": e["income_tax_after_rebate"],
+                "expected_surcharge": e["surcharge"],
+                "expected_cess": e["cess"],
+                "expected_total_tax_liability": e["total_tax_liability"],
+                "official_income_tax": o["income_tax"],
+                "official_rebate_87a": o["rebate_87a"],
+                "official_income_tax_after_rebate": o["income_tax_after_rebate"],
+                "official_surcharge": o["surcharge"],
+                "official_cess": o["cess"],
+                "official_total_tax_liability": o["total_tax_liability"],
+                "match_total": total_match,
+                "match_display_lines": display_match,
+                "note": note,
+                "checked_at_utc": o["checked_at_utc"],
+            }
+        )
+    csv_path = TESTS_DIR / cfg["csv_name"]
+    write_results(rows, csv_path)
+    mismatches = [r for r in rows if not r["match_total"]]
+    print(f"Wrote {len(rows)} checks -> {csv_path}")
+    print(f"Total-tax matches: {len(rows) - len(mismatches)}/{len(rows)}; mismatches: {len(mismatches)}")
+    for r in rows:
+        if not r["match_display_lines"]:
+            print("NOTE:", r["check_id"], r["case_id"], r["regime"], r["age_category"], r["net_taxable_income"], "->", r["note"])
+    print("Distinct test cases covered:", len({r["case_id"] for r in rows}))
+    return 1 if mismatches else 0
 
 
 def _demo_cases() -> list[dict[str, Any]]:
@@ -327,25 +522,34 @@ def _demo_cases() -> list[dict[str, Any]]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--demo", action="store_true", help="run three quick demo cases")
-    parser.add_argument("--cases-json", type=Path, help="JSON list of cases")
-    parser.add_argument("--out-csv", type=Path, default=Path("project_a/tests/official_calculator_checks.csv"))
-    parser.add_argument("--out-json", type=Path, default=Path("project_a/tests/official_calculator_checks.json"))
+    parser.add_argument(
+        "--official-checks",
+        choices=[*OFFICIAL_TARGETS, "all"],
+        help="run the recorded official-calculator checks and write CSV evidence",
+    )
+    parser.add_argument("--cases-json", type=Path, help="JSON list of custom cases")
+    parser.add_argument("--out-csv", type=Path, default=None, help="CSV output path (with --cases-json)")
     parser.add_argument("--screenshot", type=Path, default=None)
     parser.add_argument("--no-minimize", action="store_true")
     args = parser.parse_args(argv)
 
+    if args.official_checks:
+        years = list(OFFICIAL_TARGETS) if args.official_checks == "all" else [args.official_checks]
+        return max(run_official_checks(fy) for fy in years)
     if args.demo:
         cases = _demo_cases()
     elif args.cases_json:
+        if args.out_csv is None:
+            parser.error("--cases-json requires --out-csv")
         cases = json.loads(args.cases_json.read_text(encoding="utf-8"))
     else:
-        parser.error("provide --demo or --cases-json")
+        parser.error("provide --official-checks, --demo or --cases-json")
     results = check_cases(cases, minimize=not args.no_minimize, screenshot=args.screenshot)
     if args.demo:
         for row in results:
             print(json.dumps({k: v for k, v in row.items() if k not in ("results_text",)}, indent=2))
     else:
-        write_results(results, args.out_csv, args.out_json)
+        write_results(results, args.out_csv)
         print(f"Wrote {len(results)} official calculator checks -> {args.out_csv}")
     return 0
 

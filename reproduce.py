@@ -1,18 +1,17 @@
-"""One-command reproduction for the Rules vs LLMs assignment.
+"""One-command reproduction for the TrueNorth income-tax engine.
 
 Default (offline / deterministic):
-  - runs the full test suite (no network)
   - regenerates deterministic measurements (hand-coded + LLM-compiled rules, 414 cases)
-  - recomputes all LLM summaries from saved raw prediction JSONL files (no API calls)
-  - rebuilds the Stage 2 and Stage 3 summary tables/artifacts
+  - recomputes LLM summaries from the saved prediction JSONL files (no API calls)
+  - runs the full test suite (no network)
 
 With --live-llm:
-  - additionally re-queries OpenAI gpt-4o-mini (structured outputs) for the Stage 3
-    baseline + FY 2025-26 accuracy, determinism and parser runs (costs a small amount of API credit)
+  - additionally re-queries OpenAI gpt-4o-mini (structured outputs) for the FY 2024-25 and
+    FY 2025-26 accuracy, determinism and parser runs (uses a small amount of API credit),
+    then runs the tests
 
 Official-calculator cross-checks open a visible Chromium window and are run on demand:
-  python project_a/tests/check_official_cases.py
-  python project_a/tests/check_official_cases_fy2025_26.py
+  python project_a/scripts/official_calculator.py --official-checks all
 """
 
 from __future__ import annotations
@@ -35,11 +34,9 @@ def run(cmd: list[str], optional: bool = False) -> int:
 
 def reproduce_project_a(live_llm: bool, skip_tests: bool, concurrency: int) -> None:
     py = sys.executable
-    if not skip_tests:
-        run([py, "-m", "pytest", "project_a/tests", "-q"])
 
-    # Deterministic Stage 3 measurements (hand-coded + LLM-compiled, 414 cases).
-    run([py, "project_a/scripts/benchmark_stage3_deterministic.py"])
+    # Deterministic measurements (hand-coded + LLM-compiled rules, 414 cases).
+    run([py, "project_a/scripts/benchmark_deterministic.py"])
     if live_llm:
         # Live structured-output LLM runs (OpenAI gpt-4o-mini fallback; paid).
         for fy, dirname in [("FY2024-25", "fy2024_25"), ("FY2025-26", "fy2025_26")]:
@@ -52,7 +49,7 @@ def reproduce_project_a(live_llm: bool, skip_tests: bool, concurrency: int) -> N
                  "--fresh", "--outdir", outdir])
         run([py, "project_a/scripts/evaluate_parser.py", "--provider", "openai", "--model", "gpt-4o-mini",
              "--concurrency", str(concurrency), "--fresh", "--outdir", "project_a/results/structured_gpt4o_mini/parser"])
-        run([py, "project_a/scripts/stage3_query_time_canary.py"])
+        run([py, "project_a/scripts/law_change_query_time_canary.py"])
         run([py, "project_a/compiled/compile_rules_with_llm.py", "--provider", "openai", "--model", "gpt-4o-mini",
              "--rule-text", "project_a/rules/fy2025_26/rule_text.md",
              "--output", "project_a/compiled/fy2025_26_llm_written_rules_RAW.json",
@@ -67,12 +64,9 @@ def reproduce_project_a(live_llm: bool, skip_tests: bool, concurrency: int) -> N
                  "--financial-year", fy, "--outdir", outdir], optional=True)
         run([py, "project_a/scripts/evaluate_parser.py", "--recompute",
              "--outdir", "project_a/results/structured_gpt4o_mini/parser"], optional=True)
-        # Stage 2 prompt-only summaries (historical reference).
-        run([py, "project_a/scripts/benchmark_query_time.py", "--phase", "recompute-accuracy"], optional=True)
-        run([py, "project_a/scripts/benchmark_query_time.py", "--phase", "recompute-determinism"], optional=True)
-        run([py, "project_a/scripts/evaluate_parser.py", "--recompute"], optional=True)
-    run([py, "project_a/scripts/summarize_stage2.py"], optional=True)
-    run([py, "project_a/scripts/summarize_stage3.py"])
+
+    if not skip_tests:
+        run([py, "-m", "pytest", "project_a/tests", "-q"])
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -93,7 +87,7 @@ def main(argv: list[str] | None = None) -> int:
         if project_b.exists():
             run([sys.executable, str(project_b)] + (["--live-llm"] if args.live_llm else []))
         else:
-            print("\n[project_b] Not implemented yet (Stages 4–5). Skipping.", flush=True)
+            print("\n[project_b] Data-quality module is not included in this repository yet.", flush=True)
     print("\nReproduction complete.", flush=True)
     return 0
 
