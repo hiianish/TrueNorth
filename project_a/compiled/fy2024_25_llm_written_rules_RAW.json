@@ -1,0 +1,192 @@
+{
+  "version": "rules-v1",
+  "financial_year": "FY2024-25",
+  "assessment_year": "AY2025-26",
+  "sources": [
+    "ITA:s115BAC(1A)",
+    "FA2024:s37",
+    "FA2024:FirstSchedule-PartI-ParaA",
+    "ITA:s16(ia)",
+    "FA2024:s10",
+    "ITA:s10(13A)",
+    "Rule:2A",
+    "ITA:s115BAC(2)",
+    "ITA:s80C",
+    "ITA:s80CCD(1B)",
+    "ITA:s80D",
+    "ITA:s24(b)",
+    "ITA:s87A",
+    "FA2023:s44",
+    "ITA:s87A-proviso",
+    "FA2024:PartI-ParaA-Surcharge",
+    "FA2024:PartI-ParaA-MarginalRelief",
+    "FA2024:s2(11)",
+    "ITD-CALC:display-rounding"
+  ],
+  "standard_deduction": {
+    "old": 50000,
+    "new": 75000,
+    "clause_id": "ITA:s16(ia) | FA2024:s10"
+  },
+  "old_slabs": {
+    "below60": [
+      {
+        "up_to": 250000,
+        "rate": "0.00"
+      },
+      {
+        "up_to": 500000,
+        "rate": "0.05"
+      },
+      {
+        "up_to": 1000000,
+        "rate": "0.20"
+      },
+      {
+        "up_to": null,
+        "rate": "0.30"
+      }
+    ],
+    "senior60to79": [
+      {
+        "up_to": 300000,
+        "rate": "0.00"
+      },
+      {
+        "up_to": 500000,
+        "rate": "0.05"
+      },
+      {
+        "up_to": 1000000,
+        "rate": "0.20"
+      },
+      {
+        "up_to": null,
+        "rate": "0.30"
+      }
+    ],
+    "super_senior80plus": [
+      {
+        "up_to": 500000,
+        "rate": "0.00"
+      },
+      {
+        "up_to": 1000000,
+        "rate": "0.20"
+      },
+      {
+        "up_to": null,
+        "rate": "0.30"
+      }
+    ]
+  },
+  "new_slabs": [
+    {
+      "up_to": 300000,
+      "rate": "0.00"
+    },
+    {
+      "up_to": 700000,
+      "rate": "0.05"
+    },
+    {
+      "up_to": 1000000,
+      "rate": "0.10"
+    },
+    {
+      "up_to": 1200000,
+      "rate": "0.15"
+    },
+    {
+      "up_to": 1500000,
+      "rate": "0.20"
+    },
+    {
+      "up_to": null,
+      "rate": "0.30"
+    }
+  ],
+  "slab_clause_ids": {
+    "old": "FA2024:FirstSchedule-PartI-ParaA",
+    "new": "ITA:s115BAC(1A) | FA2024:s37"
+  },
+  "new_regime_disallowances_clause_id": "ITA:s115BAC(2)",
+  "hra": {
+    "clause_id": "ITA:s10(13A) | Rule:2A",
+    "metro_percent": "0.50",
+    "non_metro_percent": "0.40",
+    "rent_base_percent": "0.10"
+  },
+  "deductions": {
+    "80c_cap": 150000,
+    "80c_clause_id": "ITA:s80C",
+    "80ccd_1b_cap": 50000,
+    "80ccd_1b_clause_id": "ITA:s80CCD(1B)",
+    "80d_self_family_cap": 25000,
+    "80d_self_family_senior_cap": 50000,
+    "80d_parents_cap": 25000,
+    "80d_parents_senior_cap": 50000,
+    "80d_preventive_cap": 5000,
+    "80d_clause_id": "ITA:s80D",
+    "home_loan_interest_cap": 200000,
+    "home_loan_clause_id": "ITA:s24(b)"
+  },
+  "rebate": {
+    "old": {
+      "income_limit": 500000,
+      "max_rebate": 12500,
+      "marginal_relief": false,
+      "clause_id": "ITA:s87A"
+    },
+    "new": {
+      "income_limit": 700000,
+      "max_rebate": 25000,
+      "marginal_relief": true,
+      "clause_id": "FA2023:s44 | ITA:s87A-proviso"
+    }
+  },
+  "surcharge": {
+    "old": [
+      {
+        "above": 5000000,
+        "rate": "0.10"
+      },
+      {
+        "above": 10000000,
+        "rate": "0.15"
+      },
+      {
+        "above": 20000000,
+        "rate": "0.25"
+      },
+      {
+        "above": 50000000,
+        "rate": "0.37"
+      }
+    ],
+    "new": [
+      {
+        "above": 5000000,
+        "rate": "0.10"
+      },
+      {
+        "above": 10000000,
+        "rate": "0.15"
+      },
+      {
+        "above": 20000000,
+        "rate": "0.25"
+      }
+    ],
+    "clause_id": "FA2024:PartI-ParaA-Surcharge",
+    "marginal_relief_clause_id": "FA2024:PartI-ParaA-MarginalRelief"
+  },
+  "cess": {
+    "rate": "0.04",
+    "clause_id": "FA2024:s2(11)"
+  },
+  "rounding": {
+    "mode": "half_up_rupee_per_line",
+    "clause_id": "ITD-CALC:display-rounding"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0.0,
+  "prompt_tokens": 3245,
+  "completion_tokens": 1713,
+  "total_tokens": 4958,
+  "latency_s": 3.7092,
+  "attempts": 2,
+  "finish_reason": "FinishReason.STOP",
+  "rule_text_path": "D:\\rules-vs-llms-take-home\\project_a\\rules\\fy2024_25\\rule_text.md",
+  "output_path": "project_a/compiled/fy2024_25_llm_written_rules_RAW.json",
+  "raw_text": "{\n  \"version\": \"rules-v1\",\n  \"financial_year\": \"FY2024-25\",\n  \"assessment_year\": \"AY2025-26\",\n  \"sources\": [\n    \"ITA:s115BAC(1A)\",\n    \"FA2024:s37\",\n    \"FA2024:FirstSchedule-PartI-ParaA\",\n    \"ITA:s16(ia)\",\n    \"FA2024:s10\",\n    \"ITA:s10(13A)\",\n    \"Rule:2A\",\n    \"ITA:s115BAC(2)\",\n    \"ITA:s80C\",\n    \"ITA:s80CCD(1B)\",\n    \"ITA:s80D\",\n    \"ITA:s24(b)\",\n    \"ITA:s87A\",\n    \"FA2023:s44\",\n    \"ITA:s87A-proviso\",\n    \"FA2024:PartI-ParaA-Surcharge\",\n    \"FA2024:PartI-ParaA-MarginalRelief\",\n    \"FA2024:s2(11)\",\n    \"ITD-CALC:display-rounding\"\n  ],\n  \"standard_deduction\": {\n    \"old\": 50000,\n    \"new\": 75000,\n    \"clause_id\": \"ITA:s16(ia) | FA2024:s10\"\n  },\n  \"old_slabs\": {\n    \"below60\": [\n      {\"up_to\": 250000, \"rate\": \"0.00\"},\n      {\"up_to\": 500000, \"rate\": \"0.05\"},\n      {\"up_to\": 1000000, \"rate\": \"0.20\"},\n      {\"up_to\": null, \"rate\": \"0.30\"}\n    ],\n    \"senior60to79\": [\n      {\"up_to\": 300000, \"rate\": \"0.00\"},\n      {\"up_to\": 500000, \"rate\": \"0.05\"},\n      {\"up_to\": 1000000, \"rate\": \"0.20\"},\n      {\"up_to\": null, \"rate\": \"0.30\"}\n    ],\n    \"super_senior80plus\": [\n      {\"up_to\": 500000, \"rate\": \"0.00\"},\n      {\"up_to\": 1000000, \"rate\": \"0.20\"},\n      {\"up_to\": null, \"rate\": \"0.30\"}\n    ]\n  },\n  \"new_slabs\": [\n    {\"up_to\": 300000, \"rate\": \"0.00\"},\n    {\"up_to\": 700000, \"rate\": \"0.05\"},\n    {\"up_to\": 1000000, \"rate\": \"0.10\"},\n    {\"up_to\": 1200000, \"rate\": \"0.15\"},\n    {\"up_to\": 1500000, \"rate\": \"0.20\"},\n    {\"up_to\": null, \"rate\": \"0.30\"}\n  ],\n  \"slab_clause_ids\": {\n    \"old\": \"FA2024:FirstSchedule-PartI-ParaA\",\n    \"new\": \"ITA:s115BAC(1A) | FA2024:s37\"\n  },\n  \"new_regime_disallowances_clause_id\": \"ITA:s115BAC(2)\",\n  \"hra\": {\n    \"clause_id\": \"ITA:s10(13A) | Rule:2A\",\n    \"metro_percent\": \"0.50\",\n    \"non_metro_percent\": \"0.40\",\n    \"rent_base_percent\": \"0.10\"\n  },\n  \"deductions\": {\n    \"80c_cap\": 150000,\n    \"80c_clause_id\": \"ITA:s80C\",\n    \"80ccd_1b_cap\": 50000,\n    \"80ccd_1b_clause_id\": \"ITA:s80CCD(1B)\",\n    \"80d_self_family_cap\": 25000,\n    \"80d_self_family_senior_cap\": 50000,\n    \"80d_parents_cap\": 25000,\n    \"80d_parents_senior_cap\": 50000,\n    \"80d_preventive_cap\": 5000,\n    \"80d_clause_id\": \"ITA:s80D\",\n    \"home_loan_interest_cap\": 200000,\n    \"home_loan_clause_id\": \"ITA:s24(b)\"\n  },\n  \"rebate\": {\n    \"old\": {\n      \"income_limit\": 500000,\n      \"max_rebate\": 12500,\n      \"marginal_relief\": false,\n      \"clause_id\": \"ITA:s87A\"\n    },\n    \"new\": {\n      \"income_limit\": 700000,\n      \"max_rebate\": 25000,\n      \"marginal_relief\": true,\n      \"clause_id\": \"FA2023:s44 | ITA:s87A-proviso\"\n    }\n  },\n  \"surcharge\": {\n    \"old\": [\n      {\"above\": 5000000, \"rate\": \"0.10\"},\n      {\"above\": 10000000, \"rate\": \"0.15\"},\n      {\"above\": 20000000, \"rate\": \"0.25\"},\n      {\"above\": 50000000, \"rate\": \"0.37\"}\n    ],\n    \"new\": [\n      {\"above\": 5000000, \"rate\": \"0.10\"},\n      {\"above\": 10000000, \"rate\": \"0.15\"},\n      {\"above\": 20000000, \"rate\": \"0.25\"}\n    ],\n    \"clause_id\": \"FA2024:PartI-ParaA-Surcharge\",\n    \"marginal_relief_clause_id\": \"FA2024:PartI-ParaA-MarginalRelief\"\n  },\n  \"cess\": {\n    \"rate\": \"0.04\",\n    \"clause_id\": \"FA2024:s2(11)\"\n  },\n  \"rounding\": {\n    \"mode\": \"half_up_rupee_per_line\",\n    \"clause_id\": \"ITD-CALC:display-rounding\"\n  }\n}",
+  "raw_usage": {
+    "cache_tokens_details": null,
+    "cached_content_token_count": null,
+    "candidates_token_count": 1713,
+    "candidates_tokens_details": null,
+    "prompt_token_count": 3245,
+    "prompt_tokens_details": [
+      {
+        "modality": "TEXT",
+        "token_count": 3245
+      }
+    ],
+    "thoughts_token_count": null,
+    "tool_use_prompt_token_count": null,
+    "tool_use_prompt_tokens_details": null,
+    "total_token_count": 4958,
+    "traffic_type": null,
+    "service_tier": "standard"
+  }
+}
