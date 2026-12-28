@@ -3,8 +3,11 @@
   "n_valid_responses": 49,
   "n_api_errors": 1,
   "api_error_rate": 0.02,
+  "provider": null,
   "model": "gemini-3.5-flash-lite",
-  "prompt_version": "parser_v1",
+  "prompt_version": "parser_v2_structured",
+  "schema_enforced_calls": 0,
+  "schema_name": null,
   "status_accuracy": 0.98,
   "status_accuracy_valid_only": 1.0,
   "per_status": {

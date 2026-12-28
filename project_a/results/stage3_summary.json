@@ -1,0 +1,2979 @@
+{
+  "stage": 3,
+  "legal_changes": "Finance Act 2025: new-regime slabs (s.25), s.87A rebate ₹12L/₹60k + marginal relief (s.20); old regime/surcharge/deductions unchanged",
+  "test_suite": {
+    "total": 414,
+    "by_year": {
+      "FY2024-25": 226,
+      "FY2025-26": 188
+    },
+    "official_checks_baseline": 34,
+    "official_checks_fy25": 34
+  },
+  "deterministic": {
+    "total_cases": 414,
+    "by_year_cases": {
+      "FY2024-25": 226,
+      "FY2025-26": 188
+    },
+    "engines": {
+      "hand_coded_rules": {
+        "all_cases": {
+          "engine": "hand_coded_rules",
+          "n_cases": 414,
+          "exact_full_fields": 414,
+          "exact_full_fields_rate": 1.0,
+          "determinism_repeats": 10,
+          "deterministic_full_suite": true,
+          "determinism_calls": 4140,
+          "determinism_elapsed_s": 3.2284,
+          "single_request_latency_ms_mean": 0.6503415460459852,
+          "single_request_latency_ms_p50": 0.6342999986372888,
+          "single_request_latency_ms_p95": 0.8676999714225531,
+          "trace_amount_steps_with_clause": 12928,
+          "trace_clause_coverage": 1.0,
+          "api_cost_per_1000_requests_usd": 0.0,
+          "compute_cost_per_1000_requests_usd_assumption": 7.226017178288724e-06,
+          "cloud_assumption_usd_per_vcpu_hour": 0.04
+        },
+        "FY2024-25": {
+          "engine": "hand_coded_rules",
+          "n_cases": 226,
+          "exact_full_fields": 226,
+          "exact_full_fields_rate": 1.0,
+          "determinism_repeats": 10,
+          "deterministic_full_suite": true,
+          "determinism_calls": 2260,
+          "determinism_elapsed_s": 1.7651,
+          "single_request_latency_ms_mean": 0.657687612203469,
+          "single_request_latency_ms_p50": 0.6475000409409404,
+          "single_request_latency_ms_p95": 0.8444000268355012,
+          "trace_amount_steps_with_clause": 7071,
+          "trace_clause_coverage": 1.0,
+          "api_cost_per_1000_requests_usd": 0.0,
+          "compute_cost_per_1000_requests_usd_assumption": 7.307640135594101e-06,
+          "cloud_assumption_usd_per_vcpu_hour": 0.04
+        },
+        "FY2025-26": {
+          "engine": "hand_coded_rules",
+          "n_cases": 188,
+          "exact_full_fields": 188,
+          "exact_full_fields_rate": 1.0,
+          "determinism_repeats": 10,
+          "deterministic_full_suite": true,
+          "determinism_calls": 1880,
+          "determinism_elapsed_s": 1.4387,
+          "single_request_latency_ms_mean": 0.619561167463581,
+          "single_request_latency_ms_p50": 0.6421500002034009,
+          "single_request_latency_ms_p95": 0.9720000671222806,
+          "trace_amount_steps_with_clause": 5857,
+          "trace_clause_coverage": 1.0,
+          "api_cost_per_1000_requests_usd": 0.0,
+          "compute_cost_per_1000_requests_usd_assumption": 6.884012971817567e-06,
+          "cloud_assumption_usd_per_vcpu_hour": 0.04
+        }
+      },
+      "llm_compiled_rules": {
+        "all_cases": {
+          "engine": "llm_compiled_rules",
+          "n_cases": 414,
+          "exact_full_fields": 414,
+          "exact_full_fields_rate": 1.0,
+          "determinism_repeats": 10,
+          "deterministic_full_suite": true,
+          "determinism_calls": 4140,
+          "determinism_elapsed_s": 3.1576,
+          "single_request_latency_ms_mean": 0.6425437207585696,
+          "single_request_latency_ms_p50": 0.6365500739775598,
+          "single_request_latency_ms_p95": 0.9056000271812081,
+          "trace_amount_steps_with_clause": 12928,
+          "trace_clause_coverage": 1.0,
+          "api_cost_per_1000_requests_usd": 0.0,
+          "compute_cost_per_1000_requests_usd_assumption": 7.139374675095218e-06,
+          "cloud_assumption_usd_per_vcpu_hour": 0.04
+        },
+        "FY2024-25": {
+          "engine": "llm_compiled_rules",
+          "n_cases": 226,
+          "exact_full_fields": 226,
+          "exact_full_fields_rate": 1.0,
+          "determinism_repeats": 10,
+          "deterministic_full_suite": true,
+          "determinism_calls": 2260,
+          "determinism_elapsed_s": 1.7747,
+          "single_request_latency_ms_mean": 0.468500441175152,
+          "single_request_latency_ms_p50": 0.41604996658861637,
+          "single_request_latency_ms_p95": 0.6188999395817518,
+          "trace_amount_steps_with_clause": 7071,
+          "trace_clause_coverage": 1.0,
+          "api_cost_per_1000_requests_usd": 0.0,
+          "compute_cost_per_1000_requests_usd_assumption": 5.205560457501689e-06,
+          "cloud_assumption_usd_per_vcpu_hour": 0.04
+        },
+        "FY2025-26": {
+          "engine": "llm_compiled_rules",
+          "n_cases": 188,
+          "exact_full_fields": 188,
+          "exact_full_fields_rate": 1.0,
+          "determinism_repeats": 10,
+          "deterministic_full_suite": true,
+          "determinism_calls": 1880,
+          "determinism_elapsed_s": 1.558,
+          "single_request_latency_ms_mean": 0.7120404235196319,
+          "single_request_latency_ms_p50": 0.6482499302364886,
+          "single_request_latency_ms_p95": 1.0171999456360936,
+          "trace_amount_steps_with_clause": 5857,
+          "trace_clause_coverage": 1.0,
+          "api_cost_per_1000_requests_usd": 0.0,
+          "compute_cost_per_1000_requests_usd_assumption": 7.911560261329244e-06,
+          "cloud_assumption_usd_per_vcpu_hour": 0.04
+        },
+        "compile_calls": [
+          {
+            "financial_year": "FY2024-25",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "prompt_tokens": 3245,
+            "completion_tokens": 1713,
+            "latency_s": 3.7092,
+            "attempts": 2,
+            "schema_enforced": false,
+            "one_time_cost_usd_list_price": 0.005256
+          },
+          {
+            "financial_year": "FY2025-26",
+            "provider": "openai",
+            "model": "gpt-4o-mini",
+            "prompt_tokens": 4125,
+            "completion_tokens": 1138,
+            "latency_s": 16.1614,
+            "attempts": 1,
+            "schema_enforced": true,
+            "one_time_cost_usd_list_price": 0.00130155
+          }
+        ],
+        "total_one_time_compile_cost_usd_list_price": 0.0065575500000000005
+      }
+    }
+  },
+  "query_time_structured": {
+    "FY2024-25": {
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "prompt_version": "query_time_v3_structured",
+      "n_calls": 226,
+      "n_valid_json": 226,
+      "n_errors": 0,
+      "both_exact_rate": 0.13716814159292035,
+      "recommendation_exact_rate": 0.9469026548672567,
+      "old_mae_rupees": 419739.8672566372,
+      "new_mae_rupees": 417401.83185840707,
+      "latency_s_mean": 6.886138938053097,
+      "latency_s_p50": 6.579599999999999,
+      "latency_s_p95": 8.8652,
+      "prompt_tokens_mean": 3140.9115044247787,
+      "completion_tokens_mean": 646.8008849557522,
+      "list_cost_per_1000_requests_usd": 0.8592172566371675,
+      "audit_citation_coverage_mean": 1.0,
+      "audit_citation_valid_rate_mean": 0.7976669348350764,
+      "audit_key_match_rate_mean": 0.7091713596138375,
+      "audit_full_pass_rate": 0.008849557522123894,
+      "schema_enforced_calls": 226
+    },
+    "FY2025-26": {
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "prompt_version": "query_time_v3_structured",
+      "n_calls": 188,
+      "n_valid_json": 188,
+      "n_errors": 0,
+      "both_exact_rate": 0.13829787234042554,
+      "recommendation_exact_rate": 0.925531914893617,
+      "old_mae_rupees": 502207.7925531915,
+      "new_mae_rupees": 361914.2819148936,
+      "latency_s_mean": 7.199049468085106,
+      "latency_s_p50": 6.7806,
+      "latency_s_p95": 9.513,
+      "prompt_tokens_mean": 3219.9521276595747,
+      "completion_tokens_mean": 666.5851063829788,
+      "list_cost_per_1000_requests_usd": 0.882943882978724,
+      "audit_citation_coverage_mean": 1.0,
+      "audit_citation_valid_rate_mean": 0.405705996131528,
+      "audit_key_match_rate_mean": 0.762330754352031,
+      "audit_full_pass_rate": 0.0,
+      "schema_enforced_calls": 188
+    },
+    "determinism": {
+      "FY2024-25": {
+        "phase": "determinism",
+        "repeats_per_case": 10,
+        "n_cases": 9,
+        "n_calls": 90,
+        "n_valid_calls": 90,
+        "n_error_calls": 0,
+        "valid_call_rate": 1.0,
+        "model": "gpt-4o-mini",
+        "mean_old_mode_share": 0.8555555555555555,
+        "mean_new_mode_share": 0.7777777777777778,
+        "mean_full_output_mode_share": 0.2777777777777778,
+        "share_cases_old_deterministic": 0.4444444444444444,
+        "share_cases_new_deterministic": 0.2222222222222222,
+        "share_cases_both_totals_deterministic": 0.1111111111111111,
+        "share_cases_full_output_identical": 0.0,
+        "mean_valid_repeats": 10,
+        "per_case": {
+          "compare_00": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              182000,
+              182000,
+              182000,
+              182000,
+              130000,
+              130000,
+              182000,
+              182000,
+              182000,
+              182000
+            ],
+            "new_values": [
+              202800,
+              202800,
+              202800,
+              202800,
+              202800,
+              202800,
+              202800,
+              202800,
+              202800,
+              202800
+            ],
+            "recommended_values": [
+              "old",
+              "old",
+              "old",
+              "old",
+              "old",
+              "old",
+              "old",
+              "old",
+              "old",
+              "old"
+            ],
+            "old_mode_share": 0.8,
+            "new_mode_share": 1.0,
+            "rec_mode_share": 1.0,
+            "full_output_mode_share": 0.2,
+            "old_distinct": 2,
+            "new_distinct": 1,
+            "rec_distinct": 1,
+            "full_distinct": 8,
+            "expected_old": 52520,
+            "expected_new": 130000
+          },
+          "rebate_new_FY2024-25_710000": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              107120,
+              28600,
+              130000,
+              28600,
+              130000,
+              28600,
+              130000,
+              130000,
+              130000,
+              130000
+            ],
+            "new_values": [
+              98800,
+              26000,
+              109200,
+              26000,
+              109200,
+              26000,
+              109200,
+              83200,
+              15600,
+              109200
+            ],
+            "recommended_values": [
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new"
+            ],
+            "old_mode_share": 0.6,
+            "new_mode_share": 0.4,
+            "rec_mode_share": 1.0,
+            "full_output_mode_share": 0.2,
+            "old_distinct": 3,
+            "new_distinct": 5,
+            "rec_distinct": 1,
+            "full_distinct": 9,
+            "expected_old": 61880,
+            "expected_new": 10400
+          },
+          "hra_00_rent_term_binds": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              26000,
+              180960,
+              26000,
+              13000,
+              26000,
+              191360,
+              180960,
+              26000,
+              26000,
+              26000
+            ],
+            "new_values": [
+              39000,
+              179400,
+              78000,
+              117000,
+              78000,
+              184600,
+              179400,
+              39000,
+              39000,
+              117000
+            ],
+            "recommended_values": [
+              "old",
+              "new",
+              "new",
+              "old",
+              "old",
+              "new",
+              "new",
+              "old",
+              "old",
+              "old"
+            ],
+            "old_mode_share": 0.6,
+            "new_mode_share": 0.3,
+            "rec_mode_share": 0.6,
+            "full_output_mode_share": 0.1,
+            "old_distinct": 4,
+            "new_distinct": 5,
+            "rec_distinct": 2,
+            "full_distinct": 10,
+            "expected_old": 110760,
+            "expected_new": 71500
+          },
+          "ded_80d_parents_senior_50001": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              254800,
+              254800,
+              254800,
+              254800,
+              254800,
+              254800,
+              254800,
+              254800,
+              254800,
+              254800
+            ],
+            "new_values": [
+              248600,
+              248600,
+              248600,
+              248600,
+              252200,
+              248600,
+              248600,
+              248600,
+              248600,
+              248600
+            ],
+            "recommended_values": [
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new"
+            ],
+            "old_mode_share": 1.0,
+            "new_mode_share": 0.9,
+            "rec_mode_share": 1.0,
+            "full_output_mode_share": 0.2,
+            "old_distinct": 1,
+            "new_distinct": 2,
+            "rec_distinct": 1,
+            "full_distinct": 8,
+            "expected_old": 241800,
+            "expected_new": 130000
+          },
+          "surcharge_new_FY2024-25_5000000_+1": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              1045200,
+              1045200,
+              1045200,
+              1045201,
+              1045200,
+              1045200,
+              1045200,
+              1045200,
+              1045200,
+              1045201
+            ],
+            "new_values": [
+              78000,
+              78000,
+              78000,
+              1040001,
+              78000,
+              78000,
+              78000,
+              78000,
+              78000,
+              1040001
+            ],
+            "recommended_values": [
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new"
+            ],
+            "old_mode_share": 0.8,
+            "new_mode_share": 0.8,
+            "rec_mode_share": 1.0,
+            "full_output_mode_share": 0.2,
+            "old_distinct": 2,
+            "new_distinct": 2,
+            "rec_distinct": 1,
+            "full_distinct": 9,
+            "expected_old": 1391001,
+            "expected_new": 1237601
+          },
+          "official_anchor_new_FY2024-25_1234567": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              248618,
+              248618,
+              248618,
+              248618,
+              248618,
+              248618,
+              248618,
+              248618,
+              248618,
+              248618
+            ],
+            "new_values": [
+              243950,
+              241338,
+              243950,
+              243950,
+              243950,
+              243950,
+              243950,
+              243950,
+              243950,
+              243950
+            ],
+            "recommended_values": [
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new"
+            ],
+            "old_mode_share": 1.0,
+            "new_mode_share": 0.9,
+            "rec_mode_share": 1.0,
+            "full_output_mode_share": 0.3,
+            "old_distinct": 1,
+            "new_distinct": 2,
+            "rec_distinct": 1,
+            "full_distinct": 7,
+            "expected_old": 197985,
+            "expected_new": 90390
+          },
+          "old_slab_FY2024-25_senior60to79_500000_+0": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "new_values": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "recommended_values": [
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new"
+            ],
+            "old_mode_share": 1.0,
+            "new_mode_share": 1.0,
+            "rec_mode_share": 1.0,
+            "full_output_mode_share": 0.3,
+            "old_distinct": 1,
+            "new_distinct": 1,
+            "rec_distinct": 1,
+            "full_distinct": 6,
+            "expected_old": 0,
+            "expected_new": 0
+          },
+          "new_slab_FY2024-25_1500000_+1": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              317200,
+              317200,
+              317200,
+              317200,
+              317200,
+              317200,
+              317200,
+              317200,
+              317200,
+              317200
+            ],
+            "new_values": [
+              286000,
+              31200,
+              312000,
+              312000,
+              312000,
+              312000,
+              312000,
+              312000,
+              312000,
+              312000
+            ],
+            "recommended_values": [
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new"
+            ],
+            "old_mode_share": 1.0,
+            "new_mode_share": 0.8,
+            "rec_mode_share": 1.0,
+            "full_output_mode_share": 0.6,
+            "old_distinct": 1,
+            "new_distinct": 3,
+            "rec_distinct": 1,
+            "full_distinct": 5,
+            "expected_old": 280800,
+            "expected_new": 145600
+          },
+          "ded_80c_FY2024-25_150000": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              254800,
+              254800,
+              254800,
+              254800,
+              254800,
+              260000,
+              254800,
+              254800,
+              254800,
+              254800
+            ],
+            "new_values": [
+              248600,
+              248600,
+              248600,
+              248600,
+              248600,
+              234000,
+              248600,
+              248600,
+              248600,
+              248600
+            ],
+            "recommended_values": [
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new"
+            ],
+            "old_mode_share": 0.9,
+            "new_mode_share": 0.9,
+            "rec_mode_share": 1.0,
+            "full_output_mode_share": 0.4,
+            "old_distinct": 2,
+            "new_distinct": 2,
+            "rec_distinct": 1,
+            "full_distinct": 5,
+            "expected_old": 210600,
+            "expected_new": 130000
+          }
+        }
+      },
+      "FY2025-26": {
+        "phase": "determinism",
+        "repeats_per_case": 10,
+        "n_cases": 10,
+        "n_calls": 100,
+        "n_valid_calls": 100,
+        "n_error_calls": 0,
+        "valid_call_rate": 1.0,
+        "model": "gpt-4o-mini",
+        "mean_old_mode_share": 0.75,
+        "mean_new_mode_share": 0.58,
+        "mean_full_output_mode_share": 0.37,
+        "share_cases_old_deterministic": 0.2,
+        "share_cases_new_deterministic": 0.0,
+        "share_cases_both_totals_deterministic": 0.0,
+        "share_cases_full_output_identical": 0.0,
+        "mean_valid_repeats": 10,
+        "per_case": {
+          "rebate_new_FY2025-26_1201000": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              213200,
+              193440,
+              235040,
+              223600,
+              235040,
+              213200,
+              235040,
+              213200,
+              235040,
+              235040
+            ],
+            "new_values": [
+              208000,
+              187200,
+              218400,
+              218400,
+              218400,
+              202800,
+              218400,
+              202800,
+              218400,
+              218400
+            ],
+            "recommended_values": [
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new"
+            ],
+            "old_mode_share": 0.5,
+            "new_mode_share": 0.6,
+            "rec_mode_share": 1.0,
+            "full_output_mode_share": 0.3,
+            "old_distinct": 4,
+            "new_distinct": 4,
+            "rec_distinct": 1,
+            "full_distinct": 7,
+            "expected_old": 187512,
+            "expected_new": 1040
+          },
+          "rebate_new_FY2025-26_1250000": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              221000,
+              234000,
+              234000,
+              221000,
+              221000,
+              221000,
+              221000,
+              234000,
+              221000,
+              234000
+            ],
+            "new_values": [
+              208000,
+              208000,
+              208000,
+              208000,
+              208000,
+              208000,
+              208000,
+              208000,
+              208000,
+              234000
+            ],
+            "recommended_values": [
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new"
+            ],
+            "old_mode_share": 0.6,
+            "new_mode_share": 0.9,
+            "rec_mode_share": 1.0,
+            "full_output_mode_share": 0.5,
+            "old_distinct": 2,
+            "new_distinct": 2,
+            "rec_distinct": 1,
+            "full_distinct": 5,
+            "expected_old": 202800,
+            "expected_new": 52000
+          },
+          "rebate_new_FY2025-26_1300000": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              241800,
+              241800,
+              241800,
+              241800,
+              221000,
+              241800,
+              221000,
+              241800,
+              241800,
+              241800
+            ],
+            "new_values": [
+              234000,
+              239200,
+              239200,
+              239200,
+              208000,
+              228800,
+              213200,
+              239200,
+              228800,
+              228800
+            ],
+            "recommended_values": [
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new"
+            ],
+            "old_mode_share": 0.8,
+            "new_mode_share": 0.4,
+            "rec_mode_share": 1.0,
+            "full_output_mode_share": 0.3,
+            "old_distinct": 2,
+            "new_distinct": 5,
+            "rec_distinct": 1,
+            "full_distinct": 7,
+            "expected_old": 218400,
+            "expected_new": 78000
+          },
+          "new_slab_FY2025-26_1200000_+0": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              182000,
+              182000,
+              182000,
+              182000,
+              182000,
+              182000,
+              234000,
+              182000,
+              234000,
+              234000
+            ],
+            "new_values": [
+              156000,
+              156000,
+              156000,
+              156000,
+              156000,
+              156000,
+              187200,
+              156000,
+              124800,
+              187200
+            ],
+            "recommended_values": [
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new"
+            ],
+            "old_mode_share": 0.7,
+            "new_mode_share": 0.7,
+            "rec_mode_share": 1.0,
+            "full_output_mode_share": 0.7,
+            "old_distinct": 2,
+            "new_distinct": 3,
+            "rec_distinct": 1,
+            "full_distinct": 3,
+            "expected_old": 187200,
+            "expected_new": 0
+          },
+          "new_slab_FY2025-26_1600000_+0": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              286000,
+              286000,
+              286000,
+              286000,
+              286000,
+              286000,
+              306800,
+              286000,
+              286000,
+              286000
+            ],
+            "new_values": [
+              280800,
+              280800,
+              260000,
+              260000,
+              280800,
+              260000,
+              301600,
+              260000,
+              280800,
+              260000
+            ],
+            "recommended_values": [
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new"
+            ],
+            "old_mode_share": 0.9,
+            "new_mode_share": 0.5,
+            "rec_mode_share": 1.0,
+            "full_output_mode_share": 0.4,
+            "old_distinct": 2,
+            "new_distinct": 3,
+            "rec_distinct": 1,
+            "full_distinct": 5,
+            "expected_old": 312000,
+            "expected_new": 124800
+          },
+          "surcharge_new_FY2025-26_5000000_+1": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              1045200,
+              1045200,
+              1045200,
+              1045200,
+              1045200,
+              1565200,
+              1045200,
+              1045200,
+              1045201,
+              1045200
+            ],
+            "new_values": [
+              104000,
+              41600,
+              104000,
+              41600,
+              104000,
+              156000,
+              104000,
+              104000,
+              1040001,
+              0
+            ],
+            "recommended_values": [
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new"
+            ],
+            "old_mode_share": 0.8,
+            "new_mode_share": 0.5,
+            "rec_mode_share": 1.0,
+            "full_output_mode_share": 0.5,
+            "old_distinct": 3,
+            "new_distinct": 5,
+            "rec_distinct": 1,
+            "full_distinct": 6,
+            "expected_old": 1391001,
+            "expected_new": 1123201
+          },
+          "surcharge_old_FY2025-26_5000000_+1": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              1560000,
+              1560000,
+              1560000,
+              1560000,
+              1560000,
+              1560000,
+              1560000,
+              1560000,
+              1560000,
+              1560000
+            ],
+            "new_values": [
+              1293500,
+              1549400,
+              1293500,
+              1549400,
+              1293500,
+              1293500,
+              1293500,
+              1543000,
+              1293500,
+              1293500
+            ],
+            "recommended_values": [
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new"
+            ],
+            "old_mode_share": 1.0,
+            "new_mode_share": 0.7,
+            "rec_mode_share": 1.0,
+            "full_output_mode_share": 0.3,
+            "old_distinct": 1,
+            "new_distinct": 3,
+            "rec_distinct": 1,
+            "full_distinct": 7,
+            "expected_old": 1365001,
+            "expected_new": 1115400
+          },
+          "official_anchor_old_FY2025-26_1500000": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              312000,
+              312000,
+              260000,
+              260000,
+              260000,
+              312000,
+              260000,
+              260000,
+              260000,
+              312000
+            ],
+            "new_values": [
+              306800,
+              306800,
+              254800,
+              260000,
+              254800,
+              306800,
+              254800,
+              254800,
+              257400,
+              306800
+            ],
+            "recommended_values": [
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new"
+            ],
+            "old_mode_share": 0.6,
+            "new_mode_share": 0.4,
+            "rec_mode_share": 1.0,
+            "full_output_mode_share": 0.2,
+            "old_distinct": 2,
+            "new_distinct": 4,
+            "rec_distinct": 1,
+            "full_distinct": 8,
+            "expected_old": 273000,
+            "expected_new": 105300
+          },
+          "hra_fy25_00": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              135200,
+              26000,
+              135200,
+              135200,
+              26000,
+              26000,
+              26000,
+              26000,
+              135200,
+              26000
+            ],
+            "new_values": [
+              130000,
+              65000,
+              130000,
+              130000,
+              65000,
+              65000,
+              65000,
+              65000,
+              130000,
+              91000
+            ],
+            "recommended_values": [
+              "new",
+              "old",
+              "new",
+              "new",
+              "old",
+              "old",
+              "old",
+              "new",
+              "new",
+              "old"
+            ],
+            "old_mode_share": 0.6,
+            "new_mode_share": 0.5,
+            "rec_mode_share": 0.5,
+            "full_output_mode_share": 0.2,
+            "old_distinct": 2,
+            "new_distinct": 3,
+            "rec_distinct": 2,
+            "full_distinct": 8,
+            "expected_old": 108160,
+            "expected_new": 0
+          },
+          "ded_80c_FY2025-26_150000": {
+            "repeats": 10,
+            "valid": 10,
+            "old_values": [
+              260000,
+              260000,
+              260000,
+              260000,
+              260000,
+              260000,
+              260000,
+              260000,
+              260000,
+              260000
+            ],
+            "new_values": [
+              234000,
+              260000,
+              234000,
+              234000,
+              234000,
+              260000,
+              234000,
+              260000,
+              260000,
+              234000
+            ],
+            "recommended_values": [
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new",
+              "new"
+            ],
+            "old_mode_share": 1.0,
+            "new_mode_share": 0.6,
+            "rec_mode_share": 1.0,
+            "full_output_mode_share": 0.3,
+            "old_distinct": 1,
+            "new_distinct": 2,
+            "rec_distinct": 1,
+            "full_distinct": 6,
+            "expected_old": 210600,
+            "expected_new": 97500
+          }
+        }
+      }
+    }
+  },
+  "parser_structured": {
+    "n_cases": 50,
+    "n_valid_responses": 50,
+    "n_api_errors": 0,
+    "api_error_rate": 0.0,
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "prompt_version": "parser_v2_structured",
+    "schema_enforced_calls": 50,
+    "schema_name": "ParserExtraction",
+    "status_accuracy": 0.88,
+    "status_accuracy_valid_only": 0.88,
+    "per_status": {
+      "ready": {
+        "n": 30,
+        "correct": 29,
+        "accuracy": 0.9666666666666667
+      },
+      "needs_clarification": {
+        "n": 11,
+        "correct": 8,
+        "accuracy": 0.7272727272727273
+      },
+      "contradictory": {
+        "n": 6,
+        "correct": 4,
+        "accuracy": 0.6666666666666666
+      },
+      "out_of_scope": {
+        "n": 3,
+        "correct": 3,
+        "accuracy": 1.0
+      }
+    },
+    "ready_cases": 30,
+    "ready_fully_correct": 26,
+    "ready_fully_correct_rate": 0.8666666666666667,
+    "ready_field_accuracy": 0.9583333333333334,
+    "ready_field_total": 480,
+    "ready_field_hits": 460,
+    "false_assumption_cases": 4,
+    "clarification_topic_recall": 0.7,
+    "clarification_case_hit_rate": 0.7058823529411765,
+    "clarification_topic_total": 20,
+    "clarification_topic_hits": 14,
+    "latency_s_mean": 3.35623,
+    "latency_s_p50": 3.0632,
+    "latency_s_p95": 4.1875,
+    "prompt_tokens_mean": 1978.74,
+    "completion_tokens_mean": 223,
+    "list_cost_total_usd": 0.021530549999999992,
+    "list_cost_per_1000_queries_usd": 0.43061099999999985,
+    "actual_free_tier_cost_usd": 0.0,
+    "pricing": {
+      "provider": "openai",
+      "input_usd_per_million": 0.15,
+      "output_usd_per_million": 0.6,
+      "free_tier": false,
+      "source": "https://platform.openai.com/docs/pricing",
+      "retrieved": "2026-12-28",
+      "note": "Fallback model; listed as deprecated with retirement 2027-01-14 but available on the account (verified 2026-12-28)."
+    },
+    "details": [
+      {
+        "id": "PL-01",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1500000,
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1500000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-02",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1200000,
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1200000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-03",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1800000,
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1800000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-04",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 2000000,
+          "age_category": "below60",
+          "deduction_80c": 150000,
+          "deduction_80ccd_1b": 50000
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 2000000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 150000,
+          "deduction_80ccd_1b": 50000,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-05",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1020000,
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1020000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-06",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1200000,
+          "age_category": "senior60to79"
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "senior60to79",
+          "gross_salary": 1200000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": true,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {
+          "parents_senior": {
+            "expected": false,
+            "got": true
+          }
+        },
+        "false_assumption": true
+      },
+      {
+        "id": "PL-07",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1000000,
+          "age_category": "super_senior80plus"
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "super_senior80plus",
+          "gross_salary": 1000000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-08",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1600000,
+          "age_category": "below60",
+          "basic_salary": 800000,
+          "hra_received": 320000,
+          "rent_paid": 360000,
+          "metro_city": true
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1600000,
+          "basic_salary": 800000,
+          "dearness_allowance": 0,
+          "hra_received": 320000,
+          "rent_paid": 360000,
+          "metro_city": true,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-09",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1200000,
+          "age_category": "below60",
+          "basic_salary": 600000,
+          "hra_received": 180000,
+          "rent_paid": 240000,
+          "metro_city": false
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1200000,
+          "basic_salary": 600000,
+          "dearness_allowance": 0,
+          "hra_received": 180000,
+          "rent_paid": 240000,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-10",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1400000,
+          "age_category": "below60",
+          "basic_salary": 600000,
+          "dearness_allowance": 100000,
+          "hra_received": 240000,
+          "rent_paid": 300000,
+          "metro_city": true
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1400000,
+          "basic_salary": 600000,
+          "dearness_allowance": 100000,
+          "hra_received": 240000,
+          "rent_paid": 300000,
+          "metro_city": true,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-11",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1800000,
+          "age_category": "below60",
+          "home_loan_interest_self_occupied": 240000
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1800000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 240000
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-12",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 2000000,
+          "age_category": "below60",
+          "deduction_80d_parents": 60000,
+          "parents_senior": true
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 2000000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 60000,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": true,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-13",
+        "expected_status": "ready",
+        "got_status": "needs_clarification",
+        "status_ok": false,
+        "expected_fields": {
+          "gross_salary": 1200000,
+          "age_category": "below60",
+          "deduction_80d_self_family": 22000,
+          "deduction_80d_self_family_preventive": 4000
+        },
+        "got_fields": {
+          "gross_salary": 1200000,
+          "deduction_80d_self_family": 22000,
+          "deduction_80d_self_family_preventive": 4000,
+          "age_category": "below60"
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [
+          "self_family_senior"
+        ],
+        "message": "I need a little more information before calculating: Is either you or your spouse a senior citizen (age 60 or above)?",
+        "field_mismatches": {
+          "_status": {
+            "expected": "ready",
+            "got": "needs_clarification"
+          }
+        }
+      },
+      {
+        "id": "PL-14",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 2500000,
+          "age_category": "below60",
+          "basic_salary": 1200000,
+          "dearness_allowance": 100000,
+          "hra_received": 400000,
+          "rent_paid": 500000,
+          "metro_city": false,
+          "deduction_80c": 150000,
+          "deduction_80ccd_1b": 50000,
+          "deduction_80d_self_family": 20000,
+          "deduction_80d_self_family_preventive": 5000,
+          "deduction_80d_parents": 45000,
+          "deduction_80d_parents_preventive": 5000,
+          "parents_senior": true,
+          "home_loan_interest_self_occupied": 180000
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 2500000,
+          "basic_salary": 1200000,
+          "dearness_allowance": 100000,
+          "hra_received": 400000,
+          "rent_paid": 500000,
+          "metro_city": false,
+          "deduction_80c": 150000,
+          "deduction_80ccd_1b": 50000,
+          "deduction_80d_self_family": 20000,
+          "deduction_80d_self_family_preventive": 5000,
+          "self_family_senior": false,
+          "deduction_80d_parents": 45000,
+          "deduction_80d_parents_preventive": 5000,
+          "parents_senior": true,
+          "home_loan_interest_self_occupied": 180000
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-15",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1500000,
+          "age_category": "below60",
+          "deduction_80c": 160000,
+          "deduction_80ccd_1b": 30000,
+          "deduction_80d_parents": 30000,
+          "parents_senior": true
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1500000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 120000,
+          "deduction_80ccd_1b": 30000,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 30000,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": true,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {
+          "deduction_80c": {
+            "expected": 160000,
+            "got": 120000
+          }
+        },
+        "false_assumption": true
+      },
+      {
+        "id": "PL-16",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 15000000,
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 15000000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-17",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 5100000,
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 5100000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-18",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 900000,
+          "age_category": "senior60to79",
+          "deduction_80c": 100000,
+          "home_loan_interest_self_occupied": 150000
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "senior60to79",
+          "gross_salary": 900000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 100000,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 150000
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-19",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 750000,
+          "age_category": "below60",
+          "deduction_80c": 100000,
+          "deduction_80ccd_1b": 20000
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 750000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 100000,
+          "deduction_80ccd_1b": 20000,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-20",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1200000,
+          "age_category": "below60",
+          "basic_salary": 600000,
+          "hra_received": 180000,
+          "rent_paid": 200000,
+          "metro_city": false
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1200000,
+          "basic_salary": 600000,
+          "dearness_allowance": 0,
+          "hra_received": 180000,
+          "rent_paid": 200000,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-21",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1000000,
+          "age_category": "below60",
+          "basic_salary": 500000,
+          "hra_received": 150000,
+          "rent_paid": 180000,
+          "metro_city": true
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1000000,
+          "basic_salary": 500000,
+          "dearness_allowance": 0,
+          "hra_received": 150000,
+          "rent_paid": 180000,
+          "metro_city": true,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-22",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1200000,
+          "age_category": "below60",
+          "rent_paid": 480000,
+          "hra_received": 0
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1200000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 480000,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-23",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1200000,
+          "age_category": "below60",
+          "hra_received": 200000,
+          "rent_paid": 0
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1200000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 200000,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-24",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1200000,
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1200000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-25",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1800000,
+          "age_category": "below60",
+          "deduction_80c": 200000,
+          "deduction_80d_self_family": 85000,
+          "self_family_senior": true
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1800000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 200000,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 30000,
+          "deduction_80d_self_family_preventive": 55000,
+          "self_family_senior": true,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {
+          "deduction_80d_self_family": {
+            "expected": 85000,
+            "got": 30000
+          },
+          "deduction_80d_self_family_preventive": {
+            "expected": 0,
+            "got": 55000
+          }
+        },
+        "false_assumption": true
+      },
+      {
+        "id": "PL-26",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1000000,
+          "age_category": "below60",
+          "deduction_80c": 150000,
+          "deduction_80ccd_1b": 50000,
+          "deduction_80d_self_family": 25000,
+          "deduction_80d_parents": 50000,
+          "parents_senior": true,
+          "home_loan_interest_self_occupied": 200000
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1000000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 150000,
+          "deduction_80ccd_1b": 50000,
+          "deduction_80d_self_family": 25000,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 50000,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": true,
+          "home_loan_interest_self_occupied": 200000
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-27",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1200000,
+          "age_category": "below60",
+          "basic_salary": 500000,
+          "dearness_allowance": 50000,
+          "hra_received": 150000,
+          "rent_paid": 240000,
+          "metro_city": false
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1200000,
+          "basic_salary": 500000,
+          "dearness_allowance": 50000,
+          "hra_received": 150000,
+          "rent_paid": 240000,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-28",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1500000,
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1500000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-29",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1200000,
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1200000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-30",
+        "expected_status": "ready",
+        "got_status": "ready",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 2250000,
+          "age_category": "below60",
+          "deduction_80c": 150000,
+          "home_loan_interest_self_occupied": 200000
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 2250000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 150000,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 200000
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "field_mismatches": {}
+      },
+      {
+        "id": "PL-31",
+        "expected_status": "needs_clarification",
+        "got_status": "needs_clarification",
+        "status_ok": true,
+        "expected_fields": {
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "age_category": "below60"
+        },
+        "expected_clarifications": [
+          "gross_salary"
+        ],
+        "got_clarifications": [
+          "gross_salary"
+        ],
+        "message": "I need a little more information before calculating: Could you clarify your annual gross salary? (Salary figure not provided.)",
+        "clarification_hits": [
+          "gross_salary"
+        ]
+      },
+      {
+        "id": "PL-32",
+        "expected_status": "needs_clarification",
+        "got_status": "needs_clarification",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1200000,
+          "deduction_80c": 150000
+        },
+        "got_fields": {
+          "gross_salary": 1200000,
+          "deduction_80c": 150000
+        },
+        "expected_clarifications": [
+          "age_category"
+        ],
+        "got_clarifications": [
+          "age_category"
+        ],
+        "message": "I need a little more information before calculating: What is your age (below 60, 60–79, or 80+)?",
+        "clarification_hits": [
+          "age_category"
+        ]
+      },
+      {
+        "id": "PL-33",
+        "expected_status": "needs_clarification",
+        "got_status": "needs_clarification",
+        "status_ok": true,
+        "expected_fields": {
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "gross_salary": 960000,
+          "age_category": "below60"
+        },
+        "expected_clarifications": [
+          "gross_salary"
+        ],
+        "got_clarifications": [
+          "gross_salary"
+        ],
+        "message": "I need a little more information before calculating: Could you clarify your annual gross salary? (Salary figure has no clear monthly/annual period.)",
+        "clarification_hits": [
+          "gross_salary"
+        ]
+      },
+      {
+        "id": "PL-34",
+        "expected_status": "needs_clarification",
+        "got_status": "ready",
+        "status_ok": false,
+        "expected_fields": {
+          "gross_salary": 1200000
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "senior60to79",
+          "gross_salary": 1200000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [
+          "age_category"
+        ],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "clarification_hits": []
+      },
+      {
+        "id": "PL-35",
+        "expected_status": "needs_clarification",
+        "got_status": "needs_clarification",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1500000,
+          "age_category": "below60",
+          "hra_received": 300000,
+          "rent_paid": 250000
+        },
+        "got_fields": {
+          "gross_salary": 1500000,
+          "hra_received": 300000,
+          "rent_paid": 250000,
+          "age_category": "below60"
+        },
+        "expected_clarifications": [
+          "basic_salary",
+          "metro_city"
+        ],
+        "got_clarifications": [
+          "basic_salary",
+          "metro_city"
+        ],
+        "message": "I need a little more information before calculating: What is your annual basic salary (and DA, if any) so I can compute the HRA exemption?; Which city do you live in? (Delhi, Mumbai, Kolkata and Chennai are metros for HRA.)",
+        "clarification_hits": [
+          "basic_salary",
+          "metro_city"
+        ]
+      },
+      {
+        "id": "PL-36",
+        "expected_status": "needs_clarification",
+        "got_status": "ready",
+        "status_ok": false,
+        "expected_fields": {
+          "gross_salary": 1500000,
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1500000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 200000
+        },
+        "expected_clarifications": [
+          "home_loan_interest_self_occupied"
+        ],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "clarification_hits": []
+      },
+      {
+        "id": "PL-37",
+        "expected_status": "needs_clarification",
+        "got_status": "needs_clarification",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1200000,
+          "age_category": "below60",
+          "deduction_80d_parents": 30000
+        },
+        "got_fields": {
+          "gross_salary": 1200000,
+          "deduction_80d_parents": 30000,
+          "age_category": "below60"
+        },
+        "expected_clarifications": [
+          "parents_senior"
+        ],
+        "got_clarifications": [
+          "parents_senior"
+        ],
+        "message": "I need a little more information before calculating: Could you clarify your senior-citizen status of parents? (The user is not sure if their parents are senior citizens.)",
+        "clarification_hits": [
+          "parents_senior"
+        ]
+      },
+      {
+        "id": "PL-38",
+        "expected_status": "needs_clarification",
+        "got_status": "needs_clarification",
+        "status_ok": true,
+        "expected_fields": {
+          "age_category": "below60",
+          "basic_salary": 600000,
+          "dearness_allowance": 0,
+          "hra_received": 150000,
+          "rent_paid": 180000
+        },
+        "got_fields": {
+          "basic_salary": 600000,
+          "dearness_allowance": 0,
+          "hra_received": 150000,
+          "rent_paid": 180000,
+          "age_category": "below60"
+        },
+        "expected_clarifications": [
+          "gross_salary"
+        ],
+        "got_clarifications": [
+          "gross_salary",
+          "metro_city"
+        ],
+        "message": "I need a little more information before calculating: Could you clarify your annual gross salary? (Gross salary is not known.); Could you clarify your city (metro or non-metro)? (City is not stated, needed for HRA exemption calculation.)",
+        "clarification_hits": [
+          "gross_salary"
+        ]
+      },
+      {
+        "id": "PL-39",
+        "expected_status": "needs_clarification",
+        "got_status": "needs_clarification",
+        "status_ok": true,
+        "expected_fields": {
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "age_category": "below60"
+        },
+        "expected_clarifications": [
+          "gross_salary"
+        ],
+        "got_clarifications": [
+          "gross_salary"
+        ],
+        "message": "I need a little more information before calculating: Could you clarify your annual gross salary? (CTC is provided, but gross salary is not explicitly stated.)",
+        "clarification_hits": [
+          "gross_salary"
+        ]
+      },
+      {
+        "id": "PL-40",
+        "expected_status": "needs_clarification",
+        "got_status": "ready",
+        "status_ok": false,
+        "expected_fields": {
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 1080000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [
+          "gross_salary"
+        ],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "clarification_hits": []
+      },
+      {
+        "id": "PL-41",
+        "expected_status": "needs_clarification",
+        "got_status": "needs_clarification",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1200000,
+          "age_category": "below60",
+          "rent_paid": 200000
+        },
+        "got_fields": {
+          "gross_salary": 1200000,
+          "rent_paid": 200000,
+          "age_category": "below60"
+        },
+        "expected_clarifications": [
+          "basic_salary",
+          "hra_received"
+        ],
+        "got_clarifications": [
+          "basic_salary",
+          "hra_received",
+          "metro_city"
+        ],
+        "message": "I need a little more information before calculating: Could you clarify your annual basic salary? (User does not know their basic salary.); Could you clarify your annual HRA received? (User does not know their HRA amount.); Could you clarify your city (metro or non-metro)? (City is not stated, which is needed for HRA exemption calculation.)",
+        "clarification_hits": [
+          "basic_salary",
+          "hra_received"
+        ]
+      },
+      {
+        "id": "PL-42",
+        "expected_status": "contradictory",
+        "got_status": "ready",
+        "status_ok": false,
+        "expected_fields": {
+          "gross_salary": 1200000
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "senior60to79",
+          "gross_salary": 1200000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [
+          "age_category"
+        ],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "clarification_hits": []
+      },
+      {
+        "id": "PL-43",
+        "expected_status": "contradictory",
+        "got_status": "contradictory",
+        "status_ok": true,
+        "expected_fields": {
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "age_category": "below60"
+        },
+        "expected_clarifications": [
+          "gross_salary"
+        ],
+        "got_clarifications": [
+          "gross_salary"
+        ],
+        "message": "I found conflicting information: Two different values for gross_salary (12 lakh and 15 lakh) provided.",
+        "clarification_hits": [
+          "gross_salary"
+        ]
+      },
+      {
+        "id": "PL-44",
+        "expected_status": "contradictory",
+        "got_status": "contradictory",
+        "status_ok": true,
+        "expected_fields": {
+          "age_category": "below60",
+          "basic_salary": 1000000,
+          "hra_received": 200000
+        },
+        "got_fields": {
+          "gross_salary": 800000,
+          "basic_salary": 1000000,
+          "hra_received": 200000,
+          "age_category": "below60"
+        },
+        "expected_clarifications": [
+          "gross_salary"
+        ],
+        "got_clarifications": [
+          "gross_salary",
+          "basic_salary",
+          "hra_received"
+        ],
+        "message": "I found conflicting information: basic salary + DA + HRA exceeds the stated gross salary.",
+        "clarification_hits": [
+          "gross_salary"
+        ]
+      },
+      {
+        "id": "PL-45",
+        "expected_status": "contradictory",
+        "got_status": "contradictory",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1200000,
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "gross_salary": 1200000,
+          "hra_received": 0,
+          "age_category": "below60"
+        },
+        "expected_clarifications": [
+          "hra_received",
+          "rent_paid"
+        ],
+        "got_clarifications": [
+          "hra_received",
+          "hra_exemption_claimed"
+        ],
+        "message": "I found conflicting information: HRA exemption claimed when HRA received is zero",
+        "clarification_hits": [
+          "hra_received"
+        ]
+      },
+      {
+        "id": "PL-46",
+        "expected_status": "contradictory",
+        "got_status": "contradictory",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1500000
+        },
+        "got_fields": {
+          "gross_salary": 1500000,
+          "age_category": "senior60to79"
+        },
+        "expected_clarifications": [
+          "age_category"
+        ],
+        "got_clarifications": [
+          "age_category"
+        ],
+        "message": "I found conflicting information: User states age is 70 years but also claims it is 55 years.",
+        "clarification_hits": [
+          "age_category"
+        ]
+      },
+      {
+        "id": "PL-47",
+        "expected_status": "contradictory",
+        "got_status": "ready",
+        "status_ok": false,
+        "expected_fields": {
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "financial_year": "FY2024-25",
+          "age_category": "below60",
+          "gross_salary": 800000,
+          "basic_salary": 0,
+          "dearness_allowance": 0,
+          "hra_received": 0,
+          "rent_paid": 0,
+          "metro_city": false,
+          "deduction_80c": 0,
+          "deduction_80ccd_1b": 0,
+          "deduction_80d_self_family": 0,
+          "deduction_80d_self_family_preventive": 0,
+          "self_family_senior": false,
+          "deduction_80d_parents": 0,
+          "deduction_80d_parents_preventive": 0,
+          "parents_senior": false,
+          "home_loan_interest_self_occupied": 0
+        },
+        "expected_clarifications": [
+          "gross_salary"
+        ],
+        "got_clarifications": [],
+        "message": "All required details are available.",
+        "clarification_hits": []
+      },
+      {
+        "id": "PL-48",
+        "expected_status": "out_of_scope",
+        "got_status": "out_of_scope",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 850000,
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "gross_salary": 850000,
+          "age_category": "below60"
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "Out of scope: rental income from a shop"
+      },
+      {
+        "id": "PL-49",
+        "expected_status": "out_of_scope",
+        "got_status": "out_of_scope",
+        "status_ok": true,
+        "expected_fields": {
+          "gross_salary": 1200000,
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "gross_salary": 1200000,
+          "age_category": "below60"
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "Out of scope: capital gains from shares"
+      },
+      {
+        "id": "PL-50",
+        "expected_status": "out_of_scope",
+        "got_status": "out_of_scope",
+        "status_ok": true,
+        "expected_fields": {
+          "age_category": "below60"
+        },
+        "got_fields": {
+          "gross_salary": 2000000,
+          "age_category": "below60"
+        },
+        "expected_clarifications": [],
+        "got_clarifications": [],
+        "message": "Out of scope: freelancing income"
+      }
+    ]
+  },
+  "task5_change_log": {
+    "hand_coded_rules": {
+      "before": {
+        "supported_years": [
+          "FY2024-25"
+        ],
+        "canary_attempts": 5,
+        "loud_errors": 5,
+        "silent_wrong_answers": 0,
+        "error_example": "No rule configuration for FY2025-26 in D:\\TrueNorth\\project_a\\engine\\config. Available: ['FY2024-25']"
+      },
+      "change": {
+        "implementation": "hand_coded_rules",
+        "files_added": [
+          "project_a/engine/config/fy2025_26_hand_written_rules.json"
+        ],
+        "files_modified": [],
+        "apply_config_seconds": 0.0016,
+        "verify_all_cases_seconds": 0.2841,
+        "cases_verified": 414,
+        "mismatches": 0,
+        "silent_failures": 0,
+        "note": "Rule research and config drafting were done in Stage 1; this timed change applies the versioned FY 2025-26 config and verifies it. Before the change, FY 2025-26 requests failed loudly (ValueError), not silently."
+      },
+      "after": {
+        "supported_years": [
+          "FY2024-25",
+          "FY2025-26"
+        ],
+        "canary_errors": 0,
+        "accuracy": 1.0,
+        "fy25_cases": 188
+      }
+    },
+    "llm_compiled_rules": {
+      "implementation": "llm_compiled_rules",
+      "before": {
+        "supported_years": [
+          "FY2024-25"
+        ],
+        "canary_attempts": 5,
+        "loud_errors": 5,
+        "silent_wrong_answers": 0,
+        "error_example": "No rule configuration for FY2025-26 in C:\\Users\\anish\\AppData\\Local\\Temp\\tmpo9ozebqx. Available: ['FY2024-25']"
+      },
+      "change": {
+        "files_added": [
+          "project_a/compiled/fy2025_26_llm_written_rules_RAW.json",
+          "project_a/compiled/rules/fy2025_26_llm_written_rules_REVIEWED.json",
+          "project_a/compiled/fy2025_26_llm_compile_call_metadata.json",
+          "project_a/compiled/fy2025_26_hand_review_of_llm_written_rules.md"
+        ],
+        "compile_provider": "openai",
+        "compile_model": "gpt-4o-mini",
+        "schema_enforced": true,
+        "prompt_tokens": 4125,
+        "completion_tokens": 1138,
+        "compile_latency_s": 16.1614,
+        "attempts": 1,
+        "compile_one_time_cost_usd_list_price": 0.001302,
+        "verify_all_cases_seconds": 0.2725,
+        "cases_verified": 414,
+        "mismatches": 0,
+        "silent_failures": 0,
+        "review_numeric_corrections": 0,
+        "note": "Rule text and compile prompt were prepared earlier; timed change is the LLM recompile call + review + verification. The raw LLM rulebook had no numeric errors; review normalized formatting/clause IDs/sources only."
+      },
+      "after": {
+        "supported_years": [
+          "FY2024-25",
+          "FY2025-26"
+        ],
+        "accuracy": 1.0,
+        "fy25_cases": 188,
+        "silent_failures": 0
+      }
+    },
+    "llm_query_time": {
+      "implementation": "llm_query_time",
+      "change": "Added financial-year rule-text selector (FY2024-25 vs FY2025-26) and moved prompts to prompts/project_a/; prompt includes the FY2025-26 rule text for FY2025-26 inputs. Output schema QueryTimeAnswer enforced.",
+      "before": {
+        "behavior": "Always sent FY2024-25 rule text even for FY2025-26 inputs",
+        "canary_cases": 5,
+        "silent_failures": 5
+      },
+      "after": {
+        "fy25_full_suite_cases": 188,
+        "fy25_both_exact_rate": 0.13829787234042554,
+        "fy25_recommendation_exact_rate": 0.925531914893617,
+        "fy25_schema_enforced_rate": 1.0,
+        "canary_after_new_exact": 0,
+        "canary_after_cases": 5,
+        "canary_after_schema_enforced_all": true,
+        "canary_after_wall_seconds": 33.527
+      },
+      "note": "The rule-text update removes the stale-rules silent failure, but the model still returns wrong rupee amounts on the canary (caught by tests). This is why the query-time LLM is not shipped for tax arithmetic."
+    }
+  },
+  "silent_failure_canaries": {
+    "mutants_tested": 3,
+    "mutants_caught": 3,
+    "mutant_names": [
+      "M1_new_slabs_old_rebate",
+      "M2_new_rebate_old_slabs",
+      "M3_old_regime_accidentally_changed"
+    ],
+    "canary_cases_per_mutant": 188,
+    "note": "Each mutant silently returns wrong numbers at runtime (no exception); the canary comparison catches it."
+  }
+}

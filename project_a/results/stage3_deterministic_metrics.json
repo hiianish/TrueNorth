@@ -1,0 +1,146 @@
+{
+  "total_cases": 414,
+  "by_year_cases": {
+    "FY2024-25": 226,
+    "FY2025-26": 188
+  },
+  "engines": {
+    "hand_coded_rules": {
+      "all_cases": {
+        "engine": "hand_coded_rules",
+        "n_cases": 414,
+        "exact_full_fields": 414,
+        "exact_full_fields_rate": 1.0,
+        "determinism_repeats": 10,
+        "deterministic_full_suite": true,
+        "determinism_calls": 4140,
+        "determinism_elapsed_s": 3.2284,
+        "single_request_latency_ms_mean": 0.6503415460459852,
+        "single_request_latency_ms_p50": 0.6342999986372888,
+        "single_request_latency_ms_p95": 0.8676999714225531,
+        "trace_amount_steps_with_clause": 12928,
+        "trace_clause_coverage": 1.0,
+        "api_cost_per_1000_requests_usd": 0.0,
+        "compute_cost_per_1000_requests_usd_assumption": 7.226017178288724e-06,
+        "cloud_assumption_usd_per_vcpu_hour": 0.04
+      },
+      "FY2024-25": {
+        "engine": "hand_coded_rules",
+        "n_cases": 226,
+        "exact_full_fields": 226,
+        "exact_full_fields_rate": 1.0,
+        "determinism_repeats": 10,
+        "deterministic_full_suite": true,
+        "determinism_calls": 2260,
+        "determinism_elapsed_s": 1.7651,
+        "single_request_latency_ms_mean": 0.657687612203469,
+        "single_request_latency_ms_p50": 0.6475000409409404,
+        "single_request_latency_ms_p95": 0.8444000268355012,
+        "trace_amount_steps_with_clause": 7071,
+        "trace_clause_coverage": 1.0,
+        "api_cost_per_1000_requests_usd": 0.0,
+        "compute_cost_per_1000_requests_usd_assumption": 7.307640135594101e-06,
+        "cloud_assumption_usd_per_vcpu_hour": 0.04
+      },
+      "FY2025-26": {
+        "engine": "hand_coded_rules",
+        "n_cases": 188,
+        "exact_full_fields": 188,
+        "exact_full_fields_rate": 1.0,
+        "determinism_repeats": 10,
+        "deterministic_full_suite": true,
+        "determinism_calls": 1880,
+        "determinism_elapsed_s": 1.4387,
+        "single_request_latency_ms_mean": 0.619561167463581,
+        "single_request_latency_ms_p50": 0.6421500002034009,
+        "single_request_latency_ms_p95": 0.9720000671222806,
+        "trace_amount_steps_with_clause": 5857,
+        "trace_clause_coverage": 1.0,
+        "api_cost_per_1000_requests_usd": 0.0,
+        "compute_cost_per_1000_requests_usd_assumption": 6.884012971817567e-06,
+        "cloud_assumption_usd_per_vcpu_hour": 0.04
+      }
+    },
+    "llm_compiled_rules": {
+      "all_cases": {
+        "engine": "llm_compiled_rules",
+        "n_cases": 414,
+        "exact_full_fields": 414,
+        "exact_full_fields_rate": 1.0,
+        "determinism_repeats": 10,
+        "deterministic_full_suite": true,
+        "determinism_calls": 4140,
+        "determinism_elapsed_s": 3.1576,
+        "single_request_latency_ms_mean": 0.6425437207585696,
+        "single_request_latency_ms_p50": 0.6365500739775598,
+        "single_request_latency_ms_p95": 0.9056000271812081,
+        "trace_amount_steps_with_clause": 12928,
+        "trace_clause_coverage": 1.0,
+        "api_cost_per_1000_requests_usd": 0.0,
+        "compute_cost_per_1000_requests_usd_assumption": 7.139374675095218e-06,
+        "cloud_assumption_usd_per_vcpu_hour": 0.04
+      },
+      "FY2024-25": {
+        "engine": "llm_compiled_rules",
+        "n_cases": 226,
+        "exact_full_fields": 226,
+        "exact_full_fields_rate": 1.0,
+        "determinism_repeats": 10,
+        "deterministic_full_suite": true,
+        "determinism_calls": 2260,
+        "determinism_elapsed_s": 1.7747,
+        "single_request_latency_ms_mean": 0.468500441175152,
+        "single_request_latency_ms_p50": 0.41604996658861637,
+        "single_request_latency_ms_p95": 0.6188999395817518,
+        "trace_amount_steps_with_clause": 7071,
+        "trace_clause_coverage": 1.0,
+        "api_cost_per_1000_requests_usd": 0.0,
+        "compute_cost_per_1000_requests_usd_assumption": 5.205560457501689e-06,
+        "cloud_assumption_usd_per_vcpu_hour": 0.04
+      },
+      "FY2025-26": {
+        "engine": "llm_compiled_rules",
+        "n_cases": 188,
+        "exact_full_fields": 188,
+        "exact_full_fields_rate": 1.0,
+        "determinism_repeats": 10,
+        "deterministic_full_suite": true,
+        "determinism_calls": 1880,
+        "determinism_elapsed_s": 1.558,
+        "single_request_latency_ms_mean": 0.7120404235196319,
+        "single_request_latency_ms_p50": 0.6482499302364886,
+        "single_request_latency_ms_p95": 1.0171999456360936,
+        "trace_amount_steps_with_clause": 5857,
+        "trace_clause_coverage": 1.0,
+        "api_cost_per_1000_requests_usd": 0.0,
+        "compute_cost_per_1000_requests_usd_assumption": 7.911560261329244e-06,
+        "cloud_assumption_usd_per_vcpu_hour": 0.04
+      },
+      "compile_calls": [
+        {
+          "financial_year": "FY2024-25",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "prompt_tokens": 3245,
+          "completion_tokens": 1713,
+          "latency_s": 3.7092,
+          "attempts": 2,
+          "schema_enforced": false,
+          "one_time_cost_usd_list_price": 0.005256
+        },
+        {
+          "financial_year": "FY2025-26",
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "prompt_tokens": 4125,
+          "completion_tokens": 1138,
+          "latency_s": 16.1614,
+          "attempts": 1,
+          "schema_enforced": true,
+          "one_time_cost_usd_list_price": 0.00130155
+        }
+      ],
+      "total_one_time_compile_cost_usd_list_price": 0.0065575500000000005
+    }
+  }
+}

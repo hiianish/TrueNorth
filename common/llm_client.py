@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
+from pydantic import BaseModel
 
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
@@ -37,6 +38,8 @@ class LLMResponse:
     raw_usage: dict[str, Any] = field(default_factory=dict)
     finish_reason: str | None = None
     error: str | None = None
+    schema_enforced: bool = False
+    schema_name: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -119,8 +122,20 @@ class LLMClient:
                 text, prompt_tokens, completion_tokens, raw_usage, finish_reason = resp
                 latency = time.perf_counter() - started
                 parsed = None
+                schema_enforced = False
+                schema_name = None
                 if json_mode:
                     parsed = _parse_json_lenient(text)
+                if response_schema is not None:
+                    if parsed is None:
+                        raise ValueError("No JSON object found for structured output validation")
+                    schema_enforced = True
+                    if isinstance(response_schema, type) and issubclass(response_schema, BaseModel):
+                        validated = response_schema.model_validate(parsed)
+                        parsed = validated.model_dump(by_alias=True)
+                        schema_name = response_schema.__name__
+                    else:
+                        schema_name = "json_schema_dict"
                 return LLMResponse(
                     text=text,
                     parsed=parsed,
@@ -133,6 +148,8 @@ class LLMClient:
                     attempts=attempt,
                     raw_usage=raw_usage,
                     finish_reason=finish_reason,
+                    schema_enforced=schema_enforced,
+                    schema_name=schema_name,
                 )
             except Exception as exc:  # retry on rate limit / transient / JSON issues
                 last_error = exc
@@ -144,7 +161,8 @@ class LLMClient:
                         "deadline", "timeout", "Timeout", "overloaded", "disconnected",
                         "RemoteProtocolError", "peer closed", "Connection", "ServerError",
                         "ReadError", "ConnectError", "BrokenPipe", "JSONDecodeError",
-                        "No JSON object found", "Malformed JSON",
+                        "No JSON object found", "Malformed JSON", "ValidationError",
+                        "validation error",
                     )
                 )
                 if attempt >= self.max_attempts or not retryable:
@@ -213,10 +231,29 @@ class LLMClient:
             "temperature": temperature,
             "max_tokens": max_tokens,
         }
-        if json_mode:
-            kwargs["response_format"] = {"type": "json_object"}
-        result = self._client.chat.completions.create(**kwargs)
-        text = result.choices[0].message.content or ""
+        is_pydantic = isinstance(response_schema, type) and issubclass(response_schema, BaseModel)
+        if is_pydantic:
+            # OpenAI Structured Outputs: provider-enforced strict JSON schema from the Pydantic model.
+            kwargs["response_format"] = response_schema
+            result = self._client.chat.completions.parse(**kwargs)
+            message = result.choices[0].message
+            if getattr(message, "refusal", None):
+                raise ValueError(f"OpenAI refused structured output: {message.refusal}")
+            parsed_obj = getattr(message, "parsed", None)
+            if parsed_obj is not None:
+                text = parsed_obj.model_dump_json(by_alias=True) if hasattr(parsed_obj, "model_dump_json") else str(parsed_obj)
+            else:
+                text = message.content or ""
+        else:
+            if json_mode:
+                kwargs["response_format"] = {"type": "json_object"}
+            if response_schema is not None:
+                kwargs["response_format"] = {
+                    "type": "json_schema",
+                    "json_schema": {"name": "structured_output", "strict": True, "schema": response_schema},
+                }
+            result = self._client.chat.completions.create(**kwargs)
+            text = result.choices[0].message.content or ""
         usage = result.usage
         prompt_tokens = int(getattr(usage, "prompt_tokens", 0) or 0)
         completion_tokens = int(getattr(usage, "completion_tokens", 0) or 0)

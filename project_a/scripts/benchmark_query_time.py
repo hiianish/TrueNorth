@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT))
 
 from common.llm_client import LLMClient, LLMError  # noqa: E402
 from common.pricing import MODEL_PRICING, estimate_cost_usd  # noqa: E402
-from project_a.llm_query_time.engine import QueryTimeLLMEngine, RULE_TEXT_PATH  # noqa: E402
+from project_a.llm_query_time.engine import PROMPT_VERSION, QueryTimeLLMEngine, RULE_TEXT_PATH  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 RESULTS_DIR = ROOT / "project_a/results/query_time_baseline"
@@ -66,11 +66,27 @@ DETERMINISM_SUBSET = [
     "new_slab_FY2024-25_1500000_+1",
     "ded_80c_FY2024-25_150000",
 ]
+DETERMINISM_SUBSET_FY25 = [
+    "rebate_new_FY2025-26_1201000",
+    "rebate_new_FY2025-26_1250000",
+    "rebate_new_FY2025-26_1300000",
+    "new_slab_FY2025-26_1200000_+0",
+    "new_slab_FY2025-26_1600000_+0",
+    "surcharge_new_FY2025-26_5000000_+1",
+    "surcharge_old_FY2025-26_5000000_+1",
+    "official_anchor_old_FY2025-26_1500000",
+    "hra_fy25_00",
+    "ded_80c_FY2025-26_150000",
+]
 
 
-def load_cases() -> list[dict[str, Any]]:
+def determinism_subset(financial_year: str) -> list[str]:
+    return DETERMINISM_SUBSET_FY25 if financial_year == "FY2025-26" else DETERMINISM_SUBSET
+
+
+def load_cases(financial_year: str = "FY2024-25") -> list[dict[str, Any]]:
     data = json.loads((ROOT / "project_a/tests/test_cases.json").read_text(encoding="utf-8"))
-    return [c for c in data["cases"] if c["input"]["financial_year"] == "FY2024-25"]
+    return [c for c in data["cases"] if c["input"]["financial_year"] == financial_year]
 
 
 def allowed_clause_ids() -> set[str]:
@@ -84,14 +100,15 @@ def allowed_clause_ids() -> set[str]:
     return ids
 
 
-def call_one(case: dict[str, Any], model: str | None, phase: str, repeat: int | None = None) -> dict[str, Any]:
-    client = LLMClient(provider="gemini", model=model, temperature=0.0, max_output_tokens=2048, max_attempts=6)
+def call_one(case: dict[str, Any], model: str | None, phase: str, repeat: int | None = None, provider: str = "gemini") -> dict[str, Any]:
+    client = LLMClient(provider=provider, model=model, temperature=0.0, max_output_tokens=2048, max_attempts=6)
     engine = QueryTimeLLMEngine(client=client)
     t0 = time.perf_counter()
     record: dict[str, Any] = {
         "case_id": case["id"],
         "phase": phase,
         "repeat": repeat,
+        "provider": provider,
         "model": engine.model,
         "started_at": time.time(),
     }
@@ -102,6 +119,8 @@ def call_one(case: dict[str, Any], model: str | None, phase: str, repeat: int | 
                 "ok": isinstance(resp.parsed, dict),
                 "provider": resp.provider,
                 "model": resp.model,
+                "schema_enforced": resp.schema_enforced,
+                "schema_name": resp.schema_name,
                 "latency_s": resp.latency_s,
                 "wall_s": round(time.perf_counter() - t0, 4),
                 "prompt_tokens": resp.prompt_tokens,
@@ -118,8 +137,10 @@ def call_one(case: dict[str, Any], model: str | None, phase: str, repeat: int | 
         record.update(
             {
                 "ok": False,
-                "provider": "gemini",
+                "provider": provider,
                 "model": model or "unknown",
+                "schema_enforced": False,
+                "schema_name": None,
                 "latency_s": None,
                 "wall_s": round(time.perf_counter() - t0, 4),
                 "prompt_tokens": 0,
@@ -218,9 +239,11 @@ def summarize(records: list[dict[str, Any]], cases_by_id: dict[str, dict[str, An
     valid_scored = [s for s, r in zip(scored, records) if r.get("ok")]
     summary: dict[str, Any] = {
         "phase": phase,
-        "model": records[0]["model"] if records else None,
-        "provider": "gemini",
-        "prompt_version": "query_time_v1",
+        "model": next((r.get("model") for r in records if r.get("model")), None),
+        "provider": next((r.get("provider") for r in records if r.get("provider")), None),
+        "prompt_version": PROMPT_VERSION,
+        "schema_enforced_calls": sum(1 for r in valid_records if r.get("schema_enforced")),
+        "schema_name": next((r.get("schema_name") for r in valid_records if r.get("schema_name")), None),
         "n_calls": n,
         "n_valid_json": len(valid_records),
         "n_errors": n - len(valid_records),
@@ -254,7 +277,7 @@ def summarize(records: list[dict[str, Any]], cases_by_id: dict[str, dict[str, An
     return summary
 
 
-def run_phase_accuracy(cases: list[dict[str, Any]], outdir: Path, model: str | None, concurrency: int, limit: int | None = None, fresh: bool = False) -> list[dict[str, Any]]:
+def run_phase_accuracy(cases: list[dict[str, Any]], outdir: Path, model: str | None, concurrency: int, limit: int | None = None, fresh: bool = False, provider: str = "gemini") -> list[dict[str, Any]]:
     selected = cases[:limit] if limit else cases
     jsonl_path = outdir / "accuracy_predictions.jsonl"
     jsonl_path.parent.mkdir(parents=True, exist_ok=True)
@@ -276,7 +299,7 @@ def run_phase_accuracy(cases: list[dict[str, Any]], outdir: Path, model: str | N
     t0 = time.perf_counter()
     failed_recent: dict[str, dict[str, Any]] = {}
     with ThreadPoolExecutor(max_workers=concurrency) as ex:
-        futures = {ex.submit(call_one, c, model, "accuracy", None): c for c in to_run}
+        futures = {ex.submit(call_one, c, model, "accuracy", None, provider): c for c in to_run}
         with jsonl_path.open("a" if not fresh else "w", encoding="utf-8") as fh:
             for fut in as_completed(futures):
                 rec = fut.result()
@@ -310,9 +333,10 @@ def run_phase_accuracy(cases: list[dict[str, Any]], outdir: Path, model: str | N
     return records
 
 
-def run_phase_determinism(cases: list[dict[str, Any]], outdir: Path, model: str | None, concurrency: int, repeats: int = 10, limit: int | None = None, fresh: bool = False) -> list[dict[str, Any]]:
+def run_phase_determinism(cases: list[dict[str, Any]], outdir: Path, model: str | None, concurrency: int, repeats: int = 10, limit: int | None = None, fresh: bool = False, provider: str = "gemini") -> list[dict[str, Any]]:
     cases_by_id = {c["id"]: c for c in cases}
-    subset_ids = [cid for cid in DETERMINISM_SUBSET if cid in cases_by_id]
+    fy = cases[0]["input"]["financial_year"] if cases else "FY2024-25"
+    subset_ids = [cid for cid in determinism_subset(fy) if cid in cases_by_id]
     if limit:
         subset_ids = subset_ids[:limit]
     if len(subset_ids) < 5:
@@ -339,7 +363,7 @@ def run_phase_determinism(cases: list[dict[str, Any]], outdir: Path, model: str 
     completed = 0
     t0 = time.perf_counter()
     with ThreadPoolExecutor(max_workers=concurrency) as ex:
-        futures = [ex.submit(call_one, case, model, "determinism", rep) for case, rep in tasks]
+        futures = [ex.submit(call_one, case, model, "determinism", rep, provider) for case, rep in tasks]
         with jsonl_path.open("a" if (jsonl_path.exists() and not fresh) else "w", encoding="utf-8") as fh:
             for fut in as_completed(futures):
                 rec = fut.result()
@@ -428,8 +452,8 @@ def summarize_determinism(records: list[dict[str, Any]], subset_ids: list[str], 
     }
 
 
-def recompute(outdir: Path, phase: str) -> None:
-    cases_by_id = {c["id"]: c for c in load_cases()}
+def recompute(outdir: Path, phase: str, financial_year: str = "FY2024-25") -> None:
+    cases_by_id = {c["id"]: c for c in load_cases(financial_year)}
     path = outdir / ("accuracy_predictions.jsonl" if phase == "accuracy" else "determinism_predictions.jsonl")
     records = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     if phase == "accuracy":
@@ -443,7 +467,7 @@ def recompute(outdir: Path, phase: str) -> None:
                 best[cid] = r
             elif bool(r.get("ok")) == bool(best[cid].get("ok")) and (r.get("started_at", 0) >= best[cid].get("started_at", 0)):
                 best[cid] = r
-        ordered = [best[c["id"]] for c in load_cases() if c["id"] in best]
+        ordered = [best[c["id"]] for c in load_cases(financial_year) if c["id"] in best]
         (outdir / "accuracy_predictions.jsonl").write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in ordered) + "\n", encoding="utf-8")
         summary = summarize(ordered, cases_by_id, "accuracy")
         (outdir / "accuracy_summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -459,7 +483,9 @@ def recompute(outdir: Path, phase: str) -> None:
                 best_det[key] = r
             elif bool(r.get("ok")) == bool(best_det[key].get("ok")) and (r.get("started_at", 0) >= best_det[key].get("started_at", 0)):
                 best_det[key] = r
-        subset_ids = [cid for cid in DETERMINISM_SUBSET if cid in cases_by_id]
+        subset_ids = [cid for cid in determinism_subset(financial_year) if cid in cases_by_id]
+        if len(subset_ids) < 5:
+            subset_ids = [c["id"] for c in load_cases(financial_year)[:10]]
         repeats = max((k[1] for k in best_det), default=-1) + 1
         ordered = [best_det[k] for k in sorted(best_det)]
         (outdir / "determinism_predictions.jsonl").write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in ordered) + "\n", encoding="utf-8")
@@ -473,27 +499,29 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--phase", choices=["accuracy", "determinism", "all", "recompute-accuracy", "recompute-determinism"], default="all")
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--model", default=None)
+    parser.add_argument("--provider", choices=["gemini", "openai"], default="gemini")
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--repeats", type=int, default=10)
     parser.add_argument("--outdir", type=Path, default=RESULTS_DIR)
+    parser.add_argument("--financial-year", choices=["FY2024-25", "FY2025-26"], default="FY2024-25")
     parser.add_argument("--fresh", action="store_true", help="Ignore existing predictions and start over")
     args = parser.parse_args(argv)
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
-    cases = load_cases()
+    cases = load_cases(args.financial_year)
     args.outdir.mkdir(parents=True, exist_ok=True)
     if args.phase == "recompute-accuracy":
-        recompute(args.outdir, "accuracy")
+        recompute(args.outdir, "accuracy", args.financial_year)
         return 0
     if args.phase == "recompute-determinism":
-        recompute(args.outdir, "determinism")
+        recompute(args.outdir, "determinism", args.financial_year)
         return 0
     if args.phase in ("accuracy", "all"):
-        run_phase_accuracy(cases, args.outdir, args.model, args.concurrency, limit=args.limit, fresh=args.fresh)
+        run_phase_accuracy(cases, args.outdir, args.model, args.concurrency, limit=args.limit, fresh=args.fresh, provider=args.provider)
     if args.phase in ("determinism", "all"):
-        run_phase_determinism(cases, args.outdir, args.model, args.concurrency, repeats=args.repeats, limit=args.limit, fresh=args.fresh)
+        run_phase_determinism(cases, args.outdir, args.model, args.concurrency, repeats=args.repeats, limit=args.limit, fresh=args.fresh, provider=args.provider)
     return 0
 
 

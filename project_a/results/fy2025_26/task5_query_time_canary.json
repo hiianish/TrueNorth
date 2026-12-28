@@ -1,0 +1,160 @@
+{
+  "task": "Task 5 query-time LLM rule-text change canary",
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "prompt_version": "query_time_v3_structured",
+  "canary_cases": 5,
+  "before_rule_text": "FY2024-25",
+  "before_silent_failures": 5,
+  "after_new_exact": 0,
+  "after_old_exact": 0,
+  "after_schema_enforced_all": true,
+  "after_wall_seconds": 33.527,
+  "records": [
+    {
+      "case_id": "rebate_new_FY2025-26_1201000",
+      "gross_salary": 1276000,
+      "expected_fy25_new_total": 1040,
+      "expected_fy25_old_total": 187512,
+      "before_rule_text": "FY2024-25",
+      "before_ok": true,
+      "before_new_total": 234000,
+      "before_old_total": 235040,
+      "before_silent_failure": true,
+      "after_rule_text": "FY2025-26",
+      "after_ok": true,
+      "after_new_total": 218400,
+      "after_old_total": 223600,
+      "after_new_exact": false,
+      "after_old_exact": false,
+      "after_schema_enforced": true,
+      "before_tokens": [
+        3140,
+        655
+      ],
+      "after_tokens": [
+        3219,
+        675
+      ],
+      "after_latency_s": 6.8298,
+      "before_attempts": 1,
+      "after_attempts": 1
+    },
+    {
+      "case_id": "rebate_new_FY2025-26_1250000",
+      "gross_salary": 1325000,
+      "expected_fy25_new_total": 52000,
+      "expected_fy25_old_total": 202800,
+      "before_rule_text": "FY2024-25",
+      "before_ok": true,
+      "before_new_total": 218400,
+      "before_old_total": 223600,
+      "before_silent_failure": true,
+      "after_rule_text": "FY2025-26",
+      "after_ok": true,
+      "after_new_total": 208000,
+      "after_old_total": 221000,
+      "after_new_exact": false,
+      "after_old_exact": false,
+      "after_schema_enforced": true,
+      "before_tokens": [
+        3140,
+        607
+      ],
+      "after_tokens": [
+        3219,
+        675
+      ],
+      "after_latency_s": 6.6479,
+      "before_attempts": 1,
+      "after_attempts": 1
+    },
+    {
+      "case_id": "rebate_new_FY2025-26_1270000",
+      "gross_salary": 1345000,
+      "expected_fy25_new_total": 72800,
+      "expected_fy25_old_total": 209040,
+      "before_rule_text": "FY2024-25",
+      "before_ok": true,
+      "before_new_total": 249080,
+      "before_old_total": 249080,
+      "before_silent_failure": true,
+      "after_rule_text": "FY2025-26",
+      "after_ok": true,
+      "after_new_total": 202800,
+      "after_old_total": 207480,
+      "after_new_exact": false,
+      "after_old_exact": false,
+      "after_schema_enforced": true,
+      "before_tokens": [
+        3140,
+        663
+      ],
+      "after_tokens": [
+        3219,
+        674
+      ],
+      "after_latency_s": 6.657,
+      "before_attempts": 1,
+      "after_attempts": 1
+    },
+    {
+      "case_id": "rebate_new_FY2025-26_1300000",
+      "gross_salary": 1375000,
+      "expected_fy25_new_total": 78000,
+      "expected_fy25_old_total": 218400,
+      "before_rule_text": "FY2024-25",
+      "before_ok": true,
+      "before_new_total": 234000,
+      "before_old_total": 241800,
+      "before_silent_failure": true,
+      "after_rule_text": "FY2025-26",
+      "after_ok": true,
+      "after_new_total": 213200,
+      "after_old_total": 221000,
+      "after_new_exact": false,
+      "after_old_exact": false,
+      "after_schema_enforced": true,
+      "before_tokens": [
+        3140,
+        671
+      ],
+      "after_tokens": [
+        3219,
+        675
+      ],
+      "after_latency_s": 6.6881,
+      "before_attempts": 1,
+      "after_attempts": 1
+    },
+    {
+      "case_id": "new_slab_FY2025-26_1200000_+0",
+      "gross_salary": 1275000,
+      "expected_fy25_new_total": 0,
+      "expected_fy25_old_total": 187200,
+      "before_rule_text": "FY2024-25",
+      "before_ok": true,
+      "before_new_total": 156000,
+      "before_old_total": 182000,
+      "before_silent_failure": true,
+      "after_rule_text": "FY2025-26",
+      "after_ok": true,
+      "after_new_total": 156000,
+      "after_old_total": 182000,
+      "after_new_exact": false,
+      "after_old_exact": false,
+      "after_schema_enforced": true,
+      "before_tokens": [
+        3140,
+        665
+      ],
+      "after_tokens": [
+        3219,
+        675
+      ],
+      "after_latency_s": 6.6999,
+      "before_attempts": 1,
+      "after_attempts": 1
+    }
+  ]
+}

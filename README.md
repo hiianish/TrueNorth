@@ -5,7 +5,7 @@ Two systems, each built three ways, measured, and defended:
 - **Project A — Income-tax engine** (`project_a/`): salary-only Indian income tax for FY 2024-25 (AY 2025-26) under old and new regimes, rupee-exact, then migrated to FY 2025-26 (AY 2026-27) Finance Act 2025 changes. Built as (a) hand-coded rules, (b) LLM-compiled rules, (c) LLM at query time, plus a plain-language input parser with clarifying questions.
 - **Project B — Data-quality checks** (`project_b/`): 12 corruption types injected into NYC 311 Service Requests (2023), detected by declarative rules, statistical/ML detectors, and LLM review, combined into a hybrid pipeline and projected to 50M rows/day.
 
-> **Status:** Stages 1–2 complete (Project A FY 2024-25 baseline). Awaiting the Stage 1–2 commit/push before Stage 3 (FY 2025-26 migration). See `PRD.md` and `project_a/results/stage2_summary.md`.
+> **Status:** **Stages 1–3 complete** — Project A (income-tax engine) built three ways, measured for FY 2024-25 and migrated to FY 2025-26, with final design in `RESULTS_A.md`, `DECISION_MATRIX.md` (Project A rows), and structured-output prompts/schemas in `prompts/` and `schemas/`. Next: Stage 4 (Project B).
 
 ## Setup
 

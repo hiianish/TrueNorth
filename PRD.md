@@ -1,6 +1,6 @@
 # PRD — Rules vs LLMs Take-Home Assignment (Fire AI)
 
-**Status:** Approach approved; **Stages 1–2 complete** (Project A FY 2024-25 baseline: 226 test cases, 34 official-calculator checks, hand-coded + LLM-compiled + query-time LLM implementations, 50-case parser evaluation, baseline measurements). Awaiting user commit/push of Stages 1–2 before Stage 3 (FY 2025-26 migration).
+**Status:** **Stages 1–3 complete** — Project A built three ways, measured for FY 2024-25 and migrated to FY 2025-26 (414 test cases, 68 official-calculator checks, 50 language cases, Task 5 change log and canaries, `RESULTS_A.md` + final design, Project A `DECISION_MATRIX.md` rows). Prompts centralized in `prompts/`, Pydantic schemas in `schemas/`; LLM outputs provider-enforced structured outputs. Next: Stage 4 (Project B).
 **Workspace:** `D:\rules-vs-llms-take-home` (renamed from `D:\fire ai assignment`; see note in §10).
 **Working style:** both projects in full, in two subfolders (`project_a/`, `project_b/`), built step by step in 6 stages. At the end of every stage I explain what was done and what comes next before moving on; the user pushes to GitHub after each stage.
 **Source of requirements:** `Rules vs LLMs Take-Home Assignment for AI Eng (1).pdf` (5 pages).

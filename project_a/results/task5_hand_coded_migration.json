@@ -1,0 +1,33 @@
+{
+  "before": {
+    "supported_years": [
+      "FY2024-25"
+    ],
+    "canary_attempts": 5,
+    "loud_errors": 5,
+    "silent_wrong_answers": 0,
+    "error_example": "No rule configuration for FY2025-26 in D:\\TrueNorth\\project_a\\engine\\config. Available: ['FY2024-25']"
+  },
+  "change": {
+    "implementation": "hand_coded_rules",
+    "files_added": [
+      "project_a/engine/config/fy2025_26_hand_written_rules.json"
+    ],
+    "files_modified": [],
+    "apply_config_seconds": 0.0016,
+    "verify_all_cases_seconds": 0.2841,
+    "cases_verified": 414,
+    "mismatches": 0,
+    "silent_failures": 0,
+    "note": "Rule research and config drafting were done in Stage 1; this timed change applies the versioned FY 2025-26 config and verifies it. Before the change, FY 2025-26 requests failed loudly (ValueError), not silently."
+  },
+  "after": {
+    "supported_years": [
+      "FY2024-25",
+      "FY2025-26"
+    ],
+    "canary_errors": 0,
+    "accuracy": 1.0,
+    "fy25_cases": 188
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "version": "rules-v2",
+  "financial_year": "FY2025-26",
+  "assessment_year": "AY2026-27",
+  "sources": [
+    "Finance Act, 2025 (No. 7 of 2025), egazette.gov.in/WriteReadData/2025/262125.pdf",
+    "Finance (No. 2) Act, 2024 (No. 15 of 2024), egazette.gov.in/WriteReadData/2024/256436.pdf",
+    "CBDT ITR-1 Validation Rules AY 2025-26 V1.1"
+  ],
+  "standard_deduction": {
+    "old": 50000,
+    "new": 75000,
+    "clause_id": "ITA:s16(ia);FA2024:s10"
+  },
+  "old_slabs": {
+    "below60": [
+      {"up_to": 250000, "rate": "0"},
+      {"up_to": 500000, "rate": "0.05"},
+      {"up_to": 1000000, "rate": "0.20"},
+      {"up_to": null, "rate": "0.30"}
+    ],
+    "senior60to79": [
+      {"up_to": 300000, "rate": "0"},
+      {"up_to": 500000, "rate": "0.05"},
+      {"up_to": 1000000, "rate": "0.20"},
+      {"up_to": null, "rate": "0.30"}
+    ],
+    "super_senior80plus": [
+      {"up_to": 500000, "rate": "0"},
+      {"up_to": 1000000, "rate": "0.20"},
+      {"up_to": null, "rate": "0.30"}
+    ]
+  },
+  "new_slabs": [
+    {"up_to": 400000, "rate": "0"},
+    {"up_to": 800000, "rate": "0.05"},
+    {"up_to": 1200000, "rate": "0.10"},
+    {"up_to": 1600000, "rate": "0.15"},
+    {"up_to": 2000000, "rate": "0.20"},
+    {"up_to": 2400000, "rate": "0.25"},
+    {"up_to": null, "rate": "0.30"}
+  ],
+  "slab_clause_ids": {
+    "old": "FA2025:FirstSchedule-PartI-ParaA;FA2024:FirstSchedule-PartI-ParaA",
+    "new": "ITA:s115BAC(1A)(iii);FA2025:s25"
+  },
+  "new_regime_disallowances_clause_id": "ITA:s115BAC(2)",
+  "hra": {
+    "clause_id": "ITA:s10(13A);Rule:2A",
+    "metro_percent": "0.50",
+    "non_metro_percent": "0.40",
+    "rent_base_percent": "0.10"
+  },
+  "deductions": {
+    "80c_cap": 150000,
+    "80c_clause_id": "ITA:s80C",
+    "80ccd_1b_cap": 50000,
+    "80ccd_1b_clause_id": "ITA:s80CCD(1B)",
+    "80d_self_family_cap": 25000,
+    "80d_self_family_senior_cap": 50000,
+    "80d_parents_cap": 25000,
+    "80d_parents_senior_cap": 50000,
+    "80d_preventive_cap": 5000,
+    "80d_clause_id": "ITA:s80D",
+    "home_loan_interest_cap": 200000,
+    "home_loan_clause_id": "ITA:s24(b)"
+  },
+  "rebate": {
+    "old": {
+      "income_limit": 500000,
+      "max_rebate": 12500,
+      "marginal_relief": false,
+      "clause_id": "ITA:s87A"
+    },
+    "new": {
+      "income_limit": 1200000,
+      "max_rebate": 60000,
+      "marginal_relief": true,
+      "clause_id": "ITA:s87A-proviso;FA2025:s20"
+    }
+  },
+  "surcharge": {
+    "old": [
+      {"above": 5000000, "rate": "0.10"},
+      {"above": 10000000, "rate": "0.15"},
+      {"above": 20000000, "rate": "0.25"},
+      {"above": 50000000, "rate": "0.37"}
+    ],
+    "new": [
+      {"above": 5000000, "rate": "0.10"},
+      {"above": 10000000, "rate": "0.15"},
+      {"above": 20000000, "rate": "0.25"}
+    ],
+    "clause_id": "FA2025:PartI-ParaA-Surcharge",
+    "marginal_relief_clause_id": "FA2025:PartI-ParaA-MarginalRelief"
+  },
+  "cess": {
+    "rate": "0.04",
+    "clause_id": "FA2025:s2(11)"
+  },
+  "rounding": {
+    "mode": "half_up_rupee_per_line",
+    "clause_id": "ITD-CALC:display-rounding"
+  }
+}

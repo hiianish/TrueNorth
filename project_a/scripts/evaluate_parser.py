@@ -22,8 +22,8 @@ from project_a.parser.extractor import DEFAULTS, PlainLanguageParser, PROMPT_VER
 OUTDIR = ROOT / "project_a/results/parser_baseline"
 
 
-def call_parser(case: dict[str, Any], model: str | None) -> dict[str, Any]:
-    client = LLMClient(provider="gemini", model=model, temperature=0.0, max_output_tokens=2048, max_attempts=6)
+def call_parser(case: dict[str, Any], model: str | None, provider: str = "gemini") -> dict[str, Any]:
+    client = LLMClient(provider=provider, model=model, temperature=0.0, max_output_tokens=2048, max_attempts=6)
     parser = PlainLanguageParser(client=client)
     t0 = time.perf_counter()
     result, resp, error = parser.parse_raw(case["text"])
@@ -37,7 +37,10 @@ def call_parser(case: dict[str, Any], model: str | None) -> dict[str, Any]:
         "result": result.to_dict(),
         "error": error,
         "wall_s": round(time.perf_counter() - t0, 4),
+        "provider": parser.provider,
         "model": parser.model,
+        "schema_enforced": bool(resp.schema_enforced) if resp is not None else False,
+        "schema_name": resp.schema_name if resp is not None else None,
     }
 
 
@@ -136,8 +139,11 @@ def evaluate(records: list[dict[str, Any]]) -> dict[str, Any]:
         "n_valid_responses": len(valid_records),
         "n_api_errors": len(records) - len(valid_records),
         "api_error_rate": (len(records) - len(valid_records)) / len(records) if records else 0.0,
+        "provider": next((r.get("provider") for r in records if r.get("provider")), None),
         "model": model,
         "prompt_version": PROMPT_VERSION,
+        "schema_enforced_calls": sum(1 for r in records if r.get("schema_enforced")),
+        "schema_name": next((r.get("schema_name") for r in records if r.get("schema_name")), None),
         "status_accuracy": status_hits / len(records) if records else 0.0,
         "status_accuracy_valid_only": valid_status_hits / len(valid_records) if valid_records else 0.0,
         "per_status": {k: {"n": v["n"], "correct": v["correct"], "accuracy": v["correct"] / v["n"]} for k, v in per_status.items()},
@@ -170,6 +176,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--concurrency", type=int, default=2)
     parser.add_argument("--model", default=None)
+    parser.add_argument("--provider", choices=["gemini", "openai"], default="gemini")
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--outdir", type=Path, default=OUTDIR)
     parser.add_argument("--recompute", action="store_true", help="Recompute summary from saved parser_predictions.jsonl")
@@ -221,7 +228,7 @@ def main(argv: list[str] | None = None) -> int:
     t0 = time.perf_counter()
     failed: dict[str, dict[str, Any]] = {}
     with ThreadPoolExecutor(max_workers=args.concurrency) as ex:
-        futures = {ex.submit(call_parser, c, args.model): c for c in to_run}
+        futures = {ex.submit(call_parser, c, args.model, args.provider): c for c in to_run}
         with jsonl_path.open("a" if (jsonl_path.exists() and not args.fresh) else "w", encoding="utf-8") as fh:
             done = 0
             for fut in as_completed(futures):

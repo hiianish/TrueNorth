@@ -17,7 +17,7 @@
 | `ITD-S87A` | Income Tax Department, Section 87A | https://incometaxindia.gov.in/w/section-87a-23 — text extract: `official_source_texts/income_tax_act_section_87a.txt` | Old-regime ₹5L / ₹12,500 rebate; new-regime proviso (FA2023) |
 | `ITD-S80CCD` | Income Tax Department, Section 80CCD | https://www.incometaxindia.gov.in/w/section-80ccd-24 — text extract: `official_source_texts/income_tax_act_section_80ccd.txt` | s.80CCD(1B): additional ₹50,000 deduction over 80CCD(1) |
 | `ITD-S288B` | Income Tax Department, Section 288B | https://www.incometaxindia.gov.in/w/section-288b-21 — text extract: `official_source_texts/income_tax_act_section_288b.txt` | Statutory rounding of amount payable to nearest ₹10 |
-| `ITD-CALC` | Official Income Tax Calculator (Income-Tax Act, 1961 version; AY 2025-26 & 2026-27) | https://www.incometaxindia.gov.in/income-tax-calculator | Official cross-check of 40+ cases (`tests/official_calculator_checks.csv`) |
+| `ITD-CALC` | Official Income Tax Calculator (Income-Tax Act, 1961 version; AY 2025-26 & 2026-27) | https://www.incometaxindia.gov.in/income-tax-calculator | Official cross-check: 34 AY 2025-26 checks (`tests/official_calculator_checks.csv`) + 34 AY 2026-27 checks (`tests/official_calculator_checks_fy2025_26.csv`), 68/68 total-tax matches |
 | `ITD-CALC-FAQ` | Income Tax Calculator FAQs | https://www.incometax.gov.in/iec/foportal/income-tax-calculator-faqs | Notes calculator is an indicative tool; exact calculation as per Act |
 
 **Official sources are kept as plain-text extracts only** in `project_a/rules/official_source_texts/` (no PDFs/HTML in the repo; text extracts are easier for both humans and models to read and diff). `official_source_texts/README.md` maps every text file to its official URL. The LLM input rule pack is the curated `fy2024_25/rule_text.md`.
@@ -27,7 +27,7 @@
 - `fy2024_25/rule_text.md` — official rule text for FY 2024-25 (AY 2025-26) used by all three baseline implementations.
 - **Hand-written rule config (implementation A):** `project_a/engine/config/fy2024_25_hand_written_rules.json`.
 - **LLM-written rule files (implementation C):** `project_a/compiled/fy2024_25_llm_written_rules_RAW.json` (raw unreviewed output), `project_a/compiled/fy2024_25_llm_written_rules_REVIEWED.json` inside `compiled/rules/` (reviewed executable rules), `project_a/compiled/fy2024_25_llm_compile_call_metadata.json`, `project_a/compiled/fy2024_25_hand_review_of_llm_written_rules.md`.
-- FY 2025-26 delta (`fy2025_26/rule_text.md`, hand-written config `fy2025_26_hand_written_rules.json`, LLM-written files) is added in Stage 3 / Task 5; the Finance Act 2025 text extract is already in `official_source_texts/`.
+- **FY 2025-26 files:** `project_a/rules/fy2025_26/rule_text.md` + `changes.md` (LLM input and change list); hand-written config `project_a/engine/config/fy2025_26_hand_written_rules.json`; LLM-written files `project_a/compiled/fy2025_26_llm_written_rules_RAW.json`, `project_a/compiled/rules/fy2025_26_llm_written_rules_REVIEWED.json`, `project_a/compiled/fy2025_26_llm_compile_call_metadata.json`, `project_a/compiled/fy2025_26_hand_review_of_llm_written_rules.md`.
 
 ## Explicit interpretation decisions (documented for audit)
 

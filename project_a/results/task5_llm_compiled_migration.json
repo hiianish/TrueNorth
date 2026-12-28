@@ -1,0 +1,43 @@
+{
+  "implementation": "llm_compiled_rules",
+  "before": {
+    "supported_years": [
+      "FY2024-25"
+    ],
+    "canary_attempts": 5,
+    "loud_errors": 5,
+    "silent_wrong_answers": 0,
+    "error_example": "No rule configuration for FY2025-26 in C:\\Users\\anish\\AppData\\Local\\Temp\\tmpo9ozebqx. Available: ['FY2024-25']"
+  },
+  "change": {
+    "files_added": [
+      "project_a/compiled/fy2025_26_llm_written_rules_RAW.json",
+      "project_a/compiled/rules/fy2025_26_llm_written_rules_REVIEWED.json",
+      "project_a/compiled/fy2025_26_llm_compile_call_metadata.json",
+      "project_a/compiled/fy2025_26_hand_review_of_llm_written_rules.md"
+    ],
+    "compile_provider": "openai",
+    "compile_model": "gpt-4o-mini",
+    "schema_enforced": true,
+    "prompt_tokens": 4125,
+    "completion_tokens": 1138,
+    "compile_latency_s": 16.1614,
+    "attempts": 1,
+    "compile_one_time_cost_usd_list_price": 0.001302,
+    "verify_all_cases_seconds": 0.2725,
+    "cases_verified": 414,
+    "mismatches": 0,
+    "silent_failures": 0,
+    "review_numeric_corrections": 0,
+    "note": "Rule text and compile prompt were prepared earlier; timed change is the LLM recompile call + review + verification. The raw LLM rulebook had no numeric errors; review normalized formatting/clause IDs/sources only."
+  },
+  "after": {
+    "supported_years": [
+      "FY2024-25",
+      "FY2025-26"
+    ],
+    "accuracy": 1.0,
+    "fy25_cases": 188,
+    "silent_failures": 0
+  }
+}

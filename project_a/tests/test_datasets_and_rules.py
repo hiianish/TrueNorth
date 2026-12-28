@@ -21,13 +21,15 @@ ORACLE_FIELDS = [
 VALID_INPUT_FIELDS = set(CASES["cases"][0]["input"].keys())
 
 
-def test_structured_suite_complete_baseline() -> None:
+def test_structured_suite_complete_both_years() -> None:
     cases = CASES["cases"]
-    assert len(cases) >= 200
+    assert len(cases) >= 400
+    by_fy = {"FY2024-25": 0, "FY2025-26": 0}
     ids = [c["id"] for c in cases]
     assert len(ids) == len(set(ids))
     for c in cases:
-        assert c["input"]["financial_year"] == "FY2024-25"
+        assert c["input"]["financial_year"] in by_fy
+        by_fy[c["input"]["financial_year"]] += 1
         assert set(c["input"].keys()) == VALID_INPUT_FIELDS
         for regime in ("old", "new"):
             assert set(c["expected"][regime].keys()) == set(ORACLE_FIELDS), f"{c['id']} {regime}"
@@ -35,6 +37,8 @@ def test_structured_suite_complete_baseline() -> None:
         assert c["expected"]["recommended_regime"] in ("old", "new")
         assert c["expected"]["savings"] >= 0
         assert c["tags"]
+    assert by_fy["FY2024-25"] >= 200
+    assert by_fy["FY2025-26"] >= 150
 
 
 def test_structured_suite_threshold_coverage() -> None:

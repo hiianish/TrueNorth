@@ -1,4 +1,4 @@
-# Project A — Income-tax engine (FY 2024-25 baseline; FY 2025-26 added in Stage 3)
+# Project A — Income-tax engine (FY 2024-25 + FY 2025-26)
 
 Salary-only Indian income-tax engine for resident individuals. It computes tax under the old and new regimes, recommends the cheaper regime with reasons, and traces every rupee amount to an official clause.
 
@@ -9,6 +9,10 @@ Salary-only Indian income-tax engine for resident individuals. It computes tax u
 | Hand-coded rules | `engine/hand_coded.py` + `engine/config/fy2024_25_hand_written_rules.json` | Versioned JSON config authored by us + explicit Python formulas + clause-tagged trace | No |
 | LLM-compiled rules | `compiled/compile_rules_with_llm.py` → `compiled/rules/fy2024_25_llm_written_rules_REVIEWED.json`; runtime `engine/compiled_runtime.py` | Gemini compiled the official rule text into executable rule JSON once; reviewed in `compiled/fy2024_25_hand_review_of_llm_written_rules.md`; generic deterministic interpreter runs it | No |
 | LLM at query time | `llm_query_time/engine.py` | Every request sends the official rule text + input to Gemini and asks for both regimes, citations and reasons as strict JSON | Yes |
+
+**Where prompts and schemas live (single place):**
+- All prompt templates: **`prompts/`** (see `prompts/README.md`) — loaded via `common/prompts.py`.
+- All Pydantic structured-output schemas: **`schemas/`** (see `schemas/README.md`) — provider-enforced + client-validated by `common/llm_client.py`.
 
 **Naming convention (who wrote what):**
 - `*_hand_written_rules.json` — rule JSON written by hand (implementation A config).
@@ -24,21 +28,25 @@ Plain-language input is handled by `parser/extractor.py`: LLM extraction + deter
 ## Layout
 
 ```
+prompts/project_a/          # ALL prompt templates (compile, query-time, parser) — single place
+schemas/project_a/          # ALL Pydantic structured-output schemas — single place
 project_a/
-├── rules/                  # official sources, clause map, FY 2024-25 rule text (LLM input), Stage 3 adds FY 2025-26
+├── rules/                  # official sources, clause map, FY24 + FY25 rule texts (LLM inputs), official_source_texts/
 ├── engine/
 │   ├── schema.py           # Pydantic TaxInput / RegimeResult / TaxResult / TraceStep
-│   ├── hand_coded.py       # Implementation A
+│   ├── hand_coded.py       # Implementation A + deterministic interpreter
 │   ├── compiled_runtime.py # Implementation C runtime
-│   └── config/             # versioned rule configs (hand-coded baseline)
-├── compiled/               # LLM compile script, raw output, review log, reviewed rule JSON
+│   └── config/             # hand-written rule configs for FY 2024-25 and FY 2025-26
+├── compiled/               # LLM compile script, raw/reviewed rule files (both years), call metadata, review logs
 ├── llm_query_time/         # Implementation B
 ├── parser/                 # plain-language extractor + clarification rules
-├── tests/                  # 226 structured cases, 34 official-calculator checks, 50 language cases, unit tests
-├── scripts/                # baseline benchmarks, query-time benchmark, parser evaluation, summarizer
-├── results/                # raw predictions + summaries (artifacts behind RESULTS_A.md)
+├── tests/                  # 414 structured cases, 68 official-calculator checks, 50 language cases, canaries, unit tests
+├── scripts/                # benchmarks, parser evaluation, Task 5 canary/migration, summarizers
+├── results/                # raw predictions + summaries (Stage 2, structured Stage 3, Task 5 logs)
 └── cli.py                  # python -m project_a.cli calc / parse
 ```
+
+Results: **`RESULTS_A.md`** (comparison, Task 5 change log, final design) and `project_a/results/stage3_summary.md`. Run `python reproduce.py --project a --skip-tests` to rebuild summaries from saved artifacts.
 
 ## Run
 
@@ -73,4 +81,5 @@ See `project_a/results/stage2_summary.md` for the generated comparison table (ac
 - **Model pin:** Gemini `gemini-3.5-flash-lite` (free tier), temperature 0, raw responses saved to JSONL.
 - **Cost reporting:** actual free-tier spend is $0; list-price cost uses official Gemini pricing (`common/pricing.py`, retrieved 2026-12-28).
 - **Rounding:** matches the official CBDT calculator's rupee-level line rounding (half-up). Section 288B's separate nearest-₹10 rule for amounts payable is documented in `rules/README.md`.
-- **No silent changes:** tests include `FY2025-26` canary material in `oracle.py` for Stage 3; production code supports only FY 2024-25 until the Stage 3 migration is explicitly applied and measured.
+- **No silent changes:** FY 2025-26 migration is protected by canary tests (`tests/test_fy2025_26_canaries.py`), including 3 simulated partial-update mutants that must be caught; query-time LLM stale-rule canary evidence is in `results/fy2025_26/task5_query_time_canary.json`.
+- **Structured outputs:** every LLM component now passes its Pydantic schema to the provider (OpenAI Structured Outputs / Gemini `response_schema`) and re-validates client-side; `schema_enforced` is recorded in artifacts. See `schemas/README.md` and `prompts/README.md`.

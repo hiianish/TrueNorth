@@ -1,0 +1,11 @@
+{
+  "mutants_tested": 3,
+  "mutants_caught": 3,
+  "mutant_names": [
+    "M1_new_slabs_old_rebate",
+    "M2_new_rebate_old_slabs",
+    "M3_old_regime_accidentally_changed"
+  ],
+  "canary_cases_per_mutant": 188,
+  "note": "Each mutant silently returns wrong numbers at runtime (no exception); the canary comparison catches it."
+}
