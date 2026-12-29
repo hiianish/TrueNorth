@@ -88,7 +88,7 @@ def test_structured_llm_artifacts() -> None:
         assert acc["model"] == "gpt-4o-mini" and acc["provider"] == "openai"
         assert acc["schema_enforced_calls"] == acc["n_valid_json"] == n_cases
         assert acc["schema_name"] == "QueryTimeAnswer"
-        assert acc["prompt_version"] == "query_time_v3_structured"
+        assert acc["prompt_version"] in ("query_time_v3_structured", "query_time_v4_structured")
         jsonl = STRUCT / dirname / "accuracy_predictions.jsonl"
         assert len([l for l in jsonl.read_text(encoding="utf-8").splitlines() if l.strip()]) == n_cases
         assert 0.0 <= acc["both_exact_rate"] <= 1.0
@@ -107,7 +107,7 @@ def test_structured_llm_artifacts() -> None:
     assert par["n_cases"] == 50 and par["provider"] == "openai" and par["model"] == "gpt-4o-mini"
     assert par["schema_enforced_calls"] == par["n_valid_responses"]
     assert par["schema_name"] == "ParserExtraction"
-    assert par["prompt_version"] == "parser_v2_structured"
+    assert par["prompt_version"] in ("parser_v2_structured", "parser_v3_structured")
     assert 0.8 <= par["status_accuracy"] <= 1.0
     assert 0.85 <= par["ready_field_accuracy"] <= 1.0
     assert par["false_assumption_cases"] >= 0

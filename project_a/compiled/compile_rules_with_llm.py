@@ -24,7 +24,9 @@ sys.path.insert(0, str(ROOT))
 
 from common.llm_client import LLMClient  # noqa: E402
 from common.prompts import load_prompt  # noqa: E402
-from schemas.project_a.compiled_rules import CompiledRules  # noqa: E402
+from project_a.schemas.compiled_rules import CompiledRules  # noqa: E402
+
+PROMPT_VERSION = "compile_v2_structured"
 
 
 def compile_rules(
@@ -37,10 +39,11 @@ def compile_rules(
 ) -> dict[str, Any]:
     rule_text = rule_text_path.read_text(encoding="utf-8")
     client = LLMClient(provider=provider, model=model, temperature=temperature, max_output_tokens=4096)
-    # Prompt template lives in prompts/project_a/compile_rules.md (single place for all prompts).
-    prompt = load_prompt("project_a/compile_rules.md", RULE_TEXT=rule_text)
+    # Prompt templates live in project_a/prompts/compile_rules_system.md + compile_rules_user.md.
+    system = load_prompt("project_a/prompts/compile_rules_system.md")
+    prompt = load_prompt("project_a/prompts/compile_rules_user.md", RULE_TEXT=rule_text)
     # Provider-enforced structured output using the CompiledRules Pydantic schema, then Pydantic validation.
-    resp = client.generate(prompt, json_mode=True, response_schema=CompiledRules)
+    resp = client.generate(prompt, system=system, json_mode=True, response_schema=CompiledRules)
     if not isinstance(resp.parsed, dict):
         raise RuntimeError("LLM did not return a valid structured rule object")
     # Normalize clause-id separators; schema guarantees structure, review still checks values.
@@ -60,6 +63,7 @@ def compile_rules(
     meta = {
         "provider": resp.provider,
         "model": resp.model,
+        "prompt_version": PROMPT_VERSION,
         "temperature": temperature,
         "schema_enforced": resp.schema_enforced,
         "schema_name": resp.schema_name,

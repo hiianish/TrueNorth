@@ -14,7 +14,7 @@ Supports **FY 2024-25 (AY 2025-26)** and **FY 2025-26 (AY 2026-27)** — the lat
 
 **Plain-language input:** `parser/extractor.py` — LLM extraction with Pydantic-enforced structured output + deterministic validation/clarification layer. Ready input feeds the deterministic engine; missing, ambiguous, contradictory or out-of-scope input produces a specific question or refusal instead of a guess.
 
-All prompts live in **`../prompts/project_a/`**; all structured-output schemas live in **`../schemas/project_a/`**.
+All prompts live in **`prompts/`**; all structured-output schemas live in **`schemas/`** (shared engine input/output models are in `schemas/engine.py`).
 
 ## Naming convention
 
@@ -36,6 +36,8 @@ project_a/
 ├── compiled/         LLM compile script, raw/reviewed rule files, metadata, review logs
 ├── llm_query_time/   query-time LLM implementation (benchmark arm)
 ├── parser/           plain-language extraction + deterministic clarification
+├── prompts/          LLM prompt templates (parser, query-time, rule compile)
+├── schemas/          Pydantic engine + structured-output schemas
 ├── scripts/          deterministic/LLM benchmarks, parser evaluator, law-change canary, official calculator
 ├── tests/            engine, compiled-rules, canaries, LLM-component, evidence tests + fixtures
 └── results/          deterministic metrics, saved prediction JSONLs, law-change logs

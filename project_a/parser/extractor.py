@@ -18,10 +18,10 @@ from pydantic import ValidationError
 
 from common.llm_client import LLMClient, LLMResponse
 from common.prompts import load_prompt
-from project_a.engine.schema import TaxInput
-from schemas.project_a.parser import ParserExtraction
+from project_a.schemas.engine import TaxInput
+from project_a.schemas.parser import ParserExtraction
 
-PROMPT_VERSION = "parser_v2_structured"
+PROMPT_VERSION = "parser_v3_structured"
 
 NUMERIC_FIELDS = [
     "gross_salary", "basic_salary", "dearness_allowance", "hra_received", "rent_paid",
@@ -54,7 +54,7 @@ FIELD_LABELS: dict[str, str] = {
     "home_loan_interest_self_occupied": "annual home-loan interest on self-occupied house",
 }
 
-SYSTEM_PROMPT = load_prompt("project_a/parser_system.md")
+SYSTEM_PROMPT = load_prompt("project_a/prompts/parser_system.md")
 
 
 @dataclass
@@ -297,7 +297,7 @@ class PlainLanguageParser:
         self.provider = self.client.provider
 
     def extract_raw(self, text: str) -> LLMResponse:
-        prompt = load_prompt("project_a/parser_user.md", TEXT=text)
+        prompt = load_prompt("project_a/prompts/parser_user.md", TEXT=text)
         # Provider-enforced structured output using the ParserExtraction Pydantic schema.
         return self.client.generate(prompt, system=SYSTEM_PROMPT, json_mode=True, response_schema=ParserExtraction)
 

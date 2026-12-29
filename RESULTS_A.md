@@ -4,7 +4,7 @@ Scope: resident salaried individuals, salary income only; old and new regimes; F
 
 **Official sources:** `project_a/rules/README.md`, plain-text extracts in `project_a/rules/official_source_texts/`, curated LLM inputs in `project_a/rules/fy2024_25/rule_text.md` and `project_a/rules/fy2025_26/rule_text.md`.
 
-**LLM stack:** prompts in `prompts/`, Pydantic structured-output schemas in `schemas/` (provider-enforced + client-validated). Gemini free tier was used for the FY 2024-25 rule compile; all retained LLM measurements use the OpenAI `gpt-4o-mini` fallback with structured output enforced (list price $0.15 input / $0.60 output per 1M tokens).
+**LLM stack:** prompts in `project_a/prompts/`, Pydantic schemas in `project_a/schemas/` (provider-enforced + client-validated; field descriptions live in the schema, not repeated in prompt JSON skeletons). Gemini free tier was used for the FY 2024-25 rule compile; all retained LLM measurements use the OpenAI `gpt-4o-mini` fallback with structured output enforced (list price $0.15 input / $0.60 output per 1M tokens).
 
 ---
 

@@ -16,9 +16,9 @@ from common.prompts import load_prompt
 from project_a.llm_query_time.engine import build_prompt
 from project_a.parser.extractor import validate_extraction
 from project_a.scripts.benchmark_query_time import allowed_clause_ids, load_cases, score_prediction
-from schemas.project_a.compiled_rules import CompiledRules
-from schemas.project_a.parser import ParserExtraction
-from schemas.project_a.query_time import QueryTimeAnswer, RegimeAnswer, RegimeCitations
+from project_a.schemas.compiled_rules import CompiledRules
+from project_a.schemas.parser import ExtractedFacts, ParserExtraction
+from project_a.schemas.query_time import QueryTimeAnswer, RegimeAnswer, RegimeCitations
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -28,12 +28,11 @@ ROOT = Path(__file__).resolve().parents[2]
 # ---------------------------------------------------------------------------
 def test_query_prompt_contains_rule_text_input_and_output_contract() -> None:
     prompt = build_prompt({"financial_year": "FY2024-25", "gross_salary": 1_500_000, "age_category": "below60"})
-    assert "OFFICIAL RULE TEXT" in prompt
+    assert "<official_rule_text" in prompt
     assert "[CLAUSE: ITA:s115BAC(1A)" in prompt
     assert "gross_salary" in prompt and "1500000" in prompt
-    for key in ("recommended_regime", "total_tax_liability", "citations", "savings"):
-        assert key in prompt
-    assert "expected" not in prompt.lower().split("=== END INPUT ===")[0]
+    assert "QueryTimeAnswer" in prompt
+    assert "expected" not in prompt.lower().split("</input>")[0]
 
 
 def test_query_prompt_selects_rule_text_by_financial_year() -> None:
@@ -46,7 +45,7 @@ def test_query_prompt_selects_rule_text_by_financial_year() -> None:
 
 
 def test_parser_prompt_file_lists_every_extraction_field() -> None:
-    parser_prompt = load_prompt("project_a/parser_user.md")
+    parser_prompt = load_prompt("project_a/prompts/parser_system.md")
     for field in (
         "gross_salary", "age_category", "basic_salary", "dearness_allowance", "hra_received", "rent_paid",
         "metro_city", "deduction_80c", "deduction_80ccd_1b", "deduction_80d_self_family",
@@ -55,6 +54,9 @@ def test_parser_prompt_file_lists_every_extraction_field() -> None:
         "contradictions", "ambiguities", "is_salaried_salary_only",
     ):
         assert field in parser_prompt
+    assert set(ExtractedFacts.model_fields) >= {
+        "gross_salary", "age_category", "deduction_80d_parents_preventive", "home_loan_interest_self_occupied"
+    }
 
 
 # ---------------------------------------------------------------------------

@@ -14,7 +14,7 @@ from typing import Any
 
 from common.llm_client import LLMClient, LLMResponse
 from common.prompts import load_prompt
-from schemas.project_a.query_time import QueryTimeAnswer
+from project_a.schemas.query_time import QueryTimeAnswer
 
 ROOT = Path(__file__).resolve().parents[2]
 RULE_TEXT_PATH = ROOT / "project_a/rules/fy2024_25/rule_text.md"
@@ -27,8 +27,8 @@ ASSESSMENT_YEAR_LABELS = {
     "FY2025-26": "AY 2026-27",
 }
 
-PROMPT_VERSION = "query_time_v3_structured"
-SYSTEM_INSTRUCTION = load_prompt("project_a/query_time_system.md")
+PROMPT_VERSION = "query_time_v4_structured"
+SYSTEM_INSTRUCTION = load_prompt("project_a/prompts/query_time_system.md")
 
 
 def rule_text_for(financial_year: str) -> str:
@@ -43,9 +43,9 @@ def build_prompt(inp: dict[str, Any], rule_text: str | None = None) -> str:
     if rule_text is None:
         rule_text = rule_text_for(fy)
     ay = ASSESSMENT_YEAR_LABELS.get(fy, fy)
-    # Prompt template lives in prompts/project_a/query_time_user.md.
+    # Prompt template lives in project_a/prompts/query_time_user.md.
     return load_prompt(
-        "project_a/query_time_user.md",
+        "project_a/prompts/query_time_user.md",
         FINANCIAL_YEAR=fy,
         ASSESSMENT_YEAR=ay,
         RULE_TEXT=rule_text,

@@ -10,7 +10,8 @@ import pytest
 from project_a.compiled import compile_rules_with_llm as compile_module
 from project_a.engine.compiled_runtime import COMPILED_RULES_DIR, CompiledRulesEngine
 from project_a.engine.hand_coded import HandCodedEngine
-from project_a.engine.schema import TaxInput
+from project_a.schemas.compiled_rules import CompiledRules
+from project_a.schemas.engine import TaxInput
 from project_a.tests.oracle import EXPECTED_FIELDS
 
 HERE = Path(__file__).resolve().parent
@@ -126,9 +127,11 @@ def test_compile_prompt_uses_rule_text_only_and_records_cost() -> None:
     assert meta["prompt_tokens"] > 500 and meta["completion_tokens"] > 200
     assert meta["latency_s"] > 0
     assert meta["raw_text"]
-    # The compile prompt lives in prompts/project_a/compile_rules.md and asks only for documented fields.
+    # The compile prompt lives in project_a/prompts/ and asks only for documented fields.
     from common.prompts import load_prompt
 
-    prompt_text = load_prompt("project_a/compile_rules.md")
-    assert "new_slabs" in prompt_text and "surcharge" in prompt_text
-    assert "Do not use outside memory" in prompt_text
+    system_text = load_prompt("project_a/prompts/compile_rules_system.md")
+    user_text = load_prompt("project_a/prompts/compile_rules_user.md")
+    assert "CompiledRules" in system_text and "outside knowledge or memory" in system_text
+    assert "RULE_TEXT" in user_text
+    assert {"new_slabs", "surcharge", "deductions"} <= set(CompiledRules.model_fields)

@@ -12,7 +12,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any
 
-from .schema import RegimeResult, TaxInput, TaxResult, TraceStep
+from project_a.schemas.engine import RegimeResult, TaxInput, TaxResult, TraceStep
 
 CONFIG_DIR = Path(__file__).resolve().parent / "config"
 ZERO = Decimal("0")

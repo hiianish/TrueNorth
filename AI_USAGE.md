@@ -11,7 +11,7 @@
 | Playwright + Chromium (automation) | Read-only automation of the official CBDT Income Tax Calculator (`incometaxindia.gov.in/income-tax-calculator`, Act 1961 version): 34 checks for AY 2025-26 + 34 checks for AY 2026-27, saved as CSV evidence. One visible browser window per run; separate temp profile; no personal data. |
 | Python / pandas / scikit-learn / pytest / Pydantic | Deterministic engineering, schemas, tests, data analysis. |
 
-**Prompt/schema centralization:** all prompt templates are in `prompts/` (`prompts/README.md`); all Pydantic structured-output schemas are in `schemas/` (`schemas/README.md`). `common/llm_client.py` passes the schema to the provider (OpenAI Structured Outputs / Gemini `response_schema`) and re-validates client-side. `common/prompts.py` loads prompt files with `{{placeholder}}` substitution.
+**Prompt/schema centralization:** Project A's prompt templates are in `project_a/prompts/` (`project_a/prompts/README.md`); its engine and structured-output schemas are in `project_a/schemas/` (`project_a/schemas/README.md`). `common/llm_client.py` passes the schema to the provider (OpenAI Structured Outputs / Gemini `response_schema`) and re-validates client-side. `common/prompts.py` is the shared loader for project-local prompt files with `{{placeholder}}` substitution.
 
 **Model pins:** OpenAI `gpt-4o-mini` for all retained LLM measurements (structured output enforced), temperature 0. Every artifact records provider, model, prompt version and `schema_enforced` flag. The `.env` key was stored as `OPEN_AI_KEY`; `common/llm_client.py` accepts both `OPENAI_API_KEY` and `OPEN_AI_KEY`.
 

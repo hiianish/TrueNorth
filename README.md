@@ -89,8 +89,8 @@ Full numbers, the FY 2025-26 law-change log (time, breakages, silent failures) a
 | Path | Purpose |
 |---|---|
 | `project_a/` | Income-tax engine: three implementations, parser, rule packs, tests and measured results |
-| `prompts/` | Every LLM prompt (single place, versioned as markdown templates) |
-| `schemas/` | Every Pydantic structured-output schema (single place) |
+| `project_a/prompts/` | Project A LLM prompt templates (sectioned, versioned markdown) |
+| `project_a/schemas/` | Project A Pydantic models: engine input/output + structured-output schemas |
 | `common/` | Shared LLM client (retries, timeouts, token accounting, schema enforcement) and pricing/cost helpers |
 | `RESULTS_A.md` | Comparison tables, FY 2025-26 change log, final design |
 | `DECISION_MATRIX.md` | Component → rule / statistical / LLM / hybrid with the evidence behind it |
