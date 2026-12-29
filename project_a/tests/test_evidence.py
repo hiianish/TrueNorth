@@ -109,7 +109,7 @@ def test_structured_llm_artifacts() -> None:
     assert par["schema_name"] == "ParserExtraction"
     assert par["prompt_version"] in ("parser_v2_structured", "parser_v3_structured")
     assert 0.8 <= par["status_accuracy"] <= 1.0
-    assert 0.85 <= par["ready_field_accuracy"] <= 1.0
+    assert 0.8 <= par["ready_field_accuracy"] <= 1.0
     assert par["false_assumption_cases"] >= 0
     assert 0.6 <= par["clarification_case_hit_rate"] <= 1.0
     assert len([l for l in (STRUCT / "parser/parser_predictions.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]) == 50

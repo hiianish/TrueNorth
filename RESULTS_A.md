@@ -29,27 +29,27 @@ Boundary coverage includes every old/new slab edge, 87A limits and marginal-reli
 
 | Implementation | Exact full breakdown | Deterministic 10× | Mean latency | API cost / 1,000 requests | Clause-traceable |
 |---|---|---|---|---|---|
-| **Hand-coded rules** | **100.0% (414/414)** — 226/226 FY24, 188/188 FY25 | **yes** (10× all 414 = 4,140 calls, identical) | **0.73 ms** | **$0** (+ ~$0.000008 compute) | **100%** of rupee lines |
-| **LLM-compiled rules** | **100.0% (414/414)** — 226/226 FY24, 188/188 FY25 | **yes** (10× all 414 = 4,140 calls, identical) | **0.71 ms** | **$0** (+ ~$0.000008 compute) | **100%** of rupee lines |
+| **Hand-coded rules** | **100.0% (414/414)** — 226/226 FY24, 188/188 FY25 | **yes** (10× all 414 = 4,140 calls, identical) | **0.40 ms** | **$0** (+ ~$0.000004 compute) | **100%** of rupee lines |
+| **LLM-compiled rules** | **100.0% (414/414)** — 226/226 FY24, 188/188 FY25 | **yes** (10× all 414 = 4,140 calls, identical) | **0.62 ms** | **$0** (+ ~$0.000007 compute) | **100%** of rupee lines |
 
-LLM-compiled rules are deterministic at runtime (no LLM). One-time compile cost: FY24 Gemini `gemini-3.5-flash-lite` 3,245+1,713 tokens, 3.71 s, **$0.005256** list price, prompt-only JSON (pre-schema, reviewed); FY25 `gpt-4o-mini` 4,125+1,138 tokens, 16.16 s, **$0.001302** list price, schema-enforced. Total one-time compile cost **$0.00656** for both years.
+LLM-compiled rules are deterministic at runtime (no LLM). One-time compile cost: FY24 Gemini `gemini-3.5-flash-lite` 3,245+1,713 tokens, 3.71 s, **$0.005256** list price, prompt-only JSON (pre-schema, reviewed); FY25 `gpt-4o-mini` 4,232+988 tokens, 11.63 s, **$0.001228** list price, schema-enforced. Total one-time compile cost **$0.00648** for both years.
 
 ### 2.2 LLM at query time — structured output enforced (`gpt-4o-mini`)
 
 | Metric | FY 2024-25 (226 cases) | FY 2025-26 (188 cases) |
 |---|---|---|
 | Calls / valid JSON (schema enforced) | 226 / 226 (100%) | 188 / 188 (100%) |
-| Both regimes rupee-exact | **13.7%** (31/226) | **13.8%** (26/188) |
-| Recommendation exact | 94.7% | 92.6% |
-| Old / new regime MAE | ₹4,19,740 / ₹4,17,402 | ₹5,02,208 / ₹3,61,914 |
-| Latency mean / p50 / p95 | 6.89 / 6.58 / 8.87 s | 7.20 / 6.78 / 9.51 s |
-| Prompt / completion tokens mean | 3,141 / 647 | 3,220 / 667 |
-| List cost / 1,000 requests | **$0.8592** | **$0.8829** |
+| Both regimes rupee-exact | **8.0%** (18/226) | **8.5%** (16/188) |
+| Recommendation exact | 94.7% | 97.3% |
+| Old / new regime MAE | ₹3,34,963 / ₹3,34,492 | ₹4,08,403 / ₹3,93,354 |
+| Latency mean / p50 / p95 | 5.49 / 5.35 / 6.56 s | 5.74 / 5.51 / 6.95 s |
+| Prompt / completion tokens mean | 3,342 / 466 | 3,421 / 477 |
+| List cost / 1,000 requests | **$0.7809** | **$0.7993** |
 | Citation coverage (non-empty) | 100% | 100% |
-| Citation valid-clause rate | 79.8% | 40.6% |
-| Key clause-family match | 70.9% | 76.2% |
-| Full audit pass rate | 0.9% | 0.0% |
-| Determinism, 10 repeats (9 cases FY24 / 10 cases FY25) | both totals identical in **11.1%** of cases; full JSON identical **0%** | both totals identical in **0%**; full JSON identical **0%** |
+| Citation valid-clause rate | 35.6% | 30.7% |
+| Key clause-family match | 53.1% | 53.0% |
+| Full audit pass rate | 0.0% | 0.0% |
+| Determinism, 10 repeats (9 cases FY24 / 10 cases FY25) | both totals identical in **11.1%** of cases; full JSON identical **0%** | both totals identical in **20.0%**; full JSON identical **0%** |
 
 
 ### 2.3 Plain-language parser + clarification (50 descriptions, `gpt-4o-mini`, schema enforced)
@@ -57,15 +57,15 @@ LLM-compiled rules are deterministic at runtime (no LLM). One-time compile cost:
 | Metric | Value |
 |---|---|
 | Valid responses | **50/50** (schema enforced 50/50) |
-| Status accuracy | 88.0% ? ready 29/30, needs_clarification 8/11, contradictory 4/6, out_of_scope 3/3 |
-| Ready cases fully correct | 26/30 (86.7%) |
-| Ready field accuracy | 95.8% (460/480) |
-| Cases with false assumptions | 4 |
-| Clarification topic recall / case hit rate | 70.0% / 70.6% |
-| Latency mean / p95 | 3.36 / 4.19 s |
-| List cost / 1,000 queries | **$0.4306** |
+| Status accuracy | 84.0% ? ready 25/30, needs_clarification 10/11, contradictory 4/6, out_of_scope 3/3 |
+| Ready cases fully correct | 23/30 (76.7%) |
+| Ready field accuracy | 82.9% (398/480) |
+| Cases with false assumptions | 7 |
+| Clarification topic recall / case hit rate | 90.0% / 94.1% |
+| Latency mean / p95 | 3.24 / 4.65 s |
+| List cost / 1,000 queries | **$0.4509** |
 
-**Finding:** provider-enforced structured output guarantees shape (50/50 valid for every component) but not extraction judgement or arithmetic. `gpt-4o-mini` made semantic extraction mistakes (e.g., it counted the taxpayer as a dependent parent, missed LIC inside 80C, put a spouse's premium in the preventive field, and failed to flag several ambiguous/contradictory descriptions). Production should gate the parser model on the 50-case suite and keep the deterministic validation layer regardless. Earlier prompt-only attempts with a free-tier model produced malformed JSON occasionally ? the reason structured outputs were adopted.
+**Finding:** provider-enforced structured output guarantees shape (50/50 valid for every component) but not extraction judgement or arithmetic. `gpt-4o-mini` made semantic extraction mistakes (e.g., confused 80C components, marked a non-senior self/family as senior, and missed several ambiguous/contradictory descriptions). The context-engineered prompt rewrite (anchored sections, schema field descriptions) improved clarification recall but lowered ready-case field accuracy to 82.9% vs the earlier 95.8%, with 7 false-assumption cases — production should gate the parser model on the 50-case suite and keep the deterministic validation layer regardless. Earlier prompt-only attempts with a free-tier model produced malformed JSON occasionally ? the reason structured outputs were adopted.
 
 ---
 
@@ -76,8 +76,8 @@ LLM-compiled rules are deterministic at runtime (no LLM). One-time compile cost:
 | Implementation | Before the change | Change applied and measured time | What broke | Silent failures | Final result |
 |---|---|---|---|---|---|
 | **Hand-coded rules** | FY25 requests raised explicit `ValueError` — 5/5 canaries loud errors, **0 silent** | Added 1 versioned config file `fy2025_26_hand_written_rules.json`; apply **0.0016 s**, verify all 414 cases **0.284 s** | None after config added | **0** after + **3/3** simulated partial-update mutants caught (new slabs+old rebate; new rebate+old slabs; old regime changed) | **414/414 exact** (100%) |
-| **LLM-compiled rules** | FY25 requests raised explicit `ValueError` — 5/5 canaries loud errors, 0 silent | Recompiled rule text with `gpt-4o-mini`, schema enforced: **16.16 s**, 1 attempt, 4,125+1,138 tokens, **$0.001302** list cost; reviewed (0 numeric corrections; only formatting/sources normalized); verify **0.273 s** | No numeric errors in raw LLM output; review still required (silent wrong-rule risk if trusted blindly) | **0** after review | **414/414 exact** (100%) |
-| **LLM at query time** (`gpt-4o-mini`) | Always sent FY 2024-25 rule text even for FY 2025-26 input → **5/5 canary answers silently wrong** (no error) | Added financial-year rule-text selector + external prompt templates; canary run after change **33.5 s** for 5 cases | Stale rule text = silent wrong answers; after rule-text swap the model still computes wrong amounts (0/5 canaries exact, 13.8% both-exact on 188 FY25 cases) | **5/5 silent before**; after change the new canaries/tests detect model errors; no wrong answer accepted as correct | **13.8% both-exact** on FY25 (schema 100% valid) |
+| **LLM-compiled rules** | FY25 requests raised explicit `ValueError` — 5/5 canaries loud errors, 0 silent | Recompiled rule text with `gpt-4o-mini`, schema enforced: **11.63 s**, 1 attempt, 4,232+988 tokens, **$0.001228** list cost; reviewed (0 numeric corrections; only formatting/sources normalized); verify **0.273 s** | No numeric errors in raw LLM output; review still required (silent wrong-rule risk if trusted blindly) | **0** after review | **414/414 exact** (100%) |
+| **LLM at query time** (`gpt-4o-mini`) | Always sent FY 2024-25 rule text even for FY 2025-26 input → **5/5 canary answers silently wrong** (no error) | Added financial-year rule-text selector + external prompt templates; canary run after change **29.8 s** for 5 cases | Stale rule text = silent wrong answers; after rule-text swap the model still computes wrong amounts (0/5 canaries exact, 8.5% both-exact on 188 FY25 cases) | **5/5 silent before**; after change the new canaries/tests detect model errors; no wrong answer accepted as correct | **8.5% both-exact** on FY25 (schema 100% valid) |
 
 **Lessons from the change exercise:**
 - Rule-based implementations fail **loudly** when a year is unsupported; once the new rule config is added, regression canaries guarantee that unchanged provisions (especially the old regime) were not accidentally altered.
@@ -121,18 +121,18 @@ hand diff/review against Act + official calculator checks + canary tests → rev
 |---|---|---|
 | Plain-language extraction | **LLM** (with schema) | Only place language understanding is needed (Hinglish, shorthand, missing/ambiguous text). Structured schema gave 50/50 valid outputs; deterministic rules cannot parse arbitrary phrasing. |
 | Clarification / validation / defaults | **Rule** | Deterministic, auditable, zero cost; prevents guessing. |
-| Tax arithmetic, comparison, trace, explanation | **Rule** | 414/414 exact, 10× deterministic, 0.73 ms, $0, 100% clause-traced. Query-time LLM: 13.7–13.8% exact, ~7 s, ~$0.86–0.88/1,000, non-deterministic, ~0–0.9% full audit pass. |
-| Rule authoring for next Finance Act | **Hybrid** (LLM compiles once + human review + tests) | FY25 compile took 16.16 s / $0.0013 and had 0 numeric errors, but trust comes from schema + review + 68 official checks + canaries, not from the LLM. |
+| Tax arithmetic, comparison, trace, explanation | **Rule** | 414/414 exact, 10× deterministic, ~0.4–0.6 ms, $0, 100% clause-traced. Query-time LLM: 8.0–8.5% exact, ~5.5–5.7 s, ~$0.78–0.80/1,000, non-deterministic, 0% full audit pass. |
+| Rule authoring for next Finance Act | **Hybrid** (LLM compiles once + human review + tests) | FY25 compile took 11.63 s / $0.0012 and had 0 numeric errors, but trust comes from schema + review + 68 official checks + canaries, not from the LLM. |
 | Query-time LLM | **Not shipped** (benchmark arm only) | Proves LLM arithmetic is too inaccurate/slow/non-auditable for tax law. |
 
 ### 4.2 Unit economics at 100,000 users
 
 Assume one plain-language query per user per month:
 
-- **Tax engine:** 100,000 × 0.73 ms ≈ 73 CPU-seconds total (<$0.001 at $0.04/vCPU-hour); **$0 API**.
-- **Parser LLM:** 100,000 × ~2,600 tokens ≈ measured `gpt-4o-mini` list cost **~$43 per 100,000 queries** (+20% retries/clarification round-trips → ~$50); Gemini free tier is **$0** within quota, list-price equivalent ~$118 per 100k. Even if every user queried daily (3M/month), rules cost stays negligible while parser LLM costs are ~$1.3k–$1.5k/month at gpt-4o-mini list price — still far cheaper than query-time LLM (~$2,600/3M at $0.86/1k) and with 7× lower accuracy the query-time LLM is not an option.
-- **Compile cost:** ~$0.0013 per Finance Act — negligible; runtime uses the reviewed JSON at $0.
-- **Latency:** deterministic result in <1 ms; total user latency dominated by one LLM extraction call (~1.9 s Gemini / ~3.4 s gpt-4o-mini observed), acceptable for a tax assistant; could cache common phrasing or use a small fast model with an eval gate.
+- **Tax engine:** 100,000 × 0.40 ms ≈ 40 CPU-seconds total (<$0.001 at $0.04/vCPU-hour); **$0 API**.
+- **Parser LLM:** 100,000 × ~2,470 tokens ≈ measured `gpt-4o-mini` list cost **~$45 per 100,000 queries** (+20% retries/clarification round-trips → ~$54); Gemini free tier is **$0** within quota, list-price equivalent ~$118 per 100k. Even if every user queried daily (3M/month), rules cost stays negligible while parser LLM costs are ~$1.4k–$1.6k/month at gpt-4o-mini list price — still far cheaper than query-time LLM (~$2,400/3M at $0.79/1k) and with ~10× lower accuracy the query-time LLM is not an option.
+- **Compile cost:** ~$0.0012 per Finance Act — negligible; runtime uses the reviewed JSON at $0.
+- **Latency:** deterministic result in <1 ms; total user latency dominated by one LLM extraction call (~1.9 s Gemini / ~3.2 s gpt-4o-mini observed), acceptable for a tax assistant; could cache common phrasing or use a small fast model with an eval gate.
 
 ### 4.3 Keeping it correct through the next Budget
 
@@ -145,6 +145,6 @@ Assume one plain-language query per user per month:
 
 ### 4.4 Known limitations
 
-- LLM parser evaluation used `gpt-4o-mini` (approved paid fallback) with schema-enforced output; extraction accuracy was 88% status / 95.8% ready fields. Model choice matters and should be re-evaluated against the 50-case suite; the hybrid architecture (LLM extraction + deterministic validation) is unchanged.
+- LLM parser evaluation used `gpt-4o-mini` (approved paid fallback) with schema-enforced output; extraction accuracy was 84% status / 82.9% ready fields. Model choice matters and should be re-evaluated against the 50-case suite; the hybrid architecture (LLM extraction + deterministic validation) is unchanged.
 - Official calculator comparison uses a documented display-rounding rule (nearest rupee per line) rather than s.288B's nearest-₹10 payable rounding; both are recorded in `project_a/rules/README.md`.
 - Out-of-scope items (capital gains, business income, let-out property, pre-construction interest, 80CCD(2), professional tax) are explicitly rejected or excluded, not approximated.

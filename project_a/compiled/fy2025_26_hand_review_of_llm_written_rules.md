@@ -4,7 +4,7 @@
 - **Input rule text:** `project_a/rules/fy2025_26/rule_text.md`
 - **Raw LLM output:** `project_a/compiled/fy2025_26_llm_written_rules_RAW.json`
 - **Reviewed output:** `project_a/compiled/rules/fy2025_26_llm_written_rules_REVIEWED.json`
-- **Call metadata:** `project_a/compiled/fy2025_26_llm_compile_call_metadata.json` (4,125 prompt tokens + 1,138 completion tokens; 16.16 s; 1 attempt; schema enforced)
+- **Call metadata:** `project_a/compiled/fy2025_26_llm_compile_call_metadata.json` (4,232 prompt tokens + 988 completion tokens; 11.63 s; 1 attempt; schema enforced; compile prompt `compile_v2_structured`)
 
 ## Review checklist (every field checked against the FY 2025-26 official rule text / Finance Act 2025)
 

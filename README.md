@@ -37,12 +37,12 @@ The same four questions were answered before building each component:
 
 | Implementation | Exact answers | Deterministic 10× | Mean latency | Cost / 1,000 requests | Clause-traced |
 |---|---|---|---|---|---|
-| **Hand-coded rules** | **414 / 414 (100%)** | Yes | **0.73 ms** | **$0** API | **100%** |
-| **LLM-compiled rules** (reviewed, runs offline) | **414 / 414 (100%)** | Yes | **0.71 ms** | **$0** API (one-time compile $0.0066) | **100%** |
-| **LLM at query time** (`gpt-4o-mini`, structured output) | **13.7%** FY24 / **13.8%** FY25 | 11% / 0% of cases identical | 6.9–7.2 s | ~$0.86–0.88 | Full audit pass 0.9% / 0% |
+| **Hand-coded rules** | **414 / 414 (100%)** | Yes | **0.40 ms** | **$0** API | **100%** |
+| **LLM-compiled rules** (reviewed, runs offline) | **414 / 414 (100%)** | Yes | **0.62 ms** | **$0** API (one-time compile $0.0065) | **100%** |
+| **LLM at query time** (`gpt-4o-mini`, structured output) | **8.0%** FY24 / **8.5%** FY25 | 11% / 20% of cases identical | 5.5–5.7 s | ~$0.78–0.80 | Full audit pass 0% / 0% |
 
 - **68 / 68** official CBDT calculator cross-checks matched on total tax (34 for AY 2025-26 + 34 for AY 2026-27).
-- **Plain-language parser** (`gpt-4o-mini`, schema-enforced): 50/50 valid structured responses; 88% status accuracy; 95.8% field accuracy on ready cases; deterministic validation turns missing/ambiguous/contradictory input into clarifying questions instead of guesses.
+- **Plain-language parser** (`gpt-4o-mini`, schema-enforced): 50/50 valid structured responses; 84% status accuracy; 82.9% field accuracy on ready cases; deterministic validation turns missing/ambiguous/contradictory input into clarifying questions instead of guesses.
 - **Structured outputs** (Pydantic schemas sent to the provider, not just requested in the prompt) eliminated malformed JSON and schema errors; they did **not** make the model's arithmetic correct — which is the core lesson.
 
 Full numbers, the FY 2025-26 law-change log (time, breakages, silent failures) and the shipped design are in **[RESULTS_A.md](RESULTS_A.md)**. Per-component decisions and trade-offs are in **[DECISION_MATRIX.md](DECISION_MATRIX.md)**.

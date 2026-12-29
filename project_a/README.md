@@ -69,4 +69,4 @@ python -m project_a.cli parse "I am 32, gross salary 15 lakh, 80C 1.5 lakh, basi
 
 ## Results
 
-See **`../RESULTS_A.md`** for the full comparison, law-change log and final design. Headline numbers: both deterministic implementations **414/414 exact**, 10× deterministic, ~0.7 ms/request, $0 API, 100% clause-traced; query-time LLM (`gpt-4o-mini`, schema enforced) **13.7% / 13.8%** exact, non-deterministic, ~$0.86–0.88 / 1,000 requests.
+See **`../RESULTS_A.md`** for the full comparison, law-change log and final design. Headline numbers: both deterministic implementations **414/414 exact**, 10× deterministic, ~0.4–0.6 ms/request, $0 API, 100% clause-traced; query-time LLM (`gpt-4o-mini`, schema enforced) **8.0% / 8.5%** exact, non-deterministic, ~$0.78–0.80 / 1,000 requests.

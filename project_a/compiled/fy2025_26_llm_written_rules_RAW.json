@@ -1,15 +1,35 @@
 {
-  "version": "rules-v1",
+  "version": "rules-v2",
   "financial_year": "FY2025-26",
   "assessment_year": "AY2026-27",
   "sources": [
     "Finance Act, 2025",
-    "Income Tax Act, 1961"
+    "ITA:s115BAC(1A)(iii)",
+    "FA2025:s25",
+    "FA2025:FirstSchedule-PartI-ParaA",
+    "FA2025:s2",
+    "ITA:s16(ia)",
+    "FA2024:s10",
+    "ITA:s10(13A)",
+    "Rule:2A",
+    "ITA:s115BAC(2)",
+    "ITA:s80C",
+    "ITA:s80CCD(1B)",
+    "ITA:s80D",
+    "ITA:s24(b)",
+    "ITA:s87A",
+    "FA2025:s20",
+    "ITA:s87A-proviso",
+    "FA2025:FirstSchedule-PartI-ParaA-Surcharge",
+    "FA2025:s2",
+    "FA2025:FirstSchedule-Part-I-ParaA-MarginalRelief",
+    "FA2025:s2(11)",
+    "ITD-CALC:display-rounding"
   ],
   "standard_deduction": {
     "old": 50000,
     "new": 75000,
-    "clause_id": "ITA:s16(ia);FA2024:s10"
+    "clause_id": "ITA:s16(ia); FA2024:s10"
   },
   "old_slabs": {
     "below60": [
@@ -94,12 +114,12 @@
     }
   ],
   "slab_clause_ids": {
-    "old": "FA2025:FirstSchedule-PartI-ParaA;FA2025:s2",
-    "new": "ITA:s115BAC(1A)(iii);FA2025:s25"
+    "old": "FA2025:FirstSchedule-PartI-ParaA",
+    "new": "ITA:s115BAC(1A)(iii); FA2025:s25"
   },
   "new_regime_disallowances_clause_id": "ITA:s115BAC(2)",
   "hra": {
-    "clause_id": "ITA:s10(13A);Rule:2A",
+    "clause_id": "ITA:s10(13A); Rule:2A",
     "metro_percent": "0.50",
     "non_metro_percent": "0.40",
     "rent_base_percent": "0.10"
@@ -129,7 +149,7 @@
       "income_limit": 1200000,
       "max_rebate": 60000,
       "marginal_relief": true,
-      "clause_id": "FA2025:s20;ITA:s87A-proviso"
+      "clause_id": "FA2025:s20; ITA:s87A-proviso"
     }
   },
   "surcharge": {
@@ -165,8 +185,8 @@
         "rate": "0.25"
       }
     ],
-    "clause_id": "FA2025:FirstSchedule-PartI-ParaA-Surcharge;FA2025:s2",
-    "marginal_relief_clause_id": "FA2025:FirstSchedule-PartI-ParaA-MarginalRelief"
+    "clause_id": "FA2025:FirstSchedule-PartI-ParaA-Surcharge; FA2025:s2",
+    "marginal_relief_clause_id": "FA2025:FirstSchedule-Part-I-ParaA-MarginalRelief"
   },
   "cess": {
     "rate": "0.04",

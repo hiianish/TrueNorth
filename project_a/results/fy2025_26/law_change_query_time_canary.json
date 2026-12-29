@@ -2,14 +2,14 @@
   "task": "FY 2025-26 query-time LLM rule-text change canary",
   "provider": "openai",
   "model": "gpt-4o-mini",
-  "prompt_version": "query_time_v3_structured",
+  "prompt_version": "query_time_v4_structured",
   "canary_cases": 5,
   "before_rule_text": "FY2024-25",
   "before_silent_failures": 5,
   "after_new_exact": 0,
   "after_old_exact": 0,
   "after_schema_enforced_all": true,
-  "after_wall_seconds": 33.527,
+  "after_wall_seconds": 29.846,
   "records": [
     {
       "case_id": "rebate_new_FY2025-26_1201000",
@@ -18,25 +18,25 @@
       "expected_fy25_old_total": 187512,
       "before_rule_text": "FY2024-25",
       "before_ok": true,
-      "before_new_total": 234000,
-      "before_old_total": 235040,
+      "before_new_total": 0,
+      "before_old_total": 0,
       "before_silent_failure": true,
       "after_rule_text": "FY2025-26",
       "after_ok": true,
-      "after_new_total": 218400,
-      "after_old_total": 223600,
+      "after_new_total": 0,
+      "after_old_total": 0,
       "after_new_exact": false,
       "after_old_exact": false,
       "after_schema_enforced": true,
       "before_tokens": [
-        3140,
-        655
+        3341,
+        469
       ],
       "after_tokens": [
-        3219,
-        675
+        3420,
+        447
       ],
-      "after_latency_s": 6.8298,
+      "after_latency_s": 5.5216,
       "before_attempts": 1,
       "after_attempts": 1
     },
@@ -47,25 +47,25 @@
       "expected_fy25_old_total": 202800,
       "before_rule_text": "FY2024-25",
       "before_ok": true,
-      "before_new_total": 218400,
-      "before_old_total": 223600,
+      "before_new_total": 256500,
+      "before_old_total": 256500,
       "before_silent_failure": true,
       "after_rule_text": "FY2025-26",
       "after_ok": true,
-      "after_new_total": 208000,
-      "after_old_total": 221000,
+      "after_new_total": 234000,
+      "after_old_total": 234000,
       "after_new_exact": false,
       "after_old_exact": false,
       "after_schema_enforced": true,
       "before_tokens": [
-        3140,
-        607
+        3341,
+        494
       ],
       "after_tokens": [
-        3219,
-        675
+        3420,
+        518
       ],
-      "after_latency_s": 6.6479,
+      "after_latency_s": 6.0487,
       "before_attempts": 1,
       "after_attempts": 1
     },
@@ -76,25 +76,25 @@
       "expected_fy25_old_total": 209040,
       "before_rule_text": "FY2024-25",
       "before_ok": true,
-      "before_new_total": 249080,
-      "before_old_total": 249080,
+      "before_new_total": 0,
+      "before_old_total": 0,
       "before_silent_failure": true,
       "after_rule_text": "FY2025-26",
       "after_ok": true,
-      "after_new_total": 202800,
-      "after_old_total": 207480,
+      "after_new_total": 0,
+      "after_old_total": 0,
       "after_new_exact": false,
       "after_old_exact": false,
       "after_schema_enforced": true,
       "before_tokens": [
-        3140,
-        663
+        3341,
+        445
       ],
       "after_tokens": [
-        3219,
-        674
+        3420,
+        433
       ],
-      "after_latency_s": 6.657,
+      "after_latency_s": 4.794,
       "before_attempts": 1,
       "after_attempts": 1
     },
@@ -105,25 +105,25 @@
       "expected_fy25_old_total": 218400,
       "before_rule_text": "FY2024-25",
       "before_ok": true,
-      "before_new_total": 234000,
-      "before_old_total": 241800,
+      "before_new_total": 256500,
+      "before_old_total": 256500,
       "before_silent_failure": true,
       "after_rule_text": "FY2025-26",
       "after_ok": true,
-      "after_new_total": 213200,
-      "after_old_total": 221000,
+      "after_new_total": 234000,
+      "after_old_total": 234000,
       "after_new_exact": false,
       "after_old_exact": false,
       "after_schema_enforced": true,
       "before_tokens": [
-        3140,
-        671
+        3341,
+        489
       ],
       "after_tokens": [
-        3219,
-        675
+        3420,
+        470
       ],
-      "after_latency_s": 6.6881,
+      "after_latency_s": 8.5283,
       "before_attempts": 1,
       "after_attempts": 1
     },
@@ -134,25 +134,25 @@
       "expected_fy25_old_total": 187200,
       "before_rule_text": "FY2024-25",
       "before_ok": true,
-      "before_new_total": 156000,
-      "before_old_total": 182000,
+      "before_new_total": 199500,
+      "before_old_total": 199500,
       "before_silent_failure": true,
       "after_rule_text": "FY2025-26",
       "after_ok": true,
-      "after_new_total": 156000,
-      "after_old_total": 182000,
+      "after_new_total": 130000,
+      "after_old_total": 130000,
       "after_new_exact": false,
       "after_old_exact": false,
       "after_schema_enforced": true,
       "before_tokens": [
-        3140,
-        665
+        3341,
+        461
       ],
       "after_tokens": [
-        3219,
-        675
+        3420,
+        470
       ],
-      "after_latency_s": 6.6999,
+      "after_latency_s": 4.9473,
       "before_attempts": 1,
       "after_attempts": 1
     }
