@@ -1,0 +1,1 @@
+Row-level category review. Each row has row_id, complaint_type and descriptor. Flag row_ids where the descriptor does not fit the complaint type (e.g. a water hydrant descriptor under Noise, or a police/party descriptor under Water System). Return one alert per flagged row naming both values.

@@ -1,0 +1,745 @@
+{
+  "dataset": "NYC 311 Service Requests (erm2-nwe9), calendar year 2023",
+  "row_count": 3224723,
+  "source": "D:\\TrueNorth\\project_b\\data\\cache\\nyc311_2023.parquet",
+  "generated_at_utc": "2026-12-29T02:49:47+00:00",
+  "schema": {
+    "columns": [
+      "unique_key",
+      "created_date",
+      "closed_date",
+      "agency",
+      "agency_name",
+      "complaint_type",
+      "descriptor",
+      "descriptor_2",
+      "location_type",
+      "incident_zip",
+      "incident_address",
+      "street_name",
+      "cross_street_1",
+      "cross_street_2",
+      "intersection_street_1",
+      "intersection_street_2",
+      "address_type",
+      "city",
+      "landmark",
+      "facility_type",
+      "status",
+      "due_date",
+      "resolution_description",
+      "resolution_action_updated_date",
+      "community_board",
+      "council_district",
+      "police_precinct",
+      "bbl",
+      "borough",
+      "x_coordinate_state_plane",
+      "y_coordinate_state_plane",
+      "open_data_channel_type",
+      "park_facility_name",
+      "park_borough",
+      "vehicle_type",
+      "taxi_company_borough",
+      "taxi_pick_up_location",
+      "bridge_highway_name",
+      "bridge_highway_direction",
+      "road_ramp",
+      "bridge_highway_segment",
+      "latitude",
+      "longitude",
+      "location"
+    ],
+    "column_count": 44
+  },
+  "missingness": {
+    "unique_key": {
+      "null_count": 0,
+      "null_rate": 0.0
+    },
+    "created_date": {
+      "null_count": 0,
+      "null_rate": 0.0
+    },
+    "closed_date": {
+      "null_count": 59852,
+      "null_rate": 0.01856035386605299
+    },
+    "agency": {
+      "null_count": 0,
+      "null_rate": 0.0
+    },
+    "agency_name": {
+      "null_count": 0,
+      "null_rate": 0.0
+    },
+    "complaint_type": {
+      "null_count": 0,
+      "null_rate": 0.0
+    },
+    "descriptor": {
+      "null_count": 39318,
+      "null_rate": 0.012192675153803909
+    },
+    "descriptor_2": {
+      "null_count": 1701574,
+      "null_rate": 0.5276651668996065
+    },
+    "location_type": {
+      "null_count": 383522,
+      "null_rate": 0.11893176561211614
+    },
+    "incident_zip": {
+      "null_count": 38520,
+      "null_rate": 0.011945212038367327
+    },
+    "incident_address": {
+      "null_count": 123346,
+      "null_rate": 0.0382501070634594
+    },
+    "street_name": {
+      "null_count": 123422,
+      "null_rate": 0.03827367497921527
+    },
+    "cross_street_1": {
+      "null_count": 917339,
+      "null_rate": 0.2844706351522286
+    },
+    "cross_street_2": {
+      "null_count": 916442,
+      "null_rate": 0.28419247172547846
+    },
+    "intersection_street_1": {
+      "null_count": 1050000,
+      "null_rate": 0.32560936241655486
+    },
+    "intersection_street_2": {
+      "null_count": 1048184,
+      "null_rate": 0.32504621327165156
+    },
+    "address_type": {
+      "null_count": 16227,
+      "null_rate": 0.0050320601180318435
+    },
+    "city": {
+      "null_count": 163864,
+      "null_rate": 0.05081490720288223
+    },
+    "landmark": {
+      "null_count": 1282881,
+      "null_rate": 0.39782672806315456
+    },
+    "facility_type": {
+      "null_count": 3012980,
+      "null_rate": 0.9343376159750776
+    },
+    "status": {
+      "null_count": 0,
+      "null_rate": 0.0
+    },
+    "due_date": {
+      "null_count": 3212246,
+      "null_rate": 0.9961308304620273
+    },
+    "resolution_description": {
+      "null_count": 44612,
+      "null_rate": 0.01383436654869271
+    },
+    "resolution_action_updated_date": {
+      "null_count": 21228,
+      "null_rate": 0.006582890995598692
+    },
+    "community_board": {
+      "null_count": 0,
+      "null_rate": 0.0
+    },
+    "council_district": {
+      "null_count": 70666,
+      "null_rate": 0.021913820194788824
+    },
+    "police_precinct": {
+      "null_count": 0,
+      "null_rate": 0.0
+    },
+    "bbl": {
+      "null_count": 373369,
+      "null_rate": 0.1157832781296254
+    },
+    "borough": {
+      "null_count": 0,
+      "null_rate": 0.0
+    },
+    "x_coordinate_state_plane": {
+      "null_count": 48493,
+      "null_rate": 0.015037880773015233
+    },
+    "y_coordinate_state_plane": {
+      "null_count": 47839,
+      "null_rate": 0.014835072655852922
+    },
+    "open_data_channel_type": {
+      "null_count": 0,
+      "null_rate": 0.0
+    },
+    "park_facility_name": {
+      "null_count": 0,
+      "null_rate": 0.0
+    },
+    "park_borough": {
+      "null_count": 0,
+      "null_rate": 0.0
+    },
+    "vehicle_type": {
+      "null_count": 3206750,
+      "null_rate": 0.9944264980278926
+    },
+    "taxi_company_borough": {
+      "null_count": 3222882,
+      "null_rate": 0.9994290982512296
+    },
+    "taxi_pick_up_location": {
+      "null_count": 3189433,
+      "null_rate": 0.989056424381257
+    },
+    "bridge_highway_name": {
+      "null_count": 3201475,
+      "null_rate": 0.9927906986119428
+    },
+    "bridge_highway_direction": {
+      "null_count": 3212612,
+      "null_rate": 0.996244328582641
+    },
+    "road_ramp": {
+      "null_count": 3217526,
+      "null_rate": 0.9977681803987505
+    },
+    "bridge_highway_segment": {
+      "null_count": 3201468,
+      "null_rate": 0.99278852788286
+    },
+    "latitude": {
+      "null_count": 48579,
+      "null_rate": 0.015064549730317922
+    },
+    "longitude": {
+      "null_count": 48579,
+      "null_rate": 0.015064549730317922
+    },
+    "location": {
+      "null_count": 48579,
+      "null_rate": 0.015064549730317922
+    }
+  },
+  "cardinality": {
+    "agency": 14,
+    "complaint_type": 216,
+    "descriptor": 1055,
+    "status": 7,
+    "borough": 6,
+    "incident_zip": 395,
+    "city": 243,
+    "open_data_channel_type": 5
+  },
+  "issues": [
+    {
+      "id": "exact_duplicates",
+      "title": "Exact duplicate business rows (all core columns except unique_key)",
+      "count": 2344,
+      "rate": 0.0007268841385756234,
+      "method": "MD5 over 15 core business columns excluding unique_key (hash includes nulls as a sentinel)",
+      "columns": [
+        "created_date",
+        "closed_date",
+        "agency",
+        "agency_name",
+        "complaint_type",
+        "descriptor",
+        "descriptor_2",
+        "incident_zip",
+        "city",
+        "status",
+        "resolution_description",
+        "borough",
+        "latitude",
+        "longitude",
+        "open_data_channel_type"
+      ],
+      "examples": [
+        {
+          "unique_key": "58176530",
+          "created_date": "2023-07-12T09:59:00.000",
+          "agency": "DEP",
+          "complaint_type": "Air Quality",
+          "descriptor": "Air: Odor/Fumes, Vehicle Idling (AD3)",
+          "incident_zip": "10036",
+          "status": "Closed"
+        },
+        {
+          "unique_key": "57777765",
+          "created_date": "2023-06-01T15:30:00.000",
+          "agency": "DSNY",
+          "complaint_type": "Derelict Vehicles",
+          "descriptor": "Derelict Vehicles",
+          "incident_zip": "10462",
+          "status": "Closed"
+        },
+        {
+          "unique_key": "57780407",
+          "created_date": "2023-06-01T15:30:00.000",
+          "agency": "DSNY",
+          "complaint_type": "Derelict Vehicles",
+          "descriptor": "Derelict Vehicles",
+          "incident_zip": "10462",
+          "status": "Closed"
+        },
+        {
+          "unique_key": "58181979",
+          "created_date": "2023-07-12T09:59:00.000",
+          "agency": "DEP",
+          "complaint_type": "Air Quality",
+          "descriptor": "Air: Odor/Fumes, Vehicle Idling (AD3)",
+          "incident_zip": "10036",
+          "status": "Closed"
+        },
+        {
+          "unique_key": "57816400",
+          "created_date": "2023-06-06T16:15:50.000",
+          "agency": "DOB",
+          "complaint_type": "Elevator",
+          "descriptor": "Elevator - Single Device On Property/No Alternate Service",
+          "incident_zip": "10468",
+          "status": "Closed"
+        },
+        {
+          "unique_key": "57819021",
+          "created_date": "2023-06-06T16:15:50.000",
+          "agency": "DOB",
+          "complaint_type": "Elevator",
+          "descriptor": "Elevator - Single Device On Property/No Alternate Service",
+          "incident_zip": "10468",
+          "status": "Closed"
+        }
+      ],
+      "duplicate_groups": 1899
+    },
+    {
+      "id": "invalid_created_date",
+      "title": "Unparseable or missing created_date",
+      "count": 0,
+      "rate": 0.0,
+      "method": "TRY_CAST(created_date AS TIMESTAMP) IS NULL",
+      "columns": [
+        "created_date"
+      ],
+      "examples": []
+    },
+    {
+      "id": "invalid_closed_date",
+      "title": "Unparseable non-empty closed_date",
+      "count": 0,
+      "rate": 0.0,
+      "method": "TRY_CAST(closed_date AS TIMESTAMP) IS NULL for non-empty closed_date",
+      "columns": [
+        "closed_date"
+      ],
+      "examples": []
+    },
+    {
+      "id": "mixed_date_formats",
+      "title": "Date strings not in ISO YYYY-MM-DD form",
+      "count": 0,
+      "rate": 0.0,
+      "method": "regexp_matches(col, '^\\d{4}-\\d{2}-\\d{2}') = false over created_date and closed_date",
+      "columns": [
+        "created_date",
+        "closed_date"
+      ],
+      "examples": [],
+      "created_date_count": 0,
+      "closed_date_count": 0
+    },
+    {
+      "id": "closed_before_created",
+      "title": "Closed date earlier than created date",
+      "count": 4313,
+      "rate": 0.0013374792191453344,
+      "method": "closed_date < created_date after timestamp parsing",
+      "columns": [
+        "created_date",
+        "closed_date",
+        "agency",
+        "complaint_type"
+      ],
+      "examples": [
+        {
+          "unique_key": "56426495",
+          "created_date": "2023-01-03T09:34:00.000",
+          "closed_date": "2022-12-30T09:34:00.000",
+          "agency": "DOT",
+          "status": "Pending",
+          "complaint_type": "Street Light Condition"
+        },
+        {
+          "unique_key": "56426498",
+          "created_date": "2023-01-03T09:37:00.000",
+          "closed_date": "2022-12-30T09:37:00.000",
+          "agency": "DOT",
+          "status": "Pending",
+          "complaint_type": "Street Light Condition"
+        },
+        {
+          "unique_key": "56426894",
+          "created_date": "2023-01-03T09:42:00.000",
+          "closed_date": "2022-12-30T09:42:00.000",
+          "agency": "DOT",
+          "status": "Pending",
+          "complaint_type": "Street Light Condition"
+        },
+        {
+          "unique_key": "56426901",
+          "created_date": "2023-01-03T09:40:00.000",
+          "closed_date": "2022-12-30T09:39:00.000",
+          "agency": "DOT",
+          "status": "Pending",
+          "complaint_type": "Street Light Condition"
+        },
+        {
+          "unique_key": "56427332",
+          "created_date": "2023-01-03T09:58:00.000",
+          "closed_date": "2022-12-30T09:58:00.000",
+          "agency": "DOT",
+          "status": "Pending",
+          "complaint_type": "Street Light Condition"
+        }
+      ]
+    },
+    {
+      "id": "missing_coordinates",
+      "title": "Missing latitude or longitude",
+      "count": 48579,
+      "rate": 0.015064549730317922,
+      "method": "latitude or longitude is null/empty",
+      "columns": [
+        "latitude",
+        "longitude"
+      ],
+      "examples": [
+        {
+          "unique_key": "56408061",
+          "agency": "DOT",
+          "complaint_type": "Traffic Signal Condition",
+          "incident_zip": null,
+          "latitude": null,
+          "longitude": null
+        },
+        {
+          "unique_key": "56412433",
+          "agency": "DOT",
+          "complaint_type": "Traffic Signal Condition",
+          "incident_zip": null,
+          "latitude": null,
+          "longitude": null
+        },
+        {
+          "unique_key": "56412494",
+          "agency": "NYPD",
+          "complaint_type": "Noise - Residential",
+          "incident_zip": "11236",
+          "latitude": null,
+          "longitude": null
+        },
+        {
+          "unique_key": "56412512",
+          "agency": "NYPD",
+          "complaint_type": "Traffic",
+          "incident_zip": null,
+          "latitude": null,
+          "longitude": null
+        },
+        {
+          "unique_key": "56412744",
+          "agency": "DOT",
+          "complaint_type": "Traffic Signal Condition",
+          "incident_zip": null,
+          "latitude": null,
+          "longitude": null
+        }
+      ],
+      "latitude_parse_failures": 0,
+      "longitude_parse_failures": 0
+    },
+    {
+      "id": "coordinates_out_of_nyc_bounds",
+      "title": "Latitude/longitude outside NYC bounding box",
+      "count": 0,
+      "rate": 0.0,
+      "method": "lat not in [40.477, 40.917] or lon not in [-74.259, -73.700]",
+      "columns": [
+        "latitude",
+        "longitude"
+      ],
+      "examples": [],
+      "zero_coordinates": 0,
+      "swapped_lat_lon_count": 0
+    },
+    {
+      "id": "zip_borough_mismatch",
+      "title": "ZIP inconsistent with the ZIP's majority borough",
+      "count": 1842,
+      "rate": 0.000571211852925042,
+      "method": "Majority borough per incident_zip (>=5 rows) over the full year; compare each row's borough",
+      "columns": [
+        "incident_zip",
+        "borough"
+      ],
+      "examples": [
+        {
+          "unique_key": "57091521",
+          "incident_zip": "10463",
+          "borough": "MANHATTAN",
+          "majority_borough": "BRONX",
+          "agency": "DEP",
+          "complaint_type": "Noise"
+        },
+        {
+          "unique_key": "57628604",
+          "incident_zip": "10463",
+          "borough": "MANHATTAN",
+          "majority_borough": "BRONX",
+          "agency": "HPD",
+          "complaint_type": "HEAT/HOT WATER"
+        },
+        {
+          "unique_key": "56549864",
+          "incident_zip": "11370",
+          "borough": "BRONX",
+          "majority_borough": "QUEENS",
+          "agency": "DPR",
+          "complaint_type": "New Tree Request"
+        },
+        {
+          "unique_key": "57496841",
+          "incident_zip": "11001",
+          "borough": "Unspecified",
+          "majority_borough": "QUEENS",
+          "agency": "DCWP",
+          "complaint_type": "Consumer Complaint"
+        },
+        {
+          "unique_key": "57497625",
+          "incident_zip": "10463",
+          "borough": "MANHATTAN",
+          "majority_borough": "BRONX",
+          "agency": "HPD",
+          "complaint_type": "HEAT/HOT WATER"
+        }
+      ],
+      "note": "Exact mismatch count computed below via SQL join against the majority map.",
+      "zips_in_map": 232
+    },
+    {
+      "id": "complaint_descriptor_mismatch",
+      "title": "Descriptors shared across multiple Complaint Types / non-modal Complaint Type for a Descriptor",
+      "count": 288419,
+      "rate": 0.09054390258067656,
+      "method": "Group (complaint_type, descriptor); descriptors with >1 complaint type; count rows not using the descriptor's modal complaint type",
+      "columns": [
+        "complaint_type",
+        "descriptor"
+      ],
+      "examples": [
+        {
+          "unique_key": "56412518",
+          "complaint_type": "Encampment",
+          "descriptor": "N/A",
+          "agency": "NYPD",
+          "created_date": "2023-01-01T18:26:44.000"
+        },
+        {
+          "unique_key": "56412540",
+          "complaint_type": "Panhandling",
+          "descriptor": "N/A",
+          "agency": "NYPD",
+          "created_date": "2023-01-01T20:35:58.000"
+        },
+        {
+          "unique_key": "56412963",
+          "complaint_type": "Taxi Complaint",
+          "descriptor": "Driver Complaint - Passenger",
+          "agency": "TLC",
+          "created_date": "2023-01-02T00:38:40.000"
+        },
+        {
+          "unique_key": "56412973",
+          "complaint_type": "Taxi Complaint",
+          "descriptor": "Driver Complaint - Passenger",
+          "agency": "TLC",
+          "created_date": "2023-01-01T13:56:48.000"
+        },
+        {
+          "unique_key": "56412604",
+          "complaint_type": "Noise - Helicopter",
+          "descriptor": "Other",
+          "agency": "EDC",
+          "created_date": "2023-01-01T16:30:07.000"
+        },
+        {
+          "unique_key": "56412605",
+          "complaint_type": "Noise - Helicopter",
+          "descriptor": "Other",
+          "agency": "EDC",
+          "created_date": "2023-01-01T14:17:27.000"
+        }
+      ],
+      "descriptors_with_multiple_complaint_types": 88,
+      "distinct_pairs": 1224,
+      "distinct_complaints": 215
+    },
+    {
+      "id": "resolution_status_contradiction",
+      "title": "Resolution Description contradicts Status",
+      "count": 88431,
+      "rate": 0.02742282050272225,
+      "method": "Status closed/resolved/completed + open-sounding resolution phrase, or open status + resolved/completed phrase",
+      "columns": [
+        "status",
+        "resolution_description"
+      ],
+      "examples": [
+        {
+          "unique_key": "56412505",
+          "agency": "HPD",
+          "status": "Closed",
+          "resolution_description": "The complaint you filed is a duplicate of a condition already reported by another tenant for a building-wide condition. The original complaint is still open. HPD may attempt to contact you to verify the correction of the condition or may conduct an inspection of your unit if the original complainant"
+        },
+        {
+          "unique_key": "56412515",
+          "agency": "HPD",
+          "status": "Closed",
+          "resolution_description": "The complaint you filed is a duplicate of a condition already reported by another tenant for a building-wide condition. The original complaint is still open. HPD may attempt to contact you to verify the correction of the condition or may conduct an inspection of your unit if the original complainant"
+        },
+        {
+          "unique_key": "56412525",
+          "agency": "HPD",
+          "status": "Closed",
+          "resolution_description": "The complaint you filed is a duplicate of a condition already reported by another tenant for a building-wide condition. The original complaint is still open. HPD may attempt to contact you to verify the correction of the condition or may conduct an inspection of your unit if the original complainant"
+        },
+        {
+          "unique_key": "56412555",
+          "agency": "HPD",
+          "status": "Closed",
+          "resolution_description": "The complaint you filed is a duplicate of a condition already reported by another tenant for a building-wide condition. The original complaint is still open. HPD may attempt to contact you to verify the correction of the condition or may conduct an inspection of your unit if the original complainant"
+        },
+        {
+          "unique_key": "56412615",
+          "agency": "HPD",
+          "status": "Closed",
+          "resolution_description": "The complaint you filed is a duplicate of a condition already reported by another tenant for a building-wide condition. The original complaint is still open. HPD may attempt to contact you to verify the correction of the condition or may conduct an inspection of your unit if the original complainant"
+        }
+      ]
+    },
+    {
+      "id": "pii_in_free_text",
+      "title": "Phone numbers or emails in Descriptor / Resolution Description",
+      "count": 109223,
+      "rate": 0.0338705060868794,
+      "method": "Regex email and North-American-style phone patterns over descriptor + resolution_description",
+      "columns": [
+        "descriptor",
+        "resolution_description"
+      ],
+      "examples": [
+        {
+          "unique_key": "56412539",
+          "agency": "DOB",
+          "descriptor": "Elevator - Single Device On Property/No Alternate Service",
+          "resolution_description": "The Department of Buildings reviewed this complaint and closed it. If the problem still exists, please call 311 and file a new complaint. If you are outside of New York City, please call (212) NEW-YORK (212-639-9675)."
+        },
+        {
+          "unique_key": "56412602",
+          "agency": "DEP",
+          "descriptor": "Noise: Construction Before/After Hours (NM1)",
+          "resolution_description": "The Department of Environmental Protection (DEP) didn't observe a violation of the NYC Air or Noise Code at the time of inspection and couldn't issue a summons.  If the problem still exists, please go to nyc.gov/311 or call 311 to file a new Service Request. If you're outside of New York City, pleas"
+        },
+        {
+          "unique_key": "56412618",
+          "agency": "DOB",
+          "descriptor": "Elevator - Single Device On Property/No Alternate Service",
+          "resolution_description": "The Department of Buildings reviewed this complaint and closed it. If the problem still exists, please call 311 and file a new complaint. If you are outside of New York City, please call (212) NEW-YORK (212-639-9675)."
+        },
+        {
+          "unique_key": "56412749",
+          "agency": "DEP",
+          "descriptor": "Noise: Construction Before/After Hours (NM1)",
+          "resolution_description": "The Department of Environmental Protection (DEP) didn't observe a violation of the NYC Air or Noise Code at the time of inspection and couldn't issue a summons.  If the problem still exists, please go to nyc.gov/311 or call 311 to file a new Service Request. If you're outside of New York City, pleas"
+        },
+        {
+          "unique_key": "56412771",
+          "agency": "DEP",
+          "descriptor": "Hydrant Running Full (WA4)",
+          "resolution_description": "The Department of Environment Protection inspected your complaint but could not find the problem you reported. If the condition persists, please call 311 (or 212-639-9675 if calling from a non-New York City area code) with more detailed information to submit a new complaint."
+        }
+      ],
+      "email_rows": 4621,
+      "phone_rows": 108680
+    },
+    {
+      "id": "null_spike_by_agency",
+      "title": "Agency-level null-rate anomalies (candidate null spikes)",
+      "count": 5,
+      "rate": null,
+      "method": "Agency null rate vs global rate (agencies >= 1,000 rows; delta >= 0.15 and rate >= 0.15)",
+      "columns": [
+        "closed_date",
+        "incident_zip",
+        "descriptor",
+        "resolution_description",
+        "latitude",
+        "longitude"
+      ],
+      "examples": [
+        {
+          "agency": "DHS",
+          "rows": 47627,
+          "column": "descriptor",
+          "agency_null_rate": 0.8255191383039032,
+          "global_null_rate": 0.012192675153803909,
+          "delta": 0.8133264631500993
+        },
+        {
+          "agency": "DHS",
+          "rows": 47627,
+          "column": "closed_date",
+          "agency_null_rate": 0.42280639133264747,
+          "global_null_rate": 0.01856035386605299,
+          "delta": 0.4042460374665945
+        },
+        {
+          "agency": "DHS",
+          "rows": 47627,
+          "column": "incident_zip",
+          "agency_null_rate": 0.2583198605832826,
+          "global_null_rate": 0.011945212038367327,
+          "delta": 0.24637464854491528
+        },
+        {
+          "agency": "EDC",
+          "rows": 59127,
+          "column": "resolution_description",
+          "agency_null_rate": 0.23001336107023865,
+          "global_null_rate": 0.01383436654869271,
+          "delta": 0.21617899452154593
+        },
+        {
+          "agency": "EDC",
+          "rows": 59127,
+          "column": "closed_date",
+          "agency_null_rate": 0.23001336107023865,
+          "global_null_rate": 0.01856035386605299,
+          "delta": 0.21145300720418567
+        }
+      ],
+      "note": "Count is agency-column pairs flagged, not rows. Raw-year baselines can include real operational differences; used to calibrate the injector/detectors."
+    }
+  ]
+}

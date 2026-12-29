@@ -1,0 +1,13 @@
+{
+  "eval_candidates": 240000,
+  "eval_clean_rows": 217532,
+  "eval_clean_rate": 0.9064666666666666,
+  "train_candidates": 80000,
+  "train_clean_rows": 72495,
+  "train_clean_rate": 0.9062125,
+  "split_rule": "hash(unique_key)%100 < 70 = train",
+  "pair_min_support": 3,
+  "pair_min_dominance": 0.1,
+  "zip_min_support": 5,
+  "clean_pool_path_eval": "in-memory (sampled from held-out split)"
+}

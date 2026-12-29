@@ -1,0 +1,92 @@
+{
+  "prompt_version": "project_b_llm_review_v1_structured",
+  "generated_at_utc": "2026-12-29T15:47:13+00:00",
+  "model": "gpt-4o-mini",
+  "provider": "openai",
+  "prompt_safety_factor": 1.15,
+  "estimated_output_tokens_per_call": 300,
+  "n_calls_planned": 400,
+  "estimated_total_tokens": 1224130,
+  "daily_free_token_cap": 2500000,
+  "max_estimate_tokens": 2250000,
+  "within_budget_margin": true,
+  "by_scope": {
+    "llm_only": {
+      "calls": 240,
+      "estimated_tokens": 879636,
+      "row_level_calls": 160,
+      "batch_level_calls": 80,
+      "rows_sent": 12000
+    },
+    "hybrid": {
+      "calls": 160,
+      "estimated_tokens": 344494,
+      "row_level_calls": 160,
+      "batch_level_calls": 0,
+      "rows_sent": 3694
+    }
+  },
+  "by_problem": {
+    "renamed_or_dropped_column": {
+      "calls": 20,
+      "estimated_tokens": 21142,
+      "rows_sent": 0
+    },
+    "column_type_change": {
+      "calls": 20,
+      "estimated_tokens": 19808,
+      "rows_sent": 0
+    },
+    "date_format_switch": {
+      "calls": 20,
+      "estimated_tokens": 27530,
+      "rows_sent": 0
+    },
+    "lat_lon_swapped": {
+      "calls": 40,
+      "estimated_tokens": 76762,
+      "rows_sent": 1900
+    },
+    "exact_duplicates": {
+      "calls": 40,
+      "estimated_tokens": 253653,
+      "rows_sent": 1900
+    },
+    "near_duplicates": {
+      "calls": 40,
+      "estimated_tokens": 239775,
+      "rows_sent": 2153
+    },
+    "null_spike_agency": {
+      "calls": 20,
+      "estimated_tokens": 51439,
+      "rows_sent": 0
+    },
+    "closed_before_created": {
+      "calls": 40,
+      "estimated_tokens": 86754,
+      "rows_sent": 1900
+    },
+    "zip_borough_mismatch": {
+      "calls": 40,
+      "estimated_tokens": 67158,
+      "rows_sent": 1900
+    },
+    "complaint_descriptor_mismatch": {
+      "calls": 40,
+      "estimated_tokens": 83303,
+      "rows_sent": 1975
+    },
+    "resolution_status_contradiction": {
+      "calls": 40,
+      "estimated_tokens": 133536,
+      "rows_sent": 1900
+    },
+    "pii_in_free_text": {
+      "calls": 40,
+      "estimated_tokens": 163270,
+      "rows_sent": 2066
+    }
+  },
+  "note": "Dry-run estimate uses chars/4 * 1.15 for prompt tokens + 300 output tokens per call; no API calls made."
+}

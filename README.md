@@ -2,7 +2,7 @@
 
 A practical engineering study of **when deterministic rules beat LLMs, when statistical methods win, and when a hybrid design is the right answer** — applied to Indian income-tax calculation for salaried individuals.
 
-> **Current scope:** the income-tax engine (old & new regimes, FY 2024-25 and FY 2025-26, plain-language input, three implementations, full measured evaluation). A data-quality layer for NYC 311 service requests is the next module.
+> **Current scope:** the income-tax engine (old & new regimes, FY 2024-25 and FY 2025-26, plain-language input, three implementations, full measured evaluation) and the NYC 311 data-quality module (2023 raw profile, 12-type corruption injector, rule and statistical/ML detectors with measured results; LLM review, hybrid pipeline and scale design still to come).
 
 ---
 
@@ -89,6 +89,7 @@ Full numbers, the FY 2025-26 law-change log (time, breakages, silent failures) a
 | Path | Purpose |
 |---|---|
 | `project_a/` | Income-tax engine: three implementations, parser, rule packs, tests and measured results |
+| `project_b/` | NYC 311 data-quality module: profiler, 12-type corruption injector, rule + statistical/ML detectors, measured results |
 | `project_a/prompts/` | Project A LLM prompt templates (sectioned, versioned markdown) |
 | `project_a/schemas/` | Project A Pydantic models: engine input/output + structured-output schemas |
 | `common/` | Shared LLM client (retries, timeouts, token accounting, schema enforcement) and pricing/cost helpers |
@@ -143,5 +144,5 @@ Configuration lives in `.env` (never committed). The client uses Gemini free tie
 - [x] Income-tax engine — old & new regimes, FY 2024-25 and FY 2025-26
 - [x] Three implementations + plain-language parser with clarifying questions
 - [x] Structured outputs, official-calculator checks, law-change canaries
-- [ ] Data-quality checks for NYC 311 service requests (rules vs statistical/ML vs LLM review)
+- [ ] Data-quality checks for NYC 311 service requests — profiling, injector, rule + statistical/ML detectors measured; LLM review, hybrid pipeline and scale design pending
 - [ ] Unified decision matrix and end-to-end reproduction for both modules

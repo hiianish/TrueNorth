@@ -1,0 +1,1 @@
+Row-level exact duplicate review. Rows whose business fields (dates, agency, complaint type, descriptor, ZIP, status, resolution text, coordinates) are identical are duplicates. For each duplicate group, flag the later row (the row with the larger row_id / later created_date), NOT the first occurrence. Return one alert per later duplicate row.

@@ -1,0 +1,2659 @@
+{
+  "renamed_or_dropped_column": {
+    "ground_truth": {
+      "problem_type": "renamed_or_dropped_column",
+      "level": "batch",
+      "rate": 0.01,
+      "details": {
+        "action": "drop",
+        "column": "status",
+        "new_name": null
+      }
+    },
+    "rule_alerts": [
+      {
+        "problem_type": "renamed_or_dropped_column",
+        "detector": "rule",
+        "level": "batch",
+        "row_ids": [],
+        "columns": [
+          "status"
+        ],
+        "confidence": 1.0,
+        "reason": "Schema contract violated: missing expected columns ['status']; unexpected columns [].",
+        "evidence": {
+          "allowed_columns": [
+            "unique_key",
+            "created_date",
+            "closed_date",
+            "agency",
+            "agency_name",
+            "complaint_type",
+            "descriptor",
+            "descriptor_2",
+            "incident_zip",
+            "city",
+            "status",
+            "resolution_description",
+            "borough",
+            "latitude",
+            "longitude",
+            "open_data_channel_type"
+          ],
+          "actual_columns": [
+            "unique_key",
+            "created_date",
+            "closed_date",
+            "agency",
+            "agency_name",
+            "complaint_type",
+            "descriptor",
+            "descriptor_2",
+            "incident_zip",
+            "city",
+            "resolution_description",
+            "borough",
+            "latitude",
+            "longitude",
+            "open_data_channel_type"
+          ],
+          "missing": [
+            "status"
+          ],
+          "extra": []
+        }
+      }
+    ],
+    "statistical_alerts": [
+      {
+        "problem_type": "renamed_or_dropped_column",
+        "detector": "statistical",
+        "level": "batch",
+        "row_ids": [],
+        "columns": [
+          "status"
+        ],
+        "confidence": 1.0,
+        "reason": "Schema drift: expected columns ['status'] missing with no matching extra column; unexpected [].",
+        "evidence": {
+          "allowed_columns": [
+            "unique_key",
+            "created_date",
+            "closed_date",
+            "agency",
+            "agency_name",
+            "complaint_type",
+            "descriptor",
+            "descriptor_2",
+            "incident_zip",
+            "city",
+            "status",
+            "resolution_description",
+            "borough",
+            "latitude",
+            "longitude",
+            "open_data_channel_type"
+          ],
+          "actual_columns": [
+            "unique_key",
+            "created_date",
+            "closed_date",
+            "agency",
+            "agency_name",
+            "complaint_type",
+            "descriptor",
+            "descriptor_2",
+            "incident_zip",
+            "city",
+            "resolution_description",
+            "borough",
+            "latitude",
+            "longitude",
+            "open_data_channel_type"
+          ],
+          "missing": [
+            "status"
+          ],
+          "extra": [],
+          "matched_renames": [],
+          "unmatched_missing": [
+            "status"
+          ],
+          "unmatched_extra": []
+        }
+      }
+    ]
+  },
+  "column_type_change": {
+    "ground_truth": {
+      "problem_type": "column_type_change",
+      "level": "batch",
+      "rate": 0.01,
+      "details": {
+        "column": "latitude",
+        "new_type": "string"
+      }
+    },
+    "rule_alerts": [
+      {
+        "problem_type": "column_type_change",
+        "detector": "rule",
+        "level": "batch",
+        "row_ids": [],
+        "columns": [
+          "latitude"
+        ],
+        "confidence": 1.0,
+        "reason": "Column latitude has dtype object (values like ['40.851656', '40.704747', '40.694978']); expected numeric float.",
+        "evidence": {
+          "expected_type": "numeric float",
+          "actual_dtype": "object",
+          "sample_values": [
+            "40.851656",
+            "40.704747",
+            "40.694978"
+          ]
+        }
+      }
+    ],
+    "statistical_alerts": [
+      {
+        "problem_type": "column_type_change",
+        "detector": "statistical",
+        "level": "batch",
+        "row_ids": [],
+        "columns": [
+          "latitude"
+        ],
+        "confidence": 0.9,
+        "reason": "Inferred-type drift on latitude: native dtype is object (sample ['40.851656', '40.704747']); baseline expected numeric with numeric parse rate ~1.0.",
+        "evidence": {
+          "expected_type": "numeric",
+          "actual_dtype": "object",
+          "numeric_parse_rate": 0.991,
+          "baseline_null_rate": 0.0136,
+          "actual_null_rate": 0.0
+        }
+      }
+    ]
+  },
+  "date_format_switch": {
+    "ground_truth": {
+      "problem_type": "date_format_switch",
+      "level": "batch",
+      "rate": 0.01,
+      "details": {
+        "column": "created_date",
+        "switch_index": 2500,
+        "n_reformatted": 2500
+      }
+    },
+    "rule_alerts": [
+      {
+        "problem_type": "date_format_switch",
+        "detector": "rule",
+        "level": "batch",
+        "row_ids": [],
+        "columns": [
+          "created_date"
+        ],
+        "confidence": 1.0,
+        "reason": "2500/5000 created_date values are not ISO format (first non-ISO at row 2500; examples: ['05/25/2023 01:19', '08/08/2023 11:28', '08/18/2023 11:58']).",
+        "evidence": {
+          "expected": "ISO YYYY-MM-DDTHH:MM:SS",
+          "non_iso_count": 2500,
+          "non_null_count": 5000,
+          "first_non_iso_index": 2500,
+          "examples": [
+            "05/25/2023 01:19",
+            "08/08/2023 11:28",
+            "08/18/2023 11:58"
+          ]
+        }
+      }
+    ],
+    "statistical_alerts": [
+      {
+        "problem_type": "date_format_switch",
+        "detector": "statistical",
+        "level": "batch",
+        "row_ids": [],
+        "columns": [
+          "created_date"
+        ],
+        "confidence": 1.0,
+        "reason": "Format change-point at row 2500: non-ISO date share jumps from 0.0% to 100.0% (two-proportion z=70.7, p=0).",
+        "evidence": {
+          "expected": "consistent ISO date format across batch",
+          "change_point_index": 2500,
+          "left_non_iso_rate": 0.0,
+          "right_non_iso_rate": 1.0,
+          "z": 70.71067811865476,
+          "p_value": 0.0,
+          "threshold_z": 4.0
+        }
+      }
+    ]
+  },
+  "lat_lon_swapped": {
+    "ground_truth": {
+      "problem_type": "lat_lon_swapped",
+      "level": "row",
+      "rate": 0.01,
+      "details": {
+        "n_injected": 50
+      }
+    },
+    "rule_alerts": [
+      {
+        "problem_type": "lat_lon_swapped",
+        "detector": "rule",
+        "level": "row",
+        "row_ids": [
+          146,
+          347,
+          408,
+          514,
+          540,
+          614,
+          643,
+          704,
+          1064,
+          1139,
+          1284,
+          1576,
+          1611,
+          1866,
+          1917,
+          1971,
+          1985,
+          2062,
+          2260,
+          2277,
+          2331,
+          2352,
+          2404,
+          2489,
+          2545,
+          2550,
+          2577,
+          2618,
+          2661,
+          2686,
+          2748,
+          2965,
+          3329,
+          3462,
+          3469,
+          3597,
+          3638,
+          3647,
+          4428,
+          4444,
+          4504,
+          4525,
+          4548,
+          4694,
+          4723,
+          4730,
+          4855,
+          4895,
+          4983,
+          4993
+        ],
+        "columns": [
+          "latitude",
+          "longitude"
+        ],
+        "confidence": 1.0,
+        "reason": "50 rows have coordinates outside the NYC bounding box; likely swapped or invalid latitude/longitude.",
+        "evidence": {
+          "expected_bounds": {
+            "latitude": [
+              40.477,
+              40.917
+            ],
+            "longitude": [
+              -74.259,
+              -73.7
+            ]
+          },
+          "examples": {
+            "146": {
+              "latitude": -73.88262908852406,
+              "longitude": 40.670693699144984
+            },
+            "347": {
+              "latitude": -73.78894030936333,
+              "longitude": 40.77489949220217
+            },
+            "408": {
+              "latitude": -73.99564211783598,
+              "longitude": 40.66453382250387
+            },
+            "514": {
+              "latitude": -73.94007182116609,
+              "longitude": 40.60745690383793
+            },
+            "540": {
+              "latitude": -74.01619068164648,
+              "longitude": 40.675728709083465
+            }
+          }
+        }
+      }
+    ],
+    "statistical_alerts": [
+      {
+        "problem_type": "lat_lon_swapped",
+        "detector": "statistical",
+        "level": "row",
+        "row_ids": [
+          146,
+          347,
+          408,
+          514,
+          540,
+          614,
+          643,
+          704,
+          1064,
+          1139,
+          1284,
+          1576,
+          1611,
+          1866,
+          1917,
+          1971,
+          1985,
+          2062,
+          2260,
+          2277,
+          2331,
+          2352,
+          2404,
+          2489,
+          2545,
+          2550,
+          2577,
+          2618,
+          2661,
+          2686,
+          2748,
+          2965,
+          3329,
+          3462,
+          3469,
+          3597,
+          3638,
+          3647,
+          4428,
+          4444,
+          4504,
+          4525,
+          4548,
+          4694,
+          4723,
+          4730,
+          4855,
+          4895,
+          4983,
+          4993
+        ],
+        "columns": [
+          "latitude",
+          "longitude"
+        ],
+        "confidence": 1.0,
+        "reason": "50 coordinates are extreme multivariate outliers vs the clean geographic baseline (robust score > 10.0; swapped lat/lon usually scores in the hundreds).",
+        "evidence": {
+          "expected": "robust coordinate score <= 10.0 based on clean train median/MAD",
+          "threshold": 10.0,
+          "examples": {
+            "146": {
+              "latitude": -73.88262908852406,
+              "longitude": 40.670693699144984,
+              "robust_score": 1724.8
+            },
+            "347": {
+              "latitude": -73.78894030936333,
+              "longitude": 40.77489949220217,
+              "robust_score": 1726.4
+            },
+            "408": {
+              "latitude": -73.99564211783598,
+              "longitude": 40.66453382250387,
+              "robust_score": 1724.7
+            },
+            "514": {
+              "latitude": -73.94007182116609,
+              "longitude": 40.60745690383793,
+              "robust_score": 1723.8
+            },
+            "540": {
+              "latitude": -74.01619068164648,
+              "longitude": 40.675728709083465,
+              "robust_score": 1724.9
+            }
+          }
+        }
+      }
+    ]
+  },
+  "exact_duplicates": {
+    "ground_truth": {
+      "problem_type": "exact_duplicates",
+      "level": "row",
+      "rate": 0.01,
+      "details": {
+        "n_injected": 50,
+        "source_rows": [
+          575,
+          4854,
+          4694,
+          1105,
+          4156,
+          4466,
+          1193,
+          2373,
+          482,
+          308,
+          2526,
+          1280,
+          4114,
+          3240,
+          1312,
+          1924,
+          3817,
+          4192,
+          1970,
+          56,
+          458,
+          1071,
+          3997,
+          2735,
+          1403,
+          485,
+          663,
+          358,
+          2301,
+          4207,
+          2744,
+          2144,
+          1002,
+          2197,
+          923,
+          173,
+          1055,
+          2009,
+          3896,
+          383,
+          1004,
+          3926,
+          457,
+          1877,
+          4202,
+          1662,
+          2495,
+          1862,
+          819,
+          3445
+        ]
+      }
+    },
+    "rule_alerts": [
+      {
+        "problem_type": "exact_duplicates",
+        "detector": "rule",
+        "level": "row",
+        "row_ids": [
+          5000,
+          5001,
+          5002,
+          5003,
+          5004,
+          5005,
+          5006,
+          5007,
+          5008,
+          5009,
+          5010,
+          5011,
+          5012,
+          5013,
+          5014,
+          5015,
+          5016,
+          5017,
+          5018,
+          5019,
+          5020,
+          5021,
+          5022,
+          5023,
+          5024,
+          5025,
+          5026,
+          5027,
+          5028,
+          5029,
+          5030,
+          5031,
+          5032,
+          5033,
+          5034,
+          5035,
+          5036,
+          5037,
+          5038,
+          5039,
+          5040,
+          5041,
+          5042,
+          5043,
+          5044,
+          5045,
+          5046,
+          5047,
+          5048,
+          5049
+        ],
+        "columns": [
+          "created_date",
+          "closed_date",
+          "agency",
+          "agency_name",
+          "complaint_type",
+          "descriptor",
+          "descriptor_2",
+          "incident_zip",
+          "city",
+          "status",
+          "resolution_description",
+          "borough",
+          "latitude",
+          "longitude",
+          "open_data_channel_type"
+        ],
+        "confidence": 1.0,
+        "reason": "50 later rows are exact duplicates of an earlier row on all 15 business columns.",
+        "evidence": {
+          "hash_method": "exact business-column hash",
+          "duplicate_of": {
+            "5000": 575,
+            "5001": 4854,
+            "5002": 4694,
+            "5003": 1105,
+            "5004": 4156,
+            "5005": 4466,
+            "5006": 1193,
+            "5007": 2373,
+            "5008": 482,
+            "5009": 308
+          }
+        }
+      }
+    ],
+    "statistical_alerts": [
+      {
+        "problem_type": "exact_duplicates",
+        "detector": "statistical",
+        "level": "row",
+        "row_ids": [
+          5000,
+          5001,
+          5002,
+          5003,
+          5004,
+          5005,
+          5006,
+          5007,
+          5008,
+          5009,
+          5010,
+          5011,
+          5012,
+          5013,
+          5014,
+          5015,
+          5016,
+          5017,
+          5018,
+          5019,
+          5020,
+          5021,
+          5022,
+          5023,
+          5024,
+          5025,
+          5026,
+          5027,
+          5028,
+          5029,
+          5030,
+          5031,
+          5032,
+          5033,
+          5034,
+          5035,
+          5036,
+          5037,
+          5038,
+          5039,
+          5040,
+          5041,
+          5042,
+          5043,
+          5044,
+          5045,
+          5046,
+          5047,
+          5048,
+          5049
+        ],
+        "columns": [
+          "complaint_type",
+          "incident_zip",
+          "created_date",
+          "descriptor",
+          "resolution_description"
+        ],
+        "confidence": 1.0,
+        "reason": "50 rows have normalized blocking similarity 1.0 / distance 0 to an earlier row.",
+        "evidence": {
+          "expected": "unique business rows; nearest-neighbor similarity < 1.0",
+          "threshold": 1.0,
+          "nearest_neighbors": {
+            "5000": 575,
+            "5001": 4854,
+            "5002": 4694,
+            "5003": 1105,
+            "5004": 4156,
+            "5005": 4466,
+            "5006": 1193,
+            "5007": 2373,
+            "5008": 482,
+            "5009": 308
+          }
+        }
+      }
+    ]
+  },
+  "near_duplicates": {
+    "ground_truth": {
+      "problem_type": "near_duplicates",
+      "level": "row",
+      "rate": 0.01,
+      "details": {
+        "n_injected": 50,
+        "source_rows": [
+          2585,
+          971,
+          2178,
+          1869,
+          274,
+          4386,
+          1989,
+          269,
+          704,
+          2287,
+          3789,
+          387,
+          4017,
+          280,
+          3537,
+          1136,
+          3411,
+          170,
+          1023,
+          1308,
+          3358,
+          3273,
+          514,
+          1609,
+          916,
+          3594,
+          3487,
+          4761,
+          3339,
+          2847,
+          621,
+          2656,
+          1086,
+          4073,
+          660,
+          3960,
+          2719,
+          3183,
+          1024,
+          4567,
+          559,
+          1041,
+          1950,
+          1118,
+          264,
+          2462,
+          3610,
+          3187,
+          2591,
+          1847
+        ],
+        "minute_shifts": [
+          8,
+          7,
+          1,
+          3,
+          5,
+          10,
+          8,
+          5,
+          1,
+          9,
+          7,
+          3,
+          10,
+          6,
+          9,
+          5,
+          10,
+          1,
+          6,
+          9,
+          8,
+          5,
+          4,
+          6,
+          5,
+          8,
+          10,
+          3,
+          4,
+          4,
+          9,
+          9,
+          4,
+          8,
+          6,
+          8,
+          2,
+          4,
+          4,
+          2,
+          3,
+          8,
+          10,
+          6,
+          9,
+          7,
+          10,
+          7,
+          2,
+          5
+        ],
+        "text_changed": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true
+        ]
+      }
+    },
+    "rule_alerts": [
+      {
+        "problem_type": "near_duplicates",
+        "detector": "rule",
+        "level": "row",
+        "row_ids": [
+          2135,
+          4016,
+          4981,
+          5000,
+          5002,
+          5004,
+          5006,
+          5008,
+          5010,
+          5012,
+          5014,
+          5016,
+          5018,
+          5020,
+          5022,
+          5024,
+          5026,
+          5028,
+          5030,
+          5032,
+          5034,
+          5036,
+          5038,
+          5040,
+          5042,
+          5044,
+          5046,
+          5048
+        ],
+        "columns": [
+          "created_date",
+          "complaint_type",
+          "incident_zip",
+          "descriptor",
+          "resolution_description"
+        ],
+        "confidence": 0.9,
+        "reason": "28 rows match an earlier row on normalized text/descriptor/zip and are within 30 minutes (timestamp-only near-duplicates).",
+        "evidence": {
+          "threshold_minutes": 30.0,
+          "candidate_pairs": [
+            {
+              "later": 2135,
+              "earlier": 4796,
+              "minutes_apart": 28.43
+            },
+            {
+              "later": 5038,
+              "earlier": 1024,
+              "minutes_apart": 4.0
+            },
+            {
+              "later": 5044,
+              "earlier": 264,
+              "minutes_apart": 9.0
+            },
+            {
+              "later": 5004,
+              "earlier": 274,
+              "minutes_apart": 5.0
+            },
+            {
+              "later": 5022,
+              "earlier": 514,
+              "minutes_apart": 4.0
+            },
+            {
+              "later": 5040,
+              "earlier": 559,
+              "minutes_apart": 3.0
+            },
+            {
+              "later": 4981,
+              "earlier": 611,
+              "minutes_apart": 11.93
+            },
+            {
+              "later": 5030,
+              "earlier": 621,
+              "minutes_apart": 9.0
+            },
+            {
+              "later": 5034,
+              "earlier": 660,
+              "minutes_apart": 6.0
+            },
+            {
+              "later": 5008,
+              "earlier": 704,
+              "minutes_apart": 1.0
+            }
+          ]
+        }
+      }
+    ],
+    "statistical_alerts": [
+      {
+        "problem_type": "near_duplicates",
+        "detector": "statistical",
+        "level": "row",
+        "row_ids": [
+          2135,
+          4016,
+          4981,
+          5001,
+          5002,
+          5003,
+          5004,
+          5005,
+          5006,
+          5007,
+          5008,
+          5009,
+          5010,
+          5011,
+          5012,
+          5013,
+          5014,
+          5015,
+          5016,
+          5017,
+          5018,
+          5019,
+          5020,
+          5021,
+          5022,
+          5023,
+          5024,
+          5025,
+          5026,
+          5027,
+          5028,
+          5029,
+          5030,
+          5031,
+          5032,
+          5033,
+          5034,
+          5035,
+          5036,
+          5037,
+          5038,
+          5039,
+          5040,
+          5041,
+          5042,
+          5043,
+          5044,
+          5045,
+          5046,
+          5047,
+          5048,
+          5049
+        ],
+        "columns": [
+          "created_date",
+          "resolution_description",
+          "complaint_type",
+          "incident_zip",
+          "descriptor"
+        ],
+        "confidence": 0.85,
+        "reason": "52 rows match an earlier row in the same blocking key within 30 minutes: TF-IDF cosine >= 0.92 or one normalized resolution is contained in the other (<=120 extra chars).",
+        "evidence": {
+          "expected": "cosine < 0.92 and no near-containment within 30 minutes",
+          "threshold": 0.92,
+          "time_window_minutes": 30.0,
+          "candidate_pairs": [
+            {
+              "later": 2135,
+              "earlier": 4796,
+              "cosine": 1.0,
+              "minutes_apart": 28.43,
+              "signal": "cosine"
+            },
+            {
+              "later": 5038,
+              "earlier": 1024,
+              "cosine": 1.0,
+              "minutes_apart": 4.0,
+              "signal": "cosine"
+            },
+            {
+              "later": 5017,
+              "earlier": 170,
+              "cosine": 0.583,
+              "minutes_apart": 1.0,
+              "signal": "containment"
+            },
+            {
+              "later": 5013,
+              "earlier": 280,
+              "cosine": 0.681,
+              "minutes_apart": 6.0,
+              "signal": "containment"
+            },
+            {
+              "later": 5044,
+              "earlier": 264,
+              "cosine": 1.0,
+              "minutes_apart": 9.0,
+              "signal": "cosine"
+            },
+            {
+              "later": 5012,
+              "earlier": 4017,
+              "cosine": 1.0,
+              "minutes_apart": 10.0,
+              "signal": "cosine"
+            },
+            {
+              "later": 5007,
+              "earlier": 269,
+              "cosine": 0.524,
+              "minutes_apart": 5.0,
+              "signal": "containment"
+            },
+            {
+              "later": 5004,
+              "earlier": 274,
+              "cosine": 1.0,
+              "minutes_apart": 5.0,
+              "signal": "cosine"
+            },
+            {
+              "later": 5005,
+              "earlier": 4386,
+              "cosine": 0.868,
+              "minutes_apart": 10.0,
+              "signal": "containment"
+            },
+            {
+              "later": 5041,
+              "earlier": 1041,
+              "cosine": 0.87,
+              "minutes_apart": 8.0,
+              "signal": "containment"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "null_spike_agency": {
+    "ground_truth": {
+      "problem_type": "null_spike_agency",
+      "level": "batch",
+      "rate": 0.01,
+      "details": {
+        "agency": "EDC",
+        "n_injected": 50,
+        "injected_row_ids": [
+          4646,
+          3740,
+          2291,
+          771,
+          2383,
+          4977,
+          3892,
+          185,
+          1311,
+          2256,
+          3685,
+          2519,
+          740,
+          3325,
+          243,
+          1629,
+          4490,
+          1297,
+          4840,
+          1631,
+          4591,
+          1254,
+          448,
+          2370,
+          4880,
+          4802,
+          331,
+          3359,
+          1735,
+          178,
+          1793,
+          2314,
+          3733,
+          286,
+          3475,
+          1253,
+          4296,
+          4016,
+          4733,
+          3435,
+          1487,
+          4619,
+          1267,
+          4043,
+          3633,
+          2598,
+          3496,
+          217,
+          359,
+          3886
+        ]
+      }
+    },
+    "rule_alerts": [
+      {
+        "problem_type": "null_spike_agency",
+        "detector": "rule",
+        "level": "batch",
+        "row_ids": [],
+        "columns": [
+          "resolution_description"
+        ],
+        "confidence": 1.0,
+        "reason": "Agency EDC null rate on resolution_description is 60.2% vs baseline 22.7% (+37.5%) over 118 rows.",
+        "evidence": {
+          "agency": "EDC",
+          "baseline": 0.2266062383364436,
+          "observed": 0.6016949152542372,
+          "threshold": "obs>=15% and delta>=max(2%,4*SE)",
+          "flagged_agency_columns": [
+            {
+              "agency": "EDC",
+              "column": "resolution_description",
+              "n": 118,
+              "nulls": 71,
+              "observed_null_rate": 0.6016949152542372,
+              "baseline_null_rate": 0.2266062383364436,
+              "delta": 0.37508867691779363,
+              "se": 0.038538540151105805
+            }
+          ]
+        }
+      }
+    ],
+    "statistical_alerts": [
+      {
+        "problem_type": "null_spike_agency",
+        "detector": "statistical",
+        "level": "batch",
+        "row_ids": [],
+        "columns": [
+          "resolution_description"
+        ],
+        "confidence": 1.0,
+        "reason": "Agency EDC null rate on resolution_description is 60.2% vs baseline 22.7% (binomial z=9.7, p=1.1e-22, Bonferroni z_crit=4.15).",
+        "evidence": {
+          "baseline": 0.2266062383364436,
+          "observed": 0.6016949152542372,
+          "agency": "EDC",
+          "z": 9.732820066538796,
+          "p_value": 1.092255835364179e-22,
+          "alpha": 0.001,
+          "tests": 60,
+          "threshold": 4.149409984347946
+        }
+      }
+    ]
+  },
+  "closed_before_created": {
+    "ground_truth": {
+      "problem_type": "closed_before_created",
+      "level": "row",
+      "rate": 0.01,
+      "details": {
+        "n_injected": 50,
+        "days_shifted": [
+          3,
+          2,
+          10,
+          10,
+          4,
+          5,
+          3,
+          7,
+          2,
+          7,
+          5,
+          4,
+          6,
+          8,
+          2,
+          8,
+          3,
+          7,
+          5,
+          5,
+          1,
+          2,
+          7,
+          3,
+          5,
+          6,
+          2,
+          7,
+          4,
+          7,
+          1,
+          10,
+          10,
+          3,
+          7,
+          9,
+          4,
+          1,
+          9,
+          4,
+          5,
+          5,
+          6,
+          10,
+          6,
+          7,
+          6,
+          7,
+          2,
+          8
+        ]
+      }
+    },
+    "rule_alerts": [
+      {
+        "problem_type": "closed_before_created",
+        "detector": "rule",
+        "level": "row",
+        "row_ids": [
+          32,
+          99,
+          194,
+          251,
+          361,
+          401,
+          433,
+          562,
+          590,
+          620,
+          668,
+          703,
+          753,
+          815,
+          857,
+          1201,
+          1289,
+          1313,
+          1318,
+          1382,
+          1392,
+          1416,
+          1428,
+          1587,
+          1752,
+          1765,
+          2019,
+          2055,
+          2507,
+          2531,
+          2714,
+          3020,
+          3026,
+          3555,
+          3570,
+          3718,
+          3906,
+          3933,
+          3976,
+          4006,
+          4341,
+          4457,
+          4465,
+          4521,
+          4620,
+          4695,
+          4811,
+          4893,
+          4905,
+          4991
+        ],
+        "columns": [
+          "created_date",
+          "closed_date"
+        ],
+        "confidence": 1.0,
+        "reason": "50 rows have closed_date earlier than created_date (negative duration).",
+        "evidence": {
+          "expected": "closed_date >= created_date",
+          "examples": {
+            "32": {
+              "created_date": "2023-05-28T05:13:16.000",
+              "closed_date": "2023-05-24T05:13:16.000"
+            },
+            "99": {
+              "created_date": "2023-07-24T03:48:05.000",
+              "closed_date": "2023-07-14T03:48:05.000"
+            },
+            "194": {
+              "created_date": "2023-10-28T00:12:51.000",
+              "closed_date": "2023-10-26T00:12:51.000"
+            },
+            "251": {
+              "created_date": "2023-01-13T12:11:00.000",
+              "closed_date": "2023-01-09T12:11:00.000"
+            },
+            "361": {
+              "created_date": "2023-08-21T13:35:23.000",
+              "closed_date": "2023-08-18T13:35:23.000"
+            }
+          }
+        }
+      }
+    ],
+    "statistical_alerts": [
+      {
+        "problem_type": "closed_before_created",
+        "detector": "statistical",
+        "level": "row",
+        "row_ids": [
+          32,
+          99,
+          194,
+          251,
+          361,
+          401,
+          433,
+          562,
+          590,
+          620,
+          668,
+          703,
+          753,
+          815,
+          857,
+          1201,
+          1289,
+          1313,
+          1318,
+          1382,
+          1392,
+          1416,
+          1428,
+          1587,
+          1752,
+          1765,
+          2019,
+          2055,
+          2507,
+          2531,
+          2714,
+          3020,
+          3026,
+          3555,
+          3570,
+          3718,
+          3906,
+          3933,
+          3976,
+          4006,
+          4341,
+          4457,
+          4465,
+          4521,
+          4620,
+          4695,
+          4811,
+          4893,
+          4905,
+          4991
+        ],
+        "columns": [
+          "created_date",
+          "closed_date"
+        ],
+        "confidence": 0.95,
+        "reason": "50 rows have negative duration and robust z below -3.0 vs clean train duration median 5.8h (MAD 8.4h).",
+        "evidence": {
+          "expected": "duration >= 0 hours and robust z >= -3.0",
+          "threshold": -3.0,
+          "baseline_median_hours": 5.7875,
+          "examples": {
+            "32": {
+              "duration_hours": -96.0,
+              "robust_z": -12.1
+            },
+            "99": {
+              "duration_hours": -240.0,
+              "robust_z": -29.1
+            },
+            "194": {
+              "duration_hours": -48.0,
+              "robust_z": -6.4
+            },
+            "251": {
+              "duration_hours": -96.0,
+              "robust_z": -12.1
+            },
+            "361": {
+              "duration_hours": -72.0,
+              "robust_z": -9.2
+            }
+          }
+        }
+      }
+    ]
+  },
+  "zip_borough_mismatch": {
+    "ground_truth": {
+      "problem_type": "zip_borough_mismatch",
+      "level": "row",
+      "rate": 0.01,
+      "details": {
+        "n_injected": 50,
+        "old_zips": [
+          "10013",
+          "11235",
+          "10312",
+          "10017",
+          "11226",
+          "11221",
+          "10022",
+          "11212",
+          "10314",
+          "11103",
+          "10451",
+          "10314",
+          "10023",
+          "11433",
+          "10314",
+          "10065",
+          "11212",
+          "10456",
+          "10467",
+          "11221",
+          "10466",
+          "11249",
+          "10468",
+          "11207",
+          "10468",
+          "11232",
+          "11372",
+          "10075",
+          "11693",
+          "10309",
+          "11355",
+          "11221",
+          "10306",
+          "11378",
+          "10473",
+          "10018",
+          "11222",
+          "11237",
+          "10460",
+          "11377",
+          "11236",
+          "10466",
+          "10455",
+          "10459",
+          "10468",
+          "11201",
+          "11216",
+          "11209",
+          "11213",
+          "10009"
+        ],
+        "new_zips": [
+          "11375",
+          "10451",
+          "11226",
+          "10305",
+          "10301",
+          "10453",
+          "10457",
+          "11369",
+          "11215",
+          "10020",
+          "10001",
+          "11221",
+          "11235",
+          "10039",
+          "10463",
+          "11222",
+          "10120",
+          "11201",
+          "11223",
+          "10462",
+          "10301",
+          "10302",
+          "11369",
+          "11428",
+          "11219",
+          "10001",
+          "11226",
+          "10453",
+          "11230",
+          "11104",
+          "10461",
+          "10473",
+          "10112",
+          "11232",
+          "10309",
+          "11378",
+          "11436",
+          "10473",
+          "10128",
+          "11205",
+          "10462",
+          "11366",
+          "11434",
+          "11426",
+          "10309",
+          "10451",
+          "10171",
+          "10017",
+          "10171",
+          "10465"
+        ]
+      }
+    },
+    "rule_alerts": [
+      {
+        "problem_type": "zip_borough_mismatch",
+        "detector": "rule",
+        "level": "row",
+        "row_ids": [
+          57,
+          342,
+          365,
+          415,
+          423,
+          451,
+          521,
+          610,
+          667,
+          892,
+          935,
+          1004,
+          1071,
+          1074,
+          1104,
+          1157,
+          1505,
+          1990,
+          1999,
+          2024,
+          2058,
+          2107,
+          2317,
+          2500,
+          2562,
+          2591,
+          2631,
+          2797,
+          2933,
+          3112,
+          3158,
+          3187,
+          3212,
+          3247,
+          3265,
+          3345,
+          3450,
+          3456,
+          3645,
+          3900,
+          3920,
+          3933,
+          3936,
+          4071,
+          4195,
+          4221,
+          4236,
+          4379,
+          4381,
+          4499
+        ],
+        "columns": [
+          "incident_zip",
+          "borough"
+        ],
+        "confidence": 0.99,
+        "reason": "50 rows have a ZIP whose reference majority borough differs from the row's borough.",
+        "evidence": {
+          "expected_borough": "lookup from train reference zip_to_borough",
+          "examples": {
+            "57": {
+              "incident_zip": "11235",
+              "borough": "MANHATTAN",
+              "expected_borough": "BROOKLYN"
+            },
+            "342": {
+              "incident_zip": "10453",
+              "borough": "BROOKLYN",
+              "expected_borough": "BRONX"
+            },
+            "365": {
+              "incident_zip": "11205",
+              "borough": "QUEENS",
+              "expected_borough": "BROOKLYN"
+            },
+            "415": {
+              "incident_zip": "11230",
+              "borough": "QUEENS",
+              "expected_borough": "BROOKLYN"
+            },
+            "423": {
+              "incident_zip": "11428",
+              "borough": "BROOKLYN",
+              "expected_borough": "QUEENS"
+            }
+          }
+        }
+      }
+    ],
+    "statistical_alerts": [
+      {
+        "problem_type": "zip_borough_mismatch",
+        "detector": "statistical",
+        "level": "row",
+        "row_ids": [
+          57,
+          342,
+          365,
+          415,
+          423,
+          451,
+          521,
+          610,
+          667,
+          892,
+          935,
+          1004,
+          1071,
+          1074,
+          1104,
+          1157,
+          1505,
+          1990,
+          1999,
+          2024,
+          2058,
+          2107,
+          2317,
+          2500,
+          2562,
+          2591,
+          2631,
+          2797,
+          2933,
+          3112,
+          3158,
+          3187,
+          3212,
+          3247,
+          3265,
+          3345,
+          3450,
+          3456,
+          3645,
+          3900,
+          3920,
+          3933,
+          3936,
+          4071,
+          4195,
+          4221,
+          4236,
+          4379,
+          4381,
+          4499
+        ],
+        "columns": [
+          "incident_zip",
+          "borough"
+        ],
+        "confidence": 0.85,
+        "reason": "50 rows have smoothed empirical P(borough|ZIP) < 0.12 in the train reference.",
+        "evidence": {
+          "expected": "P(borough|ZIP) >= 0.12",
+          "threshold": 0.12,
+          "examples": {
+            "57": {
+              "incident_zip": "11235",
+              "borough": "MANHATTAN",
+              "p_borough_given_zip": 0.0,
+              "expected_borough": "BROOKLYN"
+            },
+            "342": {
+              "incident_zip": "10453",
+              "borough": "BROOKLYN",
+              "p_borough_given_zip": 0.0,
+              "expected_borough": "BRONX"
+            },
+            "365": {
+              "incident_zip": "11205",
+              "borough": "QUEENS",
+              "p_borough_given_zip": 0.0,
+              "expected_borough": "BROOKLYN"
+            },
+            "415": {
+              "incident_zip": "11230",
+              "borough": "QUEENS",
+              "p_borough_given_zip": 0.0,
+              "expected_borough": "BROOKLYN"
+            },
+            "423": {
+              "incident_zip": "11428",
+              "borough": "BROOKLYN",
+              "p_borough_given_zip": 0.0001,
+              "expected_borough": "QUEENS"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "complaint_descriptor_mismatch": {
+    "ground_truth": {
+      "problem_type": "complaint_descriptor_mismatch",
+      "level": "row",
+      "rate": 0.01,
+      "details": {
+        "n_injected": 50,
+        "old_descriptors": [
+          "Spilled Garbage",
+          "Loud Music/Party",
+          "Loud Music/Party",
+          "Sewer Backup (Use Comments) (SA)",
+          "Blocked Hydrant",
+          "Posted Parking Sign Violation",
+          "WINDOW PANE",
+          "Graffiti",
+          "TOILET",
+          "Recycling - Paper",
+          "Sewer Backup (Use Comments) (SA)",
+          "Double Parked Blocking Traffic",
+          "Food Contaminated",
+          "Loud Music/Party",
+          "Posted Parking Sign Violation",
+          "WALL",
+          "WALL",
+          "APARTMENT ONLY",
+          "Air: Odor/Fumes, Vehicle Idling (AD3)",
+          "Posted Parking Sign Violation",
+          "Commercial Overnight Parking",
+          "Defective",
+          "Partial Access",
+          "HEAVY FLOW",
+          "Loud Music/Party",
+          "No Access",
+          "No Access",
+          "Loud Music/Party",
+          "REFRIGERATOR",
+          "Controller",
+          "Car/Truck Music",
+          "Loud Music/Party",
+          "WATER SUPPLY",
+          "Loud Music/Party",
+          "LOW WATER PRESSURE - WLWP",
+          "Rodent Sighting",
+          "Tree Alive - in Poor Condition",
+          "Defacement",
+          "Dead Branches in Tree",
+          "Removal Request",
+          "Posted Parking Sign Violation",
+          "Loud Music/Party",
+          "Posted Parking Sign Violation",
+          "BELL/BUZZER/INTERCOM",
+          "Parking Permit Improper Use",
+          "No Access",
+          "Debris - Falling Or In Danger Of Falling",
+          "Loud Talking",
+          "ENTIRE BUILDING",
+          "HEAVY FLOW"
+        ],
+        "new_descriptors": [
+          "SPRINKLER",
+          "Door Frame",
+          "Bulky Trash",
+          "General Complaint",
+          "Plants- Odor Related Problems (PO1)",
+          "Work Without A Permit - Occupied Multiple Dwelling",
+          "Illegal Conversion No Access Follow - UP",
+          "Non-Chronic",
+          "Chronic",
+          "Loud Talking",
+          "Tree Leaning/Uprooted",
+          "ELECTRIC/GAS RANGE",
+          "New Basket",
+          "After Hours Work - With An AHV Permit",
+          "Chained to Public Property",
+          "Misuse",
+          "Air: Other Air Problem (Use Comments) (AZZ)",
+          "Drain/Pipe Clogged",
+          "Christmas Tree",
+          "Staff Not Vaccinated",
+          "Shaking/Vibrating",
+          "Storage Area Not Provided",
+          "Illness Caused by Drinking Water",
+          "Sticker or Decal",
+          "Sunken Pavement",
+          "HEAVY FLOW",
+          "Driver Complaint",
+          "ZTESTINT",
+          "Cave-in",
+          "Animal Odor",
+          "Failure to Comply with Vacate Order",
+          "PAVEMENT",
+          "New Automatic Public Toilet Request",
+          "Not Working",
+          "Stop",
+          "Basin/Sink",
+          "Driver Compliment",
+          "Improperly Parked or Abandoned",
+          "Air: Dust, Construction/Demolition (AE4)",
+          "Home Improvement Contractor",
+          "Unsanitary Condition",
+          "Material Stored Improperly",
+          "Trees and Sidewalks Program",
+          "Graffiti",
+          "Dumpster - Construction Waste",
+          "Flyer or Handbill",
+          "WATER SUPPLY",
+          "Tree Alive - in Poor Condition",
+          "Collection Days",
+          "Adopt-A-Basket"
+        ]
+      }
+    },
+    "rule_alerts": [
+      {
+        "problem_type": "complaint_descriptor_mismatch",
+        "detector": "rule",
+        "level": "row",
+        "row_ids": [
+          524,
+          577,
+          607,
+          796,
+          916,
+          972,
+          1082,
+          1085,
+          1161,
+          1265,
+          1517,
+          1589,
+          1616,
+          1785,
+          1939,
+          1958,
+          2036,
+          2175,
+          2263,
+          2371,
+          2541,
+          2699,
+          2773,
+          2810,
+          2865,
+          2910,
+          2967,
+          3049,
+          3212,
+          3270,
+          3279,
+          3416,
+          3599,
+          3698,
+          3847,
+          3872,
+          3890,
+          3895,
+          4188,
+          4223,
+          4316,
+          4395,
+          4401,
+          4553,
+          4597,
+          4676,
+          4795,
+          4931,
+          4945,
+          4969
+        ],
+        "columns": [
+          "complaint_type",
+          "descriptor"
+        ],
+        "confidence": 0.85,
+        "reason": "50 rows have a (Complaint Type, Descriptor) pair seen fewer than 3 times in the train reference (likely inconsistent pair).",
+        "evidence": {
+          "expected": "pair count >= 3 in train reference",
+          "threshold": 3,
+          "examples": {
+            "524": {
+              "complaint_type": "Sanitation Worker or Vehicle Complaint",
+              "descriptor": "SPRINKLER",
+              "train_pair_count": 0
+            },
+            "577": {
+              "complaint_type": "HEAT/HOT WATER",
+              "descriptor": "Drain/Pipe Clogged",
+              "train_pair_count": 0
+            },
+            "607": {
+              "complaint_type": "PAINT/PLASTER",
+              "descriptor": "Misuse",
+              "train_pair_count": 0
+            },
+            "796": {
+              "complaint_type": "Air Quality",
+              "descriptor": "Christmas Tree",
+              "train_pair_count": 0
+            },
+            "916": {
+              "complaint_type": "Water System",
+              "descriptor": "Stop",
+              "train_pair_count": 0
+            }
+          }
+        }
+      }
+    ],
+    "statistical_alerts": [
+      {
+        "problem_type": "complaint_descriptor_mismatch",
+        "detector": "statistical",
+        "level": "row",
+        "row_ids": [
+          524,
+          577,
+          607,
+          796,
+          916,
+          972,
+          1082,
+          1085,
+          1161,
+          1265,
+          1517,
+          1616,
+          1785,
+          1939,
+          1958,
+          2175,
+          2263,
+          2371,
+          2541,
+          2699,
+          2810,
+          2910,
+          2967,
+          3049,
+          3212,
+          3270,
+          3599,
+          3698,
+          3847,
+          3872,
+          3890,
+          3895,
+          4188,
+          4223,
+          4395,
+          4401,
+          4553,
+          4597,
+          4676,
+          4795,
+          4931,
+          4945,
+          4969
+        ],
+        "columns": [
+          "complaint_type",
+          "descriptor"
+        ],
+        "confidence": 0.8,
+        "reason": "43 rows have smoothed empirical P(complaint_type|descriptor) < 0.05 in the train reference.",
+        "evidence": {
+          "expected": "P(complaint_type|descriptor) >= 0.05",
+          "threshold": 0.05,
+          "examples": {
+            "524": {
+              "complaint_type": "Sanitation Worker or Vehicle Complaint",
+              "descriptor": "SPRINKLER",
+              "p_complaint_given_descriptor": 0.0021,
+              "dominant_complaint_type": "SAFETY"
+            },
+            "577": {
+              "complaint_type": "HEAT/HOT WATER",
+              "descriptor": "Drain/Pipe Clogged",
+              "p_complaint_given_descriptor": 0.0059,
+              "dominant_complaint_type": "Water Drainage"
+            },
+            "607": {
+              "complaint_type": "PAINT/PLASTER",
+              "descriptor": "Misuse",
+              "p_complaint_given_descriptor": 0.0026,
+              "dominant_complaint_type": "Litter Basket Complaint"
+            },
+            "796": {
+              "complaint_type": "Air Quality",
+              "descriptor": "Christmas Tree",
+              "p_complaint_given_descriptor": 0.0021,
+              "dominant_complaint_type": "Seasonal Collection"
+            },
+            "916": {
+              "complaint_type": "Water System",
+              "descriptor": "Stop",
+              "p_complaint_given_descriptor": 0.0004,
+              "dominant_complaint_type": "Street Sign - Damaged"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resolution_status_contradiction": {
+    "ground_truth": {
+      "problem_type": "resolution_status_contradiction",
+      "level": "row",
+      "rate": 0.01,
+      "details": {
+        "n_injected": 50,
+        "phrases": [
+          "will investigate",
+          "remains open",
+          "will revisit",
+          "will investigate",
+          "remains open",
+          "will inspect",
+          "has not been resolved",
+          "still open",
+          "has not been resolved",
+          "will investigate",
+          "will investigate",
+          "still open",
+          "will be inspected",
+          "will be inspected",
+          "remains open",
+          "pending investigation",
+          "not resolved",
+          "pending investigation",
+          "has not been resolved",
+          "not resolved",
+          "will investigate",
+          "pending investigation",
+          "will be inspected",
+          "remains open",
+          "has been resolved",
+          "still open",
+          "will revisit",
+          "will inspect",
+          "has not been resolved",
+          "not resolved",
+          "has not been resolved",
+          "not resolved",
+          "has not been resolved",
+          "has not been resolved",
+          "pending investigation",
+          "will be inspected",
+          "will revisit",
+          "still open",
+          "has not been resolved",
+          "no action has been taken",
+          "will investigate",
+          "will investigate",
+          "will investigate",
+          "will inspect",
+          "still open",
+          "pending investigation",
+          "will inspect",
+          "pending investigation",
+          "has not been resolved",
+          "pending investigation"
+        ]
+      }
+    },
+    "rule_alerts": [
+      {
+        "problem_type": "resolution_status_contradiction",
+        "detector": "rule",
+        "level": "row",
+        "row_ids": [
+          79,
+          161,
+          284,
+          513,
+          761,
+          776,
+          854,
+          872,
+          964,
+          989,
+          1081,
+          1359,
+          1479,
+          1531,
+          1570,
+          1581,
+          1629,
+          1646,
+          1785,
+          1981,
+          2061,
+          2068,
+          2189,
+          2231,
+          2239,
+          2317,
+          2382,
+          2487,
+          2768,
+          2950,
+          3009,
+          3096,
+          3301,
+          3351,
+          3383,
+          3411,
+          3456,
+          3611,
+          3652,
+          3730,
+          4043,
+          4286,
+          4364,
+          4542,
+          4576,
+          4599,
+          4621,
+          4784,
+          4950,
+          4967
+        ],
+        "columns": [
+          "status",
+          "resolution_description"
+        ],
+        "confidence": 0.8,
+        "reason": "50 rows have a Resolution Description phrase that contradicts the Status (e.g., 'will investigate').",
+        "evidence": {
+          "expected_status_phrases": "closed statuses must not say still open/pending/will inspect; open statuses must not say resolved/closed",
+          "examples": {
+            "79": {
+              "status": "Closed",
+              "matched_phrase": "will investigate"
+            },
+            "161": {
+              "status": "Closed",
+              "matched_phrase": "remains open"
+            },
+            "284": {
+              "status": "Closed",
+              "matched_phrase": "will revisit"
+            },
+            "513": {
+              "status": "Closed",
+              "matched_phrase": "remains open"
+            },
+            "761": {
+              "status": "Closed",
+              "matched_phrase": "has not been resolved"
+            }
+          }
+        }
+      }
+    ],
+    "statistical_alerts": [
+      {
+        "problem_type": "resolution_status_contradiction",
+        "detector": "statistical",
+        "level": "row",
+        "row_ids": [
+          79,
+          161,
+          284,
+          513,
+          761,
+          776,
+          854,
+          872,
+          964,
+          989,
+          1081,
+          1359,
+          1479,
+          1531,
+          1570,
+          1581,
+          1629,
+          1646,
+          1785,
+          1981,
+          2061,
+          2068,
+          2189,
+          2231,
+          2239,
+          2317,
+          2382,
+          2487,
+          2768,
+          2950,
+          3009,
+          3096,
+          3301,
+          3351,
+          3383,
+          3411,
+          3456,
+          3611,
+          3652,
+          3730,
+          4043,
+          4286,
+          4364,
+          4542,
+          4576,
+          4599,
+          4621,
+          4784,
+          4950,
+          4967
+        ],
+        "columns": [
+          "status",
+          "resolution_description"
+        ],
+        "confidence": 0.8,
+        "reason": "50 rows have a contradiction-like Resolution Description by the TF-IDF + logistic classifier (probability >= 0.55).",
+        "evidence": {
+          "expected": "resolution text consistent with status (classifier probability < 0.55)",
+          "threshold": 0.55,
+          "examples": {
+            "79": {
+              "probability": 0.992,
+              "status": "Closed",
+              "text": "The request is not completed: will investigate. An inspector still needs to review this case."
+            },
+            "161": {
+              "probability": 0.988,
+              "status": "Closed",
+              "text": "The request is not completed: remains open. An inspector still needs to review this case."
+            },
+            "284": {
+              "probability": 0.993,
+              "status": "Closed",
+              "text": "The request is not completed: will revisit. An inspector still needs to review this case."
+            },
+            "513": {
+              "probability": 0.988,
+              "status": "Closed",
+              "text": "The request is not completed: remains open. An inspector still needs to review this case."
+            },
+            "761": {
+              "probability": 0.991,
+              "status": "Closed",
+              "text": "The request is not completed: has not been resolved. An inspector still needs to review this case."
+            }
+          }
+        }
+      }
+    ]
+  },
+  "pii_in_free_text": {
+    "ground_truth": {
+      "problem_type": "pii_in_free_text",
+      "level": "row",
+      "rate": 0.01,
+      "details": {
+        "n_injected": 50,
+        "kinds": [
+          "name",
+          "phone",
+          "phone",
+          "email",
+          "email",
+          "name",
+          "phone",
+          "email",
+          "name",
+          "phone",
+          "phone",
+          "phone",
+          "email",
+          "email",
+          "phone",
+          "phone",
+          "phone",
+          "name",
+          "name",
+          "name",
+          "name",
+          "email",
+          "phone",
+          "phone",
+          "name",
+          "email",
+          "name",
+          "email",
+          "email",
+          "phone",
+          "phone",
+          "name",
+          "phone",
+          "phone",
+          "email",
+          "email",
+          "phone",
+          "phone",
+          "phone",
+          "name",
+          "name",
+          "email",
+          "phone",
+          "name",
+          "name",
+          "phone",
+          "phone",
+          "email",
+          "email",
+          "phone"
+        ],
+        "values": [
+          "Jeffrey Carter",
+          "(394) 871-6686",
+          "(342) 813-4224",
+          "sandra.wiggins@example.com",
+          "james.mitchell@example.com",
+          "Haley Henderson",
+          "(508) 268-9025",
+          "pamela.schroeder@example.com",
+          "Elizabeth Hubbard",
+          "(312) 714-4264",
+          "(365) 757-7232",
+          "(594) 243-9034",
+          "kim.banks@example.com",
+          "kelly.perez@example.com",
+          "(364) 436-2877",
+          "(803) 357-9312",
+          "(801) 796-8714",
+          "Kaylee Williams",
+          "Samantha Dyer",
+          "Stephanie Warner",
+          "Alyssa Frey",
+          "ashley.woodard@example.com",
+          "(355) 752-6904",
+          "(345) 505-4712",
+          "Kayla Wells",
+          "timothy.gutierrez@example.com",
+          "Timothy Davidson",
+          "holly.bennett@example.com",
+          "heather.thomas@example.com",
+          "(963) 517-9949",
+          "(614) 352-9359",
+          "Jose Brennan",
+          "(557) 304-5922",
+          "(970) 785-6625",
+          "vincent.fisher@example.com",
+          "victoria.smith@example.com",
+          "(630) 511-3432",
+          "(644) 569-9808",
+          "(706) 604-9714",
+          "Steven Esparza",
+          "Amber Hendricks",
+          "jason.whitehead@example.com",
+          "(516) 554-7939",
+          "Nancy Williams",
+          "Tyler Blackwell",
+          "(593) 509-4212",
+          "(486) 323-0192",
+          "michelle.robertson@example.com",
+          "gregory.hoffman@example.com",
+          "(900) 463-4613"
+        ],
+        "fields": [
+          "resolution_description",
+          "descriptor",
+          "resolution_description",
+          "resolution_description",
+          "resolution_description",
+          "descriptor",
+          "resolution_description",
+          "resolution_description",
+          "descriptor",
+          "resolution_description",
+          "descriptor",
+          "descriptor",
+          "resolution_description",
+          "resolution_description",
+          "descriptor",
+          "resolution_description",
+          "resolution_description",
+          "resolution_description",
+          "resolution_description",
+          "descriptor",
+          "descriptor",
+          "resolution_description",
+          "descriptor",
+          "descriptor",
+          "descriptor",
+          "descriptor",
+          "resolution_description",
+          "descriptor",
+          "resolution_description",
+          "descriptor",
+          "descriptor",
+          "resolution_description",
+          "resolution_description",
+          "descriptor",
+          "resolution_description",
+          "descriptor",
+          "resolution_description",
+          "resolution_description",
+          "resolution_description",
+          "resolution_description",
+          "resolution_description",
+          "resolution_description",
+          "resolution_description",
+          "resolution_description",
+          "resolution_description",
+          "resolution_description",
+          "resolution_description",
+          "resolution_description",
+          "resolution_description",
+          "resolution_description"
+        ]
+      }
+    },
+    "rule_alerts": [
+      {
+        "problem_type": "pii_in_free_text",
+        "detector": "rule",
+        "level": "row",
+        "row_ids": [
+          236,
+          511,
+          971,
+          994,
+          1027,
+          1342,
+          1384,
+          1483,
+          1556,
+          1558,
+          1754,
+          1956,
+          2005,
+          2015,
+          2159,
+          2368,
+          2447,
+          2539,
+          2594,
+          2600,
+          2729,
+          2822,
+          2879,
+          3137,
+          3182,
+          3211,
+          3417,
+          3817,
+          3939,
+          4012,
+          4082,
+          4206,
+          4247,
+          4277,
+          4295,
+          4392
+        ],
+        "columns": [
+          "descriptor",
+          "resolution_description"
+        ],
+        "confidence": 0.95,
+        "reason": "36 rows contain an email or phone-number pattern in Descriptor/Resolution Description.",
+        "evidence": {
+          "expected": "no email/phone patterns in free text",
+          "pattern": "email + North-American phone regex",
+          "examples": {
+            "236": {
+              "column": "resolution_description",
+              "email_match": false,
+              "phone_match": true
+            },
+            "511": {
+              "column": "resolution_description",
+              "email_match": true,
+              "phone_match": false
+            },
+            "971": {
+              "column": "descriptor",
+              "email_match": false,
+              "phone_match": true
+            },
+            "994": {
+              "column": "resolution_description",
+              "email_match": true,
+              "phone_match": false
+            },
+            "1027": {
+              "column": "resolution_description",
+              "email_match": true,
+              "phone_match": false
+            }
+          }
+        }
+      }
+    ],
+    "statistical_alerts": [
+      {
+        "problem_type": "pii_in_free_text",
+        "detector": "statistical",
+        "level": "row",
+        "row_ids": [
+          69,
+          153,
+          236,
+          511,
+          971,
+          994,
+          1027,
+          1113,
+          1342,
+          1384,
+          1483,
+          1556,
+          1558,
+          1754,
+          1945,
+          1956,
+          2005,
+          2015,
+          2126,
+          2159,
+          2232,
+          2254,
+          2368,
+          2447,
+          2539,
+          2576,
+          2594,
+          2600,
+          2729,
+          2813,
+          2822,
+          2879,
+          2986,
+          3137,
+          3142,
+          3182,
+          3211,
+          3316,
+          3417,
+          3805,
+          3817,
+          3939,
+          4012,
+          4082,
+          4168,
+          4206,
+          4247,
+          4277,
+          4295,
+          4392,
+          4686
+        ],
+        "columns": [
+          "descriptor",
+          "resolution_description"
+        ],
+        "confidence": 0.8,
+        "reason": "51 rows have PII-like free text according to the TF-IDF + logistic classifier trained on synthetic PII training injections (probability >= 0.65).",
+        "evidence": {
+          "expected": "no personal data patterns (classifier probability < 0.65)",
+          "threshold": 0.65,
+          "examples": {
+            "69": {
+              "probability": 0.921,
+              "text": "WATER SUPPLY The Department of Housing Preservation and Development was not able to gain access to inspect the following"
+            },
+            "153": {
+              "probability": 0.999,
+              "text": "Other Please contact Steven Esparza at the front desk."
+            },
+            "236": {
+              "probability": 0.964,
+              "text": "Ewaste appointment The Department of Sanitation collected the E-waste. Please call (593) 509-4212 to follow up."
+            },
+            "511": {
+              "probability": 0.882,
+              "text": "HEAVY FLOW The Department of Housing Preservation and Development contacted an occupant of the apartment and verified th"
+            },
+            "971": {
+              "probability": 0.98,
+              "text": "SEWAGE Please call (355) 752-6904 to follow up. The Department of Housing Preservation and Development inspected the fol"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

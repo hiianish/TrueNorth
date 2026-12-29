@@ -1,0 +1,1 @@
+Row-level geography review. Each row has row_id, incident_zip and borough. Flag row_ids whose ZIP code is inconsistent with the stated NYC borough (e.g. a Brooklyn ZIP with borough MANHATTAN, a Queens ZIP with BRONX). Return one alert per flagged row naming both values.

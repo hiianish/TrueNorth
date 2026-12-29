@@ -1,0 +1,1 @@
+Batch-level null-spike review. The context gives per-agency rows, null counts/rates for columns, and baseline agency null rates. If one agency shows a clear null-rate spike on a column — substantially above that agency's baseline and at least ~20 nulls — set problem_detected=true and return one batch alert with row_id=null, the agency, and the column.

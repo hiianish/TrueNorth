@@ -1,0 +1,1 @@
+Row-level coordinate review. Each row has row_id, latitude and longitude. NYC latitude is roughly 40.477 to 40.917 and longitude is roughly -74.259 to -73.700. Flag row_ids whose latitude/longitude are outside those bounds or clearly swapped (e.g. latitude around -74 and longitude around 40). Return one alert per flagged row.

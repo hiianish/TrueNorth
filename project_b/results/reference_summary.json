@@ -1,0 +1,13 @@
+{
+  "duckdb_version": "2.0.1",
+  "zip_count": 238,
+  "zip_to_borough_supported": 230,
+  "complaint_types": 214,
+  "descriptors": 1035,
+  "complaint_descriptor_pairs": 1191,
+  "agencies": 14,
+  "columns": 16,
+  "pair_min_support": 3,
+  "zip_min_support": 5,
+  "reference_path": "project_b\\data\\cache\\reference_maps.json"
+}

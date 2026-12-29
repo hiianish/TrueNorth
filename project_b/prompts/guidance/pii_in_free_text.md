@@ -1,0 +1,1 @@
+Row-level privacy review. Each row has row_id, descriptor and resolution_description. Flag row_ids where either text field contains personal data: a phone number, an email address, or a person's name used as a contact. Return one alert per flagged row and say which type of personal data appears.
