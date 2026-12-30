@@ -11,6 +11,9 @@ __pycache__/
 .venv/
 venv/
 
+# original assignment brief (kept locally, not committed)
+Rules vs LLMs Take-Home Assignment for AI Eng (1).pdf
+
 # downloaded raw sources & working artifacts
 project_a/rules/_downloads/
 project_b/data/raw/

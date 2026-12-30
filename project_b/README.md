@@ -68,9 +68,11 @@ Evaluation: 10 injected batches × 5,000 rows per problem at 1% row rate + 10 cl
 
 Full table with throughput, compute cost per million rows and explanation clarity: [`results/detector_metrics.md`](results/detector_metrics.md); examples: [`results/sample_alerts.json`](results/sample_alerts.json).
 
-## LLM review + hybrid
+## LLM review + hybrid results
 
-- LLM: OpenAI `gpt-4o-mini`, structured output schema `LLMReviewAnswer`; prompts in `prompts/`.
-- LLM-only evaluation: batch summaries for batch-level problems; disclosed stratified panels (all injected positives + 50 clean rows per batch/control) for row-level problems.
-- Hybrid: rules + statistics on every batch; LLM only on rule/stat disagreement rows + 20-row deterministic audit sample; batch-level LLM only on rule-vs-stat verdict disagreement.
-- Token budget dry run: **400 calls, ~1,224,130 estimated tokens** (`results/llm_budget.json`), guarded at 2.25M under the 2.5M/day free cap. Live results are written by `eval/evaluate_llm.py --live`.
+- Model: OpenAI `gpt-4o-mini`, structured output `LLMReviewAnswer`; prompts in `prompts/`, schema in `schemas/`.
+- Live run: **400 calls, 1,141,893 recorded tokens, $0.2095 list cost** (11 LLM-only calls hit the 1,600-token output cap on 50-alert panels and were recorded as errors; hybrid had 0 errors).
+- LLM-only: row-level recall **18.7%** / FAR **2.49%**; batch-level detection 100% but 25% FAR (null spike flagged every clean batch).
+- Hybrid: row-level recall **99.9%**, precision **94.6%**, FAR **0.029%**; rules+stats: recall **99.9%**, precision **98.2%**, FAR **0.009%**, $0 API. LLM adds cost/false positives without recall gain on this dataset.
+- Artifacts: `results/comparison_metrics.md` / `.json`, `results/llm_review_predictions.jsonl`, `results/hybrid_sample_alerts.json`, `results/llm_budget.json`.
+- Full report with real issues, comparison table and 50M rows/day scale design: **[../RESULTS_B.md](../RESULTS_B.md)**.

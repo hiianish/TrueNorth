@@ -577,6 +577,9 @@ def compute_metrics(plan: EvalPlan, cache: dict[str, dict[str, Any]], provider: 
                 all_hybrid_alerts.extend(alerts)
                 if b == 0 and kind == "injected":
                     hp = plan.hybrid_plans[(problem, kind, b)]
+                    rep = batch_report(problem, alerts)
+                    rep["alerts"] = rep["alerts"][:5]  # keep the sample artifact small
+                    rep["alerts_truncated_to"] = 5
                     hybrid_reports.append(
                         {
                             "batch_kind": kind, "batch_idx": b,
@@ -587,7 +590,7 @@ def compute_metrics(plan: EvalPlan, cache: dict[str, dict[str, Any]], provider: 
                                 "llm_row_ids": hp.llm_row_ids, "rationale": hp.rationale,
                             },
                             "ground_truth": {k: v for k, v in plan.gts[problem][b].items() if k in ("problem_type", "level", "n_injected", "row_ids")},
-                            "report": batch_report(problem, alerts),
+                            "report": rep,
                         }
                     )
         hybrid_stats = _call_stats(hybrid_specs, cache, model)

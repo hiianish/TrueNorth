@@ -39,9 +39,11 @@ The decision framework: explicit conditions → **rules**; unusual patterns → 
 | Resolution vs Status | 100% / 0% | 100% / 0% |
 | PII in free text | 72.4% / 0% (phone/email regex only) | 100% / 0.03% |
 
-LLM review and hybrid pipeline code are implemented with a single-run token budget (400 calls, ~1.22M estimated tokens; see `project_b/results/llm_budget.json`); the live comparison writes `project_b/results/comparison_metrics.md`.
+- **LLM review (`gpt-4o-mini`) + hybrid:** 400 calls, 1,141,893 tokens, $0.21 list cost; LLM-only row recall **18.7%** / FAR **2.49%**; hybrid **99.9%** recall / **94.6%** precision / **0.029%** FAR; rules+statistics **99.9%** recall / **98.2%** precision / **0.009%** FAR at $0 API — rules+statistics is the default, LLM only optional audit/explanation.
+- Pipeline: rules on every row → statistics per batch → LLM only on disagreement/audit samples; measured with 10 injected + 10 clean batches per problem.
+- Full report: **[RESULTS_B.md](RESULTS_B.md)** (real issues, 12 × detector table, hybrid results, scale design).
 
-Details: **[project_b/README.md](project_b/README.md)** · metrics: **[project_b/results/detector_metrics.md](project_b/results/detector_metrics.md)** · raw findings: **[project_b/results/raw_profile.md](project_b/results/raw_profile.md)**.
+Details: **[project_b/README.md](project_b/README.md)** · raw findings: **[project_b/results/raw_profile.md](project_b/results/raw_profile.md)**.
 
 ## What's in the repository
 

@@ -2,7 +2,7 @@
 
 ## How I used AI
 
-I owned the architecture, design decisions, evaluation protocol and final choices for both projects. AI tools were used as research, coding and drafting assistants: I directed the work, reviewed every generated line, ran the tests and benchmarks, and only accepted changes that matched my measured evidence. The four-question decision check (explicit conditions? language understanding? statistics better? cost of error?) was my framework for choosing rules, statistics/ML, LLM or a hybrid.
+I owned the architecture, design decisions, evaluation protocol and final choices for both projects. AI tools were used as research, coding and drafting assistants: I directed the work, reviewed every generated file, ran the tests and benchmarks, and only accepted changes that matched my measured evidence. The four-question decision check (explicit conditions? language understanding? statistics better? cost of error?) was my framework for choosing rules, statistics/ML, LLM or a hybrid.
 
 | Tool / model | How I used it |
 |---|---|
@@ -17,7 +17,7 @@ I owned the architecture, design decisions, evaluation protocol and final choice
 
 **Model pins:** OpenAI `gpt-4o-mini` for all retained structured-output measurements (temperature 0). Every retained artifact records provider, model, prompt version and `schema_enforced`. The `.env` key may be `OPENAI_API_KEY` or `OPEN_AI_KEY`.
 
-**Project B:** I defined the architecture (raw profile → train/eval hash split → reference maps → clean pool → 12-type injector → rules/statistical/LLM review → hybrid), the measurement definitions and the token-budget guard. AI assisted with drafting the profiler, injector, detectors, tests and docs; I verified them with the synthetic-fixture tests, held-out evaluation and dry-run budget check. Project B LLM review results are recorded in `project_b/results/comparison_metrics.*` after its single live run.
+**Project B:** I defined the architecture (raw profile → train/eval hash split → reference maps → clean pool → 12-type injector → rules/statistical/LLM review → hybrid), the measurement definitions and the token-budget guard. AI assisted with drafting the profiler, injector, detectors, tests and docs; I verified them with the synthetic-fixture tests, held-out evaluation and dry-run budget check. The single live LLM run was 400 calls / 1,141,893 recorded tokens / $0.2095 list cost: LLM-only row recall 18.7% with 2.49% FAR, hybrid 99.9% recall but slightly lower precision than rules+statistics (94.6% vs 98.2%) at 324,877 tokens; 11 LLM-only calls hit the 1,600-token completion cap while trying to list 50 alerts and were recorded as errors (0 hybrid errors). I kept rules+statistics as the default detector and documented LLM as an optional audit/onboarding layer (`project_b/results/comparison_metrics.*`, `RESULTS_B.md`).
 
 ---
 
@@ -38,4 +38,4 @@ I owned the architecture, design decisions, evaluation protocol and final choice
 ## Reproducibility note
 
 - Project A deterministic tests and artifact validation run offline: `python -m pytest project_a/tests -q`; `python reproduce.py --project a` recomputes deterministic metrics, rebuilds LLM summaries from saved prediction JSONLs (no API calls), then runs tests. `--live-llm` re-queries the pinned model for fresh measurements.
-- Project B offline reproduction: `python reproduce.py --project b` (downloads 2023 NYC 311 only if its cache is missing, profiles, evaluates rules/statistics, tests). The LLM review and hybrid benchmark use a dry-run token budget first and run only with `--live-llm` after a daily free-token reset.
+- Project B offline reproduction: `python reproduce.py --project b` (downloads 2023 NYC 311 only if its cache is missing, profiles, evaluates rules/statistics, recomputes the LLM/hybrid comparison from saved predictions if present, tests). The live LLM review/hybrid benchmark uses a dry-run token budget first and runs only with `--live-llm` after a daily free-token reset; saved predictions are in `project_b/results/llm_review_predictions.jsonl`.
